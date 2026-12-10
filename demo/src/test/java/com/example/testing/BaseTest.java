@@ -9,14 +9,25 @@ import org.testng.annotations.AfterMethod;
 
 import io.github.bonigarcia.wdm.WebDriverManager;
 import java.time.Duration;
+
+import com.example.page.HomePage;
+import com.example.page.LoginPage;
+import com.example.testing.ConfigReader;
+
 public class BaseTest {
     protected WebDriver driver;
     protected WebDriverWait wait;
-    
-    protected String urlbase = "https://shoes-shop-bice.vercel.app/";
 
-    @BeforeMethod
+    protected String urlbase;
+
+    // Shared demo-environment credentials (not secrets).
+    protected static final String ADMIN_EMAIL = "admin@example.com";
+    protected static final String ADMIN_PASSWORD = "Admin@123";
+
+    @BeforeMethod(alwaysRun = true)
     public void setUp() {
+        urlbase = ConfigReader.getBaseUrl(); // no `new ConfigReader()` needed
+
         WebDriverManager.chromedriver().setup();
         ChromeOptions options = new ChromeOptions();
         // options.addArguments("--headless=new");
@@ -31,14 +42,26 @@ public class BaseTest {
         );
     }
 
-    @AfterMethod
+    @AfterMethod(alwaysRun = true)
     public void tearDown() {
         if (driver != null) {
             driver.quit();
         }
     }
-    public void openUrl(String chunks)
-    {
-        driver.get(urlbase+ chunks);
+
+    public void openUrl(String chunks) {
+        if (chunks == null || chunks.isBlank()) {
+            driver.get(urlbase);
+            return;
+        }
+        String normalizedBase = urlbase.endsWith("/") ? urlbase.substring(0, urlbase.length() - 1) : urlbase;
+        String normalizedChunk = chunks.startsWith("/") ? chunks : "/" + chunks;
+        driver.get(normalizedBase + normalizedChunk);
+    }
+
+    // Standard admin login shared by all admin tests; returns the landing page.
+    protected HomePage loginAsAdmin() {
+        openUrl("/login");
+        return new LoginPage(driver).typeLogin(ADMIN_EMAIL, ADMIN_PASSWORD);
     }
 }

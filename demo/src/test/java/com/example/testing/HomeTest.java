@@ -16,13 +16,11 @@ public class HomeTest extends BaseTest {
         
          assertTrue(driver.getCurrentUrl().contains("Search"));
     }
-    // @Test
-    // public void Test_ProductDetail()
-    // {
-    //     driver.get("https://shoes-shop-bice.vercel.app/home");
+    @Test
+    public void Test_ProductDetail()
+    {
+        driver.get("https://shoes-shop-bice.vercel.app/home");
 
-    //     new HomePage(driver).clickProductDetail();
-    //     wait.until(ExpectedConditions.urlContains("/product/4"));
-    //      assertTrue(driver.getCurrentUrl().contains("/product/4"));
-    // }
+        new HomePage(driver).clickProductDetail(" Structured Chelsea Boot");
+    }
 }

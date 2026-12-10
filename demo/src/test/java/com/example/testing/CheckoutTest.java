@@ -77,7 +77,7 @@ public class CheckoutTest extends BaseTest {
 
         ProductDetail productDetail = new LoginPage(driver)
                 .typeLogin("admin@example.com", "Admin@123")
-                .clickProductDetail()
+                .clickProductDetail("Structured Chelsea Boot")
                 .clickChooseSize()
                 .clickAddToCart();
 

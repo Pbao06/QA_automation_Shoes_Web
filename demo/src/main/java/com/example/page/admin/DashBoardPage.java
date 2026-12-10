@@ -20,10 +20,10 @@ public class DashBoardPage extends BasePage {
         return new ProductsAdminPage(driver);
     }
 
-    public OrderPage clickOrder() {
+    public OrderAdminPage clickOrder() {
         waitForVisible(orderPage).click();
         wait.until(ExpectedConditions.urlContains("/order"));
-        return new OrderPage(driver);
+        return new OrderAdminPage(driver);
     }
 
     public CategoryAdminPage clickCategory() {

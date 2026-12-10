@@ -3,13 +3,14 @@
 <suite name="Failed suite [Surefire suite]" verbose="0">
   <test thread-count="5" name="Surefire test(failed)" verbose="0">
     <classes>
-      <class name="com.example.testing.admin.ProductNewTest">
+      <class name="com.example.testing.admin.OrderAdminTest">
         <methods>
-          <include name="TestingSmoke" invocation-numbers="0"/>
           <include name="setUp"/>
+          <include name="smokeTestChangeStatus"/>
+          <include name="check_Url"/>
           <include name="tearDown"/>
         </methods>
-      </class> <!-- com.example.testing.admin.ProductNewTest -->
+      </class> <!-- com.example.testing.admin.OrderAdminTest -->
     </classes>
   </test> <!-- Surefire test(failed) -->
 </suite> <!-- Failed suite [Surefire suite] -->

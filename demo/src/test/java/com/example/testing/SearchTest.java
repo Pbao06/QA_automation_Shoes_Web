@@ -10,9 +10,7 @@ public class SearchTest extends BaseTest {
     {
         openUrl("home");
         var search= new HomePage(driver).clickSearch();
-        search.sendDataToLink("shoes"); // show infomation of all products releated to shoes
-        search.clickProductFound();
-        wait.until(ExpectedConditions.urlContains("/product/3"));
-        assertTrue(driver.getCurrentUrl().contains("/product/3"));
+        
+        assertTrue(search.clickProductFound("Signature Leather Bag")," Fail idk exactly reasonable");
     }
 }

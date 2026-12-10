@@ -13,7 +13,7 @@ public class BaseFlowTest {
     protected WebDriver driver;
     protected WebDriverWait wait;
     protected String urlbase = "https://shoes-shop-bice.vercel.app/";
-    @BeforeClass
+    @BeforeClass(alwaysRun = true)
     public void setUpClass()
     {
         WebDriverManager.chromedriver().setup();
@@ -29,7 +29,7 @@ public class BaseFlowTest {
         );
     }
 
-    @AfterClass
+    @AfterClass(alwaysRun = true)
     public void tearDown() {
         if (driver != null) {
             driver.quit();

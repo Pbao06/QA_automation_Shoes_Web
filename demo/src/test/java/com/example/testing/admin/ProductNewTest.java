@@ -17,6 +17,7 @@ public class ProductNewTest extends BaseTest {
     @DataProvider(name="DataProductNew")
     public Object[][] getDataProductEdit()
     {
+        String imagePath = TestDataUtil.resolveResourcePath("testdata/Banner_maison.jpeg");
         return new  Object[][] 
         {
           {
@@ -29,7 +30,7 @@ public class ProductNewTest extends BaseTest {
                     "Black,White",
                     "Nova",
                     "Bags",
-                    "c:\\Users\\phang\\OneDrive\\Pictures\\Indie Game Background.jfif"
+                    imagePath
                 )
             }  
         };

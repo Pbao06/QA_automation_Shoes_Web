@@ -2,6 +2,8 @@ package com.example.page;
 
 import org.openqa.selenium.By;
 import com.example.models.*;
+import com.example.page.admin.DashBoardPage;
+
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -63,18 +65,14 @@ public class CheckoutPage extends BasePage {
 
     public int getQuantityProduct() {
         String info = getOrderInfo();
-        String marker = "· Qty";
+        java.util.regex.Matcher m = java.util.regex.Pattern
+                .compile("(?i)qty\\s*:?\\s*(\\d+)")    // (?i) = ignore case
+                .matcher(info);
 
-        int start = info.indexOf(marker);
-
-        if (start == -1) {
-            throw new IllegalStateException(
-                    "Quantity marker not found: " + info);
+        if (!m.find()) {
+            throw new IllegalStateException("Quantity not found: " + info);
         }
-
-        start += marker.length();
-
-        return Integer.parseInt(info.substring(start).trim());
+        return Integer.parseInt(m.group(1));
     }
 
     public CheckoutPage(WebDriver driver) {
@@ -93,10 +91,15 @@ public class CheckoutPage extends BasePage {
         clickRadioTypePayment(optionPayment);
         waitForClickable(btnOrder).click();
 
-        waitForVisible(myOrder); // instead of we wait url -> here we wait a element of another page 
+        waitForVisible(By.xpath("//h1[@data-testid='thank-you-heading' and contains(text(),'Thank you.')]")); // instead of we wait url -> here we wait a element of another page 
         return this;
     }
-
+    public String getOrderCode()
+    {
+        By orderNumber = By.xpath("//span[@data-testid='order-success-number']");
+        waitForVisible(orderNumber);
+        return driver.findElement(orderNumber).getText();        
+    }
     public void countryDropDown(String value) {
         String xpathTemplate = "//option[normalize-space()='{value}']";
         String dynamicString = xpathTemplate.replace("{value}", value);
@@ -130,5 +133,16 @@ public class CheckoutPage extends BasePage {
     public OrderCustomerPage clickOrderPage() {
         waitForVisible(myOrder).click();
         return new OrderCustomerPage(driver);
+    }
+    // this service for addmin 
+    private By accountIcon=By.cssSelector("button[aria-label='Account']");
+    private By accountDropDown=By.xpath("//a[@href='/admin' and normalize-space()='Admin']");
+
+    public DashBoardPage clickAdmin()
+    {
+         TypeClick(accountIcon);
+         waitForClickable(accountDropDown).click();
+         wait.until(ExpectedConditions.urlContains("/admin")); 
+        return new DashBoardPage(driver);
     }
 }

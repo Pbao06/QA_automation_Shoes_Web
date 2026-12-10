@@ -1,11 +1,8 @@
 package com.example.page;
 
 import org.openqa.selenium.WebDriver;
-
 import org.openqa.selenium.By;
-
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class LoginPage extends BasePage {
     private By inputEmail = By.cssSelector("input[type='email']");
@@ -18,12 +15,32 @@ public class LoginPage extends BasePage {
         super(driver);
     }
 
+    /**
+     * Attempts login and expects success (redirects to /home).
+     * Use for valid credentials.
+     */
     public HomePage typeLogin(String email, String pass) {
         TypeInput(inputEmail, email);
         TypeInput(inputPassword, pass);
         driver.findElement(clickButton).click();
         wait.until(ExpectedConditions.urlContains("/home"));
         return new HomePage(driver);
+    }
+
+    /**
+     * Attempts login without waiting for redirect.
+     * Use for invalid credentials where we want to capture the error message.
+     */
+    public LoginPage attemptLogin(String email, String pass) {
+        TypeInput(inputEmail, email);
+        TypeInput(inputPassword, pass);
+        driver.findElement(clickButton).click();
+        // Wait briefly for error message to appear (or not)
+        wait.until(ExpectedConditions.or(
+            ExpectedConditions.urlContains("/home"),
+            ExpectedConditions.visibilityOfElementLocated(errorResponse)
+        ));
+        return this;
     }
 
     public String getTextError() {

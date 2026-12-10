@@ -15,53 +15,132 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.TimeoutException;
 
 public class ProductsAdminPage extends BasePage {
+    // this was refactored 
+    // ===================== BASE LOCATORS =====================
 
-    private By inputSearch = By.cssSelector("input[placeholder='Search products...']");
-    // specific product/id/2
-    private By valueName = By.xpath(
-            "//tr[@data-testid='product-row-2']/td[count(//th[contains(normalize-space(),'Product')]/preceding-sibling::th)+1] //p[1]");
-    private By valueSlug = By.xpath(
-            "//tr[@data-testid='product-row-2']/td[count(//th[contains(normalize-space(),'Product')]/preceding-sibling::th)+1] //p[2]");
-    private By valueBrand = By.xpath(
-            "//tr[@data-testid='product-row-2']/td[count(//th[contains(normalize-space(),'Brand')]/preceding-sibling::th) + 1 ]");
-    private By valueCate = By.xpath(
-            "//tr[@data-testid='product-row-2']/td[count(//th[contains(normalize-space(),'Category')]/preceding-sibling::th)+1]");
-    private By valueSalePrice = By.xpath(
-            "//tr[@data-testid='product-row-2']/td[count(//th[contains(normalize-space(),'Price')]/preceding-sibling::th)+1] //span[1]");
-    private By valuePrice = By.xpath(
-            "//tr[@data-testid='product-row-2']/td[count(//th[contains(normalize-space(),'Price')]/preceding-sibling::th)+1] //span[2]");
-    private By iconEdit = By.xpath("//a[@href='/admin/products/2/edit']");
-    // delete part
-    private String deleteIcon = " //tr[@data-testid='product-row-2'] //button[@aria-label='Delete product']";
+    // Row found by NAME (name must be lowercase, see row(name))
+    private static final String ROW = "//p[contains(translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '%s')]"
+            + "/ancestor::tr[starts-with(@data-testid, 'product-row-')][1]";
+
+    // Row found by ID (used when we already know the id)
+    private static final String ROW_BY_ID = "//tr[@data-testid='product-row-%d']";
+
+    // Suffixes: always RELATIVE to a row xpath
+    private static final String SLUG = "//p[2]";
+    private static final String NAME = "//p[1]";
+    private static final String BRAND = "/td[2]";
+    private static final String CATEGORY = "/td[3]";
+    private static final String SALE_PRICE = "/td[4]//span[1]"; // bold
+    private static final String PRICE = "/td[4]//span[2]"; // strikethrough
+    private static final String EDIT = "//a[contains(@href,'/edit')]";
+    private static final String DELETE = "//button[@aria-label='Delete product']";
+
+    // ===================== OTHER LOCATORS =====================
+
     private By deleteButtonModel = By.xpath(" //button[normalize-space()='Delete']");
-    // adding product
     private By newProductBtn = By.cssSelector("a[href='/admin/products/new']");
 
-    // this is for new product actually
-    // name
+    // ===================== LOCATOR HELPERS =====================
+
+    private String row(String name) {
+        return String.format(ROW, name.toLowerCase().trim());
+    }
+
+    private String rowId(int id) {
+        return String.format(ROW_BY_ID, id);
+    }
+
+    // by name
+    private By rowBy(String name) {
+        return By.xpath(row(name));
+    }
+
+    private By slugBy(String name) {
+        return By.xpath(row(name) + SLUG);
+    }
+
+    private By brandBy(String name) {
+        return By.xpath(row(name) + BRAND);
+    }
+
+    private By categoryBy(String name) {
+        return By.xpath(row(name) + CATEGORY);
+    }
+
+    private By salePriceBy(String name) {
+        return By.xpath(row(name) + SALE_PRICE);
+    }
+
+    private By priceBy(String name) {
+        return By.xpath(row(name) + PRICE);
+    }
+
+    private By editBy(String name) {
+        return By.xpath(row(name) + EDIT);
+    }
+
+    private By deleteBy(String name) {
+        return By.xpath(row(name) + DELETE);
+    }
+
+    // read text of an element
+    private String text(By by) {
+        return waitForVisible(by).getText().trim();
+    }
 
     public ProductsAdminPage(WebDriver driver) {
         super(driver);
     }
 
+    // ===================== DELETE =====================
+
     public boolean deleteProductPre(int id) // id user want to delete
     {
-
-        String newDeleteString = deleteIcon.replace("2", String.valueOf(id));
-        waitForVisible(By.xpath(newDeleteString)).click();
+        waitForVisible(By.xpath(rowId(id) + DELETE)).click();
         waitForVisible(deleteButtonModel).click();
         WebDriverWait waitTemp = new WebDriverWait(
                 driver,
                 Duration.ofSeconds(50));
-        String exampleDeleted = "//tr[@data-testid='product-row-anything']";
-        String actualDeleted = exampleDeleted.replace("anything", String.valueOf(id));
         try {
-            return waitTemp.until(ExpectedConditions.invisibilityOfElementLocated(By.xpath(actualDeleted)));
-
+            return waitTemp.until(ExpectedConditions.invisibilityOfElementLocated(By.xpath(rowId(id))));
         } catch (TimeoutException e) {
             return false;
         }
     }
+
+    public void clickDelete(String name) {
+        waitForClickable(deleteBy(name)).click();
+        waitForVisible(deleteButtonModel).click();
+    }
+
+    // ===================== GETTERS BY NAME =====================
+
+    public String getBrand(String name) {
+        return text(brandBy(name));
+    }
+
+    public String getCategory(String name) {
+        return text(categoryBy(name));
+    }
+
+    public String getSlug(String name) {
+        return text(slugBy(name));
+    }
+
+    public String getSalePrice(String name) {
+        return text(salePriceBy(name));
+    }
+
+    public String getPrice(String name) {
+        return text(priceBy(name));
+    }
+
+    public int getProductId(String name) {
+        String testId = waitForVisible(rowBy(name)).getAttribute("data-testid"); // product-row-7
+        return Integer.parseInt(testId.replace("product-row-", ""));
+    }
+
+    // ===================== NAVIGATION =====================
 
     public ProductNew clickAddProduct() {
         waitForClickable(newProductBtn).click();
@@ -70,77 +149,57 @@ public class ProductsAdminPage extends BasePage {
         return new ProductNew(driver);
     }
 
-    public ProductsAdminPage SearchData() {
-        waitForVisible(inputSearch).sendKeys("Classic");
-        return this;
-    }
-
-    public String getNameProduct() {
-        return waitForVisible(valueName).getText();
-    }
-
-    public ProductEdit clickProductEdit() {
-        waitForClickable(iconEdit).click();
-        wait.until(ExpectedConditions.urlContains("/products/2/edit"));
+    public ProductEdit clickProductEdit(String name) {
+        int id = getProductId(name); // read id BEFORE clicking
+        waitForClickable(editBy(name)).click();
+        wait.until(ExpectedConditions.urlContains("/products/" + id + "/edit"));
         return new ProductEdit(driver);
     }
+
+    // ===================== CHECKS =====================
 
     private String formatCurrency(double amount) {
         return String.format("$%.2f", amount);
     }
 
+    // Same signature as before. Row is found by the NEW product name (after edit).
     public boolean isEditSuccess(ProductEditClass data) {
-        // 1. Lấy và chuẩn hóa dữ liệu từ UI (chuyển hết về lower case & trim)
-        String actualName = waitForVisible(valueName).getText().trim().toLowerCase();
-        String actualSlug = waitForVisible(valueSlug).getText().trim().toLowerCase();
-        String actualBrand = waitForVisible(valueBrand).getText().trim().toLowerCase();
-        String actualCate = waitForVisible(valueCate).getText().trim().toLowerCase();
+        String name = data.getProductName();
 
-        String actualPrice = waitForVisible(valuePrice).getText().trim();
-        String actualSalePrice = waitForVisible(valueSalePrice).getText().trim();
+        String actualSlug = getSlug(name).toLowerCase();
+        String actualBrand = getBrand(name).toLowerCase();
+        String actualCate = getCategory(name).toLowerCase();
+        String actualPrice = getPrice(name);
+        String actualSalePrice = getSalePrice(name);
 
-        // 2. Chuẩn hóa dữ liệu Parameter đầu vào (chuyển về lower case & format giá
-        // tiền)
-        String expectedName = data.getProductName().trim().toLowerCase();
         String expectedSlug = data.getSlug().trim().toLowerCase();
         String expectedBrand = data.getBrand().trim().toLowerCase();
         String expectedCategory = data.getCategory().trim().toLowerCase();
-
         String expectedPrice = formatCurrency(data.getPrice());
         String expectedSalePrice = formatCurrency(data.getSalePrice());
 
-        // 3. Kiểm tra từng trường
-        if (!actualName.contains(expectedName)) {
-            System.err.printf("❌ NAME LỆCH | Expected: '%s' | Actual UI: '%s'%n", expectedName, actualName);
-            return false;
-        }
-
+        // the name is already proven by finding the row, so we check the rest
         if (!actualSlug.contains(expectedSlug)) {
             System.err.printf("❌ SLUG LỆCH | Expected: '%s' | Actual UI: '%s'%n", expectedSlug, actualSlug);
             return false;
         }
-
         if (!actualBrand.contains(expectedBrand)) {
             System.err.printf("❌ BRAND LỆCH | Expected: '%s' | Actual UI: '%s'%n", expectedBrand, actualBrand);
             return false;
         }
-
         if (!actualCate.contains(expectedCategory)) {
             System.err.printf("❌ CATEGORY LỆCH | Expected: '%s' | Actual UI: '%s'%n", expectedCategory, actualCate);
             return false;
         }
-
         if (!actualPrice.contains(expectedPrice)) {
             System.err.printf("❌ PRICE LỆCH | Expected: '%s' | Actual UI: '%s'%n", expectedPrice, actualPrice);
             return false;
         }
-
         if (!actualSalePrice.contains(expectedSalePrice)) {
             System.err.printf("❌ SALE PRICE LỆCH | Expected: '%s' | Actual UI: '%s'%n", expectedSalePrice,
                     actualSalePrice);
             return false;
         }
-
         return true;
     }
 
@@ -152,7 +211,7 @@ public class ProductsAdminPage extends BasePage {
                 By.cssSelector("tr[data-testid^='product-row-']")).size(); // use size because it is list (findElements)
     }
 
-    // Find a product's ID by its name; returns -1 if not found
+    // Find a product's ID by its name (exact match); returns -1 if not found
     public int findProductIdByName(String productName) {
         List<WebElement> rows = driver.findElements(
                 By.cssSelector("tr[data-testid^='product-row-']"));
@@ -167,6 +226,15 @@ public class ProductsAdminPage extends BasePage {
         return -1;
     }
 
+    // compare one field (case-insensitive), print the same error format as before
+    private boolean sameText(String label, String expected, String actual) {
+        if (!actual.equalsIgnoreCase(expected)) {
+            System.err.printf("❌ %s LỆCH | Expected: '%s' | Actual: '%s'%n", label, expected, actual);
+            return false;
+        }
+        return true;
+    }
+
     // Verify new product was added: count increased by 1 AND all fields match
     public boolean checkNewProduct(NewProduct data, int countBefore) {
         // 1. Verify count increased by 1
@@ -176,56 +244,30 @@ public class ProductsAdminPage extends BasePage {
             return false;
         }
 
-        // 2. Find product by name → extract its ID from data-testid
+        // 2. Find product by name (exact) -> id, then use the row by id
         int productId = findProductIdByName(data.getName());
         if (productId == -1) {
             System.err.printf("❌ SẢN PHẨM KHÔNG TÌM THẤY | Name: '%s'%n", data.getName());
             return false;
         }
+        String row = rowId(productId);
 
-        String row = "//tr[@data-testid='product-row-" + productId + "']";
-
-        // 3. Verify individual fields (lowercase text to avoid case mismatches with UI)
-        String actualName = waitForVisible(By.xpath(row + "//p[1]")).getText().trim().toLowerCase();
-        if (!actualName.equals(data.getName().toLowerCase())) {
-            System.err.printf("❌ NAME LỆCH | Expected: '%s' | Actual: '%s'%n", data.getName(), actualName);
+        // 3. Verify fields
+        if (!sameText("NAME", data.getName(), text(By.xpath(row + NAME))))
             return false;
-        }
-
-        String actualSlug = waitForVisible(By.xpath(row + "//p[2]")).getText().trim().toLowerCase();
-        if (!actualSlug.equals(data.getSlug().toLowerCase())) {
-            System.err.printf("❌ SLUG LỆCH | Expected: '%s' | Actual: '%s'%n", data.getSlug(), actualSlug);
+        if (!sameText("SLUG", data.getSlug(), text(By.xpath(row + SLUG))))
             return false;
-        }
-
-        String actualBrand = waitForVisible(By.xpath(row + "/td[2]")).getText().trim().toLowerCase();
-        if (!actualBrand.equals(data.getBrand().toLowerCase())) {
-            System.err.printf("❌ BRAND LỆCH | Expected: '%s' | Actual: '%s'%n", data.getBrand(), actualBrand);
+        if (!sameText("BRAND", data.getBrand(), text(By.xpath(row + BRAND))))
             return false;
-        }
-
-        String actualCategory = waitForVisible(By.xpath(row + "/td[3]")).getText().trim().toLowerCase();
-        if (!actualCategory.equals(data.getCategory().toLowerCase())) {
-            System.err.printf("❌ CATEGORY LỆCH | Expected: '%s' | Actual: '%s'%n", data.getCategory(), actualCategory);
+        if (!sameText("CATEGORY", data.getCategory(), text(By.xpath(row + CATEGORY))))
             return false;
-        }
 
         // Price: span[1] = sale price (bold), span[2] = regular price (strikethrough)
-        String actualSalePrice = waitForVisible(By.xpath(row + "/td[4]//span[1]")).getText().trim();
-        String expectedSalePrice = String.format("$%.2f", data.getSalePrice());
-        if (!actualSalePrice.equals(expectedSalePrice)) {
-            System.err.printf("❌ SALE PRICE LỆCH | Expected: '%s' | Actual: '%s'%n", expectedSalePrice,
-                    actualSalePrice);
+        if (!sameText("SALE PRICE", formatCurrency(data.getSalePrice()), text(By.xpath(row + SALE_PRICE))))
             return false;
-        }
+        if (!sameText("REGULAR PRICE", formatCurrency(data.getPrice()), text(By.xpath(row + PRICE))))
+            return false;
 
-        String actualRegularPrice = waitForVisible(By.xpath(row + "/td[4]//span[2]")).getText().trim();
-        String expectedRegularPrice = String.format("$%.2f", data.getPrice());
-        if (!actualRegularPrice.equals(expectedRegularPrice)) {
-            System.err.printf("❌ REGULAR PRICE LỆCH | Expected: '%s' | Actual: '%s'%n", expectedRegularPrice,
-                    actualRegularPrice);
-            return false;
-        }
         return true;
     }
 }
