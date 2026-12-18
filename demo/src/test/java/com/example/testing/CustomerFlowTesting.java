@@ -53,6 +53,16 @@ public class CustomerFlowTesting extends BaseFlowTest {
         // Bạn có thể dùng object 'checkout' này để quyết định assert gì đó nếu cần
     }
 
+    // ==================== DATA PROVIDER ====================
+
+    @DataProvider(name = "checkoutDataProvider")
+    public Object[][] getCheckoutDataProvider() {
+        return new Object[][] {
+            { new Checkout("Valid", "Phan", "Bao@example.com", " Phan Dinh Phung Q1 district",
+                    "Ho Chi Minh", "232", "United Kingdom", "PayPal", null) }
+        };
+    }
+
     // Nhận dữ liệu 'data' (Checkout) từ DataProvider của TestNG truyền vào
     @Test(dependsOnMethods = {"testNavigateToCheckout"}, dataProvider = "checkoutDataProvider")
     public void testSubmitOrderAndVerifyError(Checkout data) {

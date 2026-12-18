@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="com.example.testing.api.tests.auth.RegisterTest" time="22.606" tests="6" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="java.specification.version" value="25"/>
+    <property name="sun.cpu.isalist" value="amd64"/>
+    <property name="sun.jnu.encoding" value="Cp1258"/>
+    <property name="java.class.path" value="D:\Projects\CODE\Big Shoes Web\AutomationTest\Automation Testing\demo\target\test-classes;D:\Projects\CODE\Big Shoes Web\AutomationTest\Automation Testing\demo\target\classes;C:\Users\phang\.m2\repository\org\seleniumhq\selenium\selenium-java\4.35.0\selenium-java-4.35.0.jar;C:\Users\phang\.m2\repository\org\seleniumhq\selenium\selenium-api\4.35.0\selenium-api-4.35.0.jar;C:\Users\phang\.m2\repository\org\jspecify\jspecify\1.0.0\jspecify-1.0.0.jar;C:\Users\phang\.m2\repository\org\seleniumhq\selenium\selenium-chrome-driver\4.35.0\selenium-chrome-driver-4.35.0.jar;C:\Users\phang\.m2\repository\com\google\auto\service\auto-service-annotations\1.1.1\auto-service-annotations-1.1.1.jar;C:\Users\phang\.m2\repository\org\seleniumhq\selenium\selenium-chromium-driver\4.35.0\selenium-chromium-driver-4.35.0.jar;C:\Users\phang\.m2\repository\org\seleniumhq\selenium\selenium-json\4.35.0\selenium-json-4.35.0.jar;C:\Users\phang\.m2\repository\org\seleniumhq\selenium\selenium-manager\4.35.0\selenium-manager-4.35.0.jar;C:\Users\phang\.m2\repository\org\seleniumhq\selenium\selenium-devtools-v137\4.35.0\selenium-devtools-v137-4.35.0.jar;C:\Users\phang\.m2\repository\org\seleniumhq\selenium\selenium-devtools-v138\4.35.0\selenium-devtools-v138-4.35.0.jar;C:\Users\phang\.m2\repository\org\seleniumhq\selenium\selenium-devtools-v139\4.35.0\selenium-devtools-v139-4.35.0.jar;C:\Users\phang\.m2\repository\org\seleniumhq\selenium\selenium-edge-driver\4.35.0\selenium-edge-driver-4.35.0.jar;C:\Users\phang\.m2\repository\org\seleniumhq\selenium\selenium-firefox-driver\4.35.0\selenium-firefox-driver-4.35.0.jar;C:\Users\phang\.m2\repository\org\seleniumhq\selenium\selenium-http\4.35.0\selenium-http-4.35.0.jar;C:\Users\phang\.m2\repository\org\seleniumhq\selenium\selenium-ie-driver\4.35.0\selenium-ie-driver-4.35.0.jar;C:\Users\phang\.m2\repository\org\seleniumhq\selenium\selenium-remote-driver\4.35.0\selenium-remote-driver-4.35.0.jar;C:\Users\phang\.m2\repository\com\google\guava\guava\33.4.8-jre\guava-33.4.8-jre.jar;C:\Users\phang\.m2\repository\com\google\guava\failureaccess\1.0.3\failureaccess-1.0.3.jar;C:\Users\phang\.m2\repository\com\google\guava\listenablefuture\9999.0-empty-to-avoid-conflict-with-guava\listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar;C:\Users\phang\.m2\repository\com\google\errorprone\error_prone_annotations\2.36.0\error_prone_annotations-2.36.0.jar;C:\Users\phang\.m2\repository\com\google\j2objc\j2objc-annotations\3.0.0\j2objc-annotations-3.0.0.jar;C:\Users\phang\.m2\repository\io\opentelemetry\opentelemetry-api\1.53.0\opentelemetry-api-1.53.0.jar;C:\Users\phang\.m2\repository\io\opentelemetry\opentelemetry-context\1.53.0\opentelemetry-context-1.53.0.jar;C:\Users\phang\.m2\repository\io\opentelemetry\opentelemetry-common\1.53.0\opentelemetry-common-1.53.0.jar;C:\Users\phang\.m2\repository\io\opentelemetry\opentelemetry-exporter-logging\1.53.0\opentelemetry-exporter-logging-1.53.0.jar;C:\Users\phang\.m2\repository\io\opentelemetry\opentelemetry-sdk-common\1.53.0\opentelemetry-sdk-common-1.53.0.jar;C:\Users\phang\.m2\repository\io\opentelemetry\opentelemetry-sdk-extension-autoconfigure-spi\1.53.0\opentelemetry-sdk-extension-autoconfigure-spi-1.53.0.jar;C:\Users\phang\.m2\repository\io\opentelemetry\opentelemetry-sdk-extension-autoconfigure\1.53.0\opentelemetry-sdk-extension-autoconfigure-1.53.0.jar;C:\Users\phang\.m2\repository\io\opentelemetry\opentelemetry-sdk-trace\1.53.0\opentelemetry-sdk-trace-1.53.0.jar;C:\Users\phang\.m2\repository\io\opentelemetry\opentelemetry-sdk\1.53.0\opentelemetry-sdk-1.53.0.jar;C:\Users\phang\.m2\repository\io\opentelemetry\opentelemetry-sdk-metrics\1.53.0\opentelemetry-sdk-metrics-1.53.0.jar;C:\Users\phang\.m2\repository\io\opentelemetry\opentelemetry-sdk-logs\1.53.0\opentelemetry-sdk-logs-1.53.0.jar;C:\Users\phang\.m2\repository\net\bytebuddy\byte-buddy\1.17.6\byte-buddy-1.17.6.jar;C:\Users\phang\.m2\repository\org\seleniumhq\selenium\selenium-os\4.35.0\selenium-os-4.35.0.jar;C:\Users\phang\.m2\repository\org\apache\commons\commons-exec\1.5.0\commons-exec-1.5.0.jar;C:\Users\phang\.m2\repository\org\seleniumhq\selenium\selenium-safari-driver\4.35.0\selenium-safari-driver-4.35.0.jar;C:\Users\phang\.m2\repository\org\seleniumhq\selenium\selenium-support\4.35.0\selenium-support-4.35.0.jar;C:\Users\phang\.m2\repository\com\aventstack\extentreports\5.1.2\extentreports-5.1.2.jar;C:\Users\phang\.m2\repository\io\reactivex\rxjava3\rxjava\3.1.6\rxjava-3.1.6.jar;C:\Users\phang\.m2\repository\org\reactivestreams\reactive-streams\1.0.4\reactive-streams-1.0.4.jar;C:\Users\phang\.m2\repository\org\freemarker\freemarker\2.3.32\freemarker-2.3.32.jar;C:\Users\phang\.m2\repository\org\projectlombok\lombok\1.18.26\lombok-1.18.26.jar;C:\Users\phang\.m2\repository\com\google\code\gson\gson\2.10.1\gson-2.10.1.jar;C:\Users\phang\.m2\repository\io\github\bonigarcia\webdrivermanager\5.7.0\webdrivermanager-5.7.0.jar;C:\Users\phang\.m2\repository\org\slf4j\slf4j-api\2.0.12\slf4j-api-2.0.12.jar;C:\Users\phang\.m2\repository\com\github\docker-java\docker-java\3.3.5\docker-java-3.3.5.jar;C:\Users\phang\.m2\repository\com\github\docker-java\docker-java-core\3.3.5\docker-java-core-3.3.5.jar;C:\Users\phang\.m2\repository\com\github\docker-java\docker-java-api\3.3.5\docker-java-api-3.3.5.jar;C:\Users\phang\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.10.3\jackson-annotations-2.10.3.jar;C:\Users\phang\.m2\repository\com\fasterxml\jackson\core\jackson-databind\2.10.3\jackson-databind-2.10.3.jar;C:\Users\phang\.m2\repository\com\fasterxml\jackson\core\jackson-core\2.10.3\jackson-core-2.10.3.jar;C:\Users\phang\.m2\repository\org\bouncycastle\bcpkix-jdk18on\1.76\bcpkix-jdk18on-1.76.jar;C:\Users\phang\.m2\repository\org\bouncycastle\bcprov-jdk18on\1.76\bcprov-jdk18on-1.76.jar;C:\Users\phang\.m2\repository\org\bouncycastle\bcutil-jdk18on\1.76\bcutil-jdk18on-1.76.jar;C:\Users\phang\.m2\repository\org\slf4j\jcl-over-slf4j\1.7.30\jcl-over-slf4j-1.7.30.jar;C:\Users\phang\.m2\repository\com\github\docker-java\docker-java-transport-httpclient5\3.3.5\docker-java-transport-httpclient5-3.3.5.jar;C:\Users\phang\.m2\repository\com\github\docker-java\docker-java-transport\3.3.5\docker-java-transport-3.3.5.jar;C:\Users\phang\.m2\repository\net\java\dev\jna\jna\5.13.0\jna-5.13.0.jar;C:\Users\phang\.m2\repository\org\brotli\dec\0.1.2\dec-0.1.2.jar;C:\Users\phang\.m2\repository\org\apache\commons\commons-lang3\3.14.0\commons-lang3-3.14.0.jar;C:\Users\phang\.m2\repository\org\apache\commons\commons-compress\1.26.0\commons-compress-1.26.0.jar;C:\Users\phang\.m2\repository\commons-io\commons-io\2.15.1\commons-io-2.15.1.jar;C:\Users\phang\.m2\repository\org\apache\httpcomponents\client5\httpclient5\5.2.1\httpclient5-5.2.1.jar;C:\Users\phang\.m2\repository\org\apache\httpcomponents\core5\httpcore5\5.2\httpcore5-5.2.jar;C:\Users\phang\.m2\repository\org\apache\httpcomponents\core5\httpcore5-h2\5.2\httpcore5-h2-5.2.jar;C:\Users\phang\.m2\repository\org\testng\testng\7.11.0\testng-7.11.0.jar;C:\Users\phang\.m2\repository\org\jcommander\jcommander\1.83\jcommander-1.83.jar;C:\Users\phang\.m2\repository\org\webjars\jquery\3.7.1\jquery-3.7.1.jar;C:\Users\phang\.m2\repository\io\qameta\allure\allure-testng\2.23.0\allure-testng-2.23.0.jar;C:\Users\phang\.m2\repository\io\qameta\allure\allure-java-commons\2.23.0\allure-java-commons-2.23.0.jar;C:\Users\phang\.m2\repository\io\qameta\allure\allure-model\2.23.0\allure-model-2.23.0.jar;C:\Users\phang\.m2\repository\io\qameta\allure\allure-test-filter\2.23.0\allure-test-filter-2.23.0.jar;C:\Users\phang\.m2\repository\io\rest-assured\rest-assured\5.4.0\rest-assured-5.4.0.jar;C:\Users\phang\.m2\repository\org\apache\groovy\groovy\4.0.16\groovy-4.0.16.jar;C:\Users\phang\.m2\repository\org\apache\groovy\groovy-xml\4.0.16\groovy-xml-4.0.16.jar;C:\Users\phang\.m2\repository\org\apache\httpcomponents\httpclient\4.5.13\httpclient-4.5.13.jar;C:\Users\phang\.m2\repository\org\apache\httpcomponents\httpcore\4.4.13\httpcore-4.4.13.jar;C:\Users\phang\.m2\repository\commons-logging\commons-logging\1.2\commons-logging-1.2.jar;C:\Users\phang\.m2\repository\commons-codec\commons-codec\1.11\commons-codec-1.11.jar;C:\Users\phang\.m2\repository\org\apache\httpcomponents\httpmime\4.5.13\httpmime-4.5.13.jar;C:\Users\phang\.m2\repository\org\hamcrest\hamcrest\2.2\hamcrest-2.2.jar;C:\Users\phang\.m2\repository\org\ccil\cowan\tagsoup\tagsoup\1.2.1\tagsoup-1.2.1.jar;C:\Users\phang\.m2\repository\io\rest-assured\json-path\5.4.0\json-path-5.4.0.jar;C:\Users\phang\.m2\repository\org\apache\groovy\groovy-json\4.0.16\groovy-json-4.0.16.jar;C:\Users\phang\.m2\repository\io\rest-assured\rest-assured-common\5.4.0\rest-assured-common-5.4.0.jar;C:\Users\phang\.m2\repository\io\rest-assured\xml-path\5.4.0\xml-path-5.4.0.jar;"/>
+    <property name="java.vm.vendor" value="Eclipse Adoptium"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="user.variant" value=""/>
+    <property name="java.vendor.url" value="https://adoptium.net/"/>
+    <property name="user.timezone" value="Asia/Saigon"/>
+    <property name="os.name" value="Windows 10"/>
+    <property name="java.vm.specification.version" value="25"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="US"/>
+    <property name="sun.boot.library.path" value="C:\Program Files\Eclipse Adoptium\jdk-25.0.5.8-hotspot\bin"/>
+    <property name="sun.java.command" value="C:\Users\phang\AppData\Local\Temp\surefire13847297080751630351\surefirebooter-20261216145654012_3.jar C:\Users\phang\AppData\Local\Temp\surefire13847297080751630351 2026-12-16T14-56-53_559-jvmRun1 surefire-20261216145654012_1tmp surefire_0-20261216145654012_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="test" value="com.example.testing.api.tests.auth.RegisterTest"/>
+    <property name="surefire.test.class.path" value="D:\Projects\CODE\Big Shoes Web\AutomationTest\Automation Testing\demo\target\test-classes;D:\Projects\CODE\Big Shoes Web\AutomationTest\Automation Testing\demo\target\classes;C:\Users\phang\.m2\repository\org\seleniumhq\selenium\selenium-java\4.35.0\selenium-java-4.35.0.jar;C:\Users\phang\.m2\repository\org\seleniumhq\selenium\selenium-api\4.35.0\selenium-api-4.35.0.jar;C:\Users\phang\.m2\repository\org\jspecify\jspecify\1.0.0\jspecify-1.0.0.jar;C:\Users\phang\.m2\repository\org\seleniumhq\selenium\selenium-chrome-driver\4.35.0\selenium-chrome-driver-4.35.0.jar;C:\Users\phang\.m2\repository\com\google\auto\service\auto-service-annotations\1.1.1\auto-service-annotations-1.1.1.jar;C:\Users\phang\.m2\repository\org\seleniumhq\selenium\selenium-chromium-driver\4.35.0\selenium-chromium-driver-4.35.0.jar;C:\Users\phang\.m2\repository\org\seleniumhq\selenium\selenium-json\4.35.0\selenium-json-4.35.0.jar;C:\Users\phang\.m2\repository\org\seleniumhq\selenium\selenium-manager\4.35.0\selenium-manager-4.35.0.jar;C:\Users\phang\.m2\repository\org\seleniumhq\selenium\selenium-devtools-v137\4.35.0\selenium-devtools-v137-4.35.0.jar;C:\Users\phang\.m2\repository\org\seleniumhq\selenium\selenium-devtools-v138\4.35.0\selenium-devtools-v138-4.35.0.jar;C:\Users\phang\.m2\repository\org\seleniumhq\selenium\selenium-devtools-v139\4.35.0\selenium-devtools-v139-4.35.0.jar;C:\Users\phang\.m2\repository\org\seleniumhq\selenium\selenium-edge-driver\4.35.0\selenium-edge-driver-4.35.0.jar;C:\Users\phang\.m2\repository\org\seleniumhq\selenium\selenium-firefox-driver\4.35.0\selenium-firefox-driver-4.35.0.jar;C:\Users\phang\.m2\repository\org\seleniumhq\selenium\selenium-http\4.35.0\selenium-http-4.35.0.jar;C:\Users\phang\.m2\repository\org\seleniumhq\selenium\selenium-ie-driver\4.35.0\selenium-ie-driver-4.35.0.jar;C:\Users\phang\.m2\repository\org\seleniumhq\selenium\selenium-remote-driver\4.35.0\selenium-remote-driver-4.35.0.jar;C:\Users\phang\.m2\repository\com\google\guava\guava\33.4.8-jre\guava-33.4.8-jre.jar;C:\Users\phang\.m2\repository\com\google\guava\failureaccess\1.0.3\failureaccess-1.0.3.jar;C:\Users\phang\.m2\repository\com\google\guava\listenablefuture\9999.0-empty-to-avoid-conflict-with-guava\listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar;C:\Users\phang\.m2\repository\com\google\errorprone\error_prone_annotations\2.36.0\error_prone_annotations-2.36.0.jar;C:\Users\phang\.m2\repository\com\google\j2objc\j2objc-annotations\3.0.0\j2objc-annotations-3.0.0.jar;C:\Users\phang\.m2\repository\io\opentelemetry\opentelemetry-api\1.53.0\opentelemetry-api-1.53.0.jar;C:\Users\phang\.m2\repository\io\opentelemetry\opentelemetry-context\1.53.0\opentelemetry-context-1.53.0.jar;C:\Users\phang\.m2\repository\io\opentelemetry\opentelemetry-common\1.53.0\opentelemetry-common-1.53.0.jar;C:\Users\phang\.m2\repository\io\opentelemetry\opentelemetry-exporter-logging\1.53.0\opentelemetry-exporter-logging-1.53.0.jar;C:\Users\phang\.m2\repository\io\opentelemetry\opentelemetry-sdk-common\1.53.0\opentelemetry-sdk-common-1.53.0.jar;C:\Users\phang\.m2\repository\io\opentelemetry\opentelemetry-sdk-extension-autoconfigure-spi\1.53.0\opentelemetry-sdk-extension-autoconfigure-spi-1.53.0.jar;C:\Users\phang\.m2\repository\io\opentelemetry\opentelemetry-sdk-extension-autoconfigure\1.53.0\opentelemetry-sdk-extension-autoconfigure-1.53.0.jar;C:\Users\phang\.m2\repository\io\opentelemetry\opentelemetry-sdk-trace\1.53.0\opentelemetry-sdk-trace-1.53.0.jar;C:\Users\phang\.m2\repository\io\opentelemetry\opentelemetry-sdk\1.53.0\opentelemetry-sdk-1.53.0.jar;C:\Users\phang\.m2\repository\io\opentelemetry\opentelemetry-sdk-metrics\1.53.0\opentelemetry-sdk-metrics-1.53.0.jar;C:\Users\phang\.m2\repository\io\opentelemetry\opentelemetry-sdk-logs\1.53.0\opentelemetry-sdk-logs-1.53.0.jar;C:\Users\phang\.m2\repository\net\bytebuddy\byte-buddy\1.17.6\byte-buddy-1.17.6.jar;C:\Users\phang\.m2\repository\org\seleniumhq\selenium\selenium-os\4.35.0\selenium-os-4.35.0.jar;C:\Users\phang\.m2\repository\org\apache\commons\commons-exec\1.5.0\commons-exec-1.5.0.jar;C:\Users\phang\.m2\repository\org\seleniumhq\selenium\selenium-safari-driver\4.35.0\selenium-safari-driver-4.35.0.jar;C:\Users\phang\.m2\repository\org\seleniumhq\selenium\selenium-support\4.35.0\selenium-support-4.35.0.jar;C:\Users\phang\.m2\repository\com\aventstack\extentreports\5.1.2\extentreports-5.1.2.jar;C:\Users\phang\.m2\repository\io\reactivex\rxjava3\rxjava\3.1.6\rxjava-3.1.6.jar;C:\Users\phang\.m2\repository\org\reactivestreams\reactive-streams\1.0.4\reactive-streams-1.0.4.jar;C:\Users\phang\.m2\repository\org\freemarker\freemarker\2.3.32\freemarker-2.3.32.jar;C:\Users\phang\.m2\repository\org\projectlombok\lombok\1.18.26\lombok-1.18.26.jar;C:\Users\phang\.m2\repository\com\google\code\gson\gson\2.10.1\gson-2.10.1.jar;C:\Users\phang\.m2\repository\io\github\bonigarcia\webdrivermanager\5.7.0\webdrivermanager-5.7.0.jar;C:\Users\phang\.m2\repository\org\slf4j\slf4j-api\2.0.12\slf4j-api-2.0.12.jar;C:\Users\phang\.m2\repository\com\github\docker-java\docker-java\3.3.5\docker-java-3.3.5.jar;C:\Users\phang\.m2\repository\com\github\docker-java\docker-java-core\3.3.5\docker-java-core-3.3.5.jar;C:\Users\phang\.m2\repository\com\github\docker-java\docker-java-api\3.3.5\docker-java-api-3.3.5.jar;C:\Users\phang\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.10.3\jackson-annotations-2.10.3.jar;C:\Users\phang\.m2\repository\com\fasterxml\jackson\core\jackson-databind\2.10.3\jackson-databind-2.10.3.jar;C:\Users\phang\.m2\repository\com\fasterxml\jackson\core\jackson-core\2.10.3\jackson-core-2.10.3.jar;C:\Users\phang\.m2\repository\org\bouncycastle\bcpkix-jdk18on\1.76\bcpkix-jdk18on-1.76.jar;C:\Users\phang\.m2\repository\org\bouncycastle\bcprov-jdk18on\1.76\bcprov-jdk18on-1.76.jar;C:\Users\phang\.m2\repository\org\bouncycastle\bcutil-jdk18on\1.76\bcutil-jdk18on-1.76.jar;C:\Users\phang\.m2\repository\org\slf4j\jcl-over-slf4j\1.7.30\jcl-over-slf4j-1.7.30.jar;C:\Users\phang\.m2\repository\com\github\docker-java\docker-java-transport-httpclient5\3.3.5\docker-java-transport-httpclient5-3.3.5.jar;C:\Users\phang\.m2\repository\com\github\docker-java\docker-java-transport\3.3.5\docker-java-transport-3.3.5.jar;C:\Users\phang\.m2\repository\net\java\dev\jna\jna\5.13.0\jna-5.13.0.jar;C:\Users\phang\.m2\repository\org\brotli\dec\0.1.2\dec-0.1.2.jar;C:\Users\phang\.m2\repository\org\apache\commons\commons-lang3\3.14.0\commons-lang3-3.14.0.jar;C:\Users\phang\.m2\repository\org\apache\commons\commons-compress\1.26.0\commons-compress-1.26.0.jar;C:\Users\phang\.m2\repository\commons-io\commons-io\2.15.1\commons-io-2.15.1.jar;C:\Users\phang\.m2\repository\org\apache\httpcomponents\client5\httpclient5\5.2.1\httpclient5-5.2.1.jar;C:\Users\phang\.m2\repository\org\apache\httpcomponents\core5\httpcore5\5.2\httpcore5-5.2.jar;C:\Users\phang\.m2\repository\org\apache\httpcomponents\core5\httpcore5-h2\5.2\httpcore5-h2-5.2.jar;C:\Users\phang\.m2\repository\org\testng\testng\7.11.0\testng-7.11.0.jar;C:\Users\phang\.m2\repository\org\jcommander\jcommander\1.83\jcommander-1.83.jar;C:\Users\phang\.m2\repository\org\webjars\jquery\3.7.1\jquery-3.7.1.jar;C:\Users\phang\.m2\repository\io\qameta\allure\allure-testng\2.23.0\allure-testng-2.23.0.jar;C:\Users\phang\.m2\repository\io\qameta\allure\allure-java-commons\2.23.0\allure-java-commons-2.23.0.jar;C:\Users\phang\.m2\repository\io\qameta\allure\allure-model\2.23.0\allure-model-2.23.0.jar;C:\Users\phang\.m2\repository\io\qameta\allure\allure-test-filter\2.23.0\allure-test-filter-2.23.0.jar;C:\Users\phang\.m2\repository\io\rest-assured\rest-assured\5.4.0\rest-assured-5.4.0.jar;C:\Users\phang\.m2\repository\org\apache\groovy\groovy\4.0.16\groovy-4.0.16.jar;C:\Users\phang\.m2\repository\org\apache\groovy\groovy-xml\4.0.16\groovy-xml-4.0.16.jar;C:\Users\phang\.m2\repository\org\apache\httpcomponents\httpclient\4.5.13\httpclient-4.5.13.jar;C:\Users\phang\.m2\repository\org\apache\httpcomponents\httpcore\4.4.13\httpcore-4.4.13.jar;C:\Users\phang\.m2\repository\commons-logging\commons-logging\1.2\commons-logging-1.2.jar;C:\Users\phang\.m2\repository\commons-codec\commons-codec\1.11\commons-codec-1.11.jar;C:\Users\phang\.m2\repository\org\apache\httpcomponents\httpmime\4.5.13\httpmime-4.5.13.jar;C:\Users\phang\.m2\repository\org\hamcrest\hamcrest\2.2\hamcrest-2.2.jar;C:\Users\phang\.m2\repository\org\ccil\cowan\tagsoup\tagsoup\1.2.1\tagsoup-1.2.1.jar;C:\Users\phang\.m2\repository\io\rest-assured\json-path\5.4.0\json-path-5.4.0.jar;C:\Users\phang\.m2\repository\org\apache\groovy\groovy-json\4.0.16\groovy-json-4.0.16.jar;C:\Users\phang\.m2\repository\io\rest-assured\rest-assured-common\5.4.0\rest-assured-common-5.4.0.jar;C:\Users\phang\.m2\repository\io\rest-assured\xml-path\5.4.0\xml-path-5.4.0.jar;"/>
+    <property name="allure.results.directory" value="D:\Projects\CODE\Big Shoes Web\AutomationTest\Automation Testing\demo\target/allure-results"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="C:\Users\phang"/>
+    <property name="user.language" value="en"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2026-10-20"/>
+    <property name="java.home" value="C:\Program Files\Eclipse Adoptium\jdk-25.0.5.8-hotspot"/>
+    <property name="file.separator" value="\"/>
+    <property name="basedir" value="D:\Projects\CODE\Big Shoes Web\AutomationTest\Automation Testing\demo"/>
+    <property name="java.vm.compressedOopsMode" value="32-bit"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="surefire.real.class.path" value="C:\Users\phang\AppData\Local\Temp\surefire13847297080751630351\surefirebooter-20261216145654012_3.jar"/>
+    <property name="user.script" value=""/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="25.0.5+8-LTS"/>
+    <property name="user.name" value="phang"/>
+    <property name="stdout.encoding" value="Cp1258"/>
+    <property name="path.separator" value=";"/>
+    <property name="os.version" value="10.0"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="java.vendor.version" value="Temurin-25.0.5+8"/>
+    <property name="localRepository" value="C:\Users\phang\.m2\repository"/>
+    <property name="java.vendor.url.bug" value="https://github.com/adoptium/adoptium-support/issues"/>
+    <property name="java.io.tmpdir" value="C:\Users\phang\AppData\Local\Temp\"/>
+    <property name="java.version" value="25.0.5"/>
+    <property name="user.dir" value="D:\Projects\CODE\Big Shoes Web\AutomationTest\Automation Testing\demo"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="sun.os.patch.level" value=""/>
+    <property name="native.encoding" value="Cp1258"/>
+    <property name="java.library.path" value="C:\Program Files\Eclipse Adoptium\jdk-25.0.5.8-hotspot\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\Program Files\Eclipse Adoptium\jdk-25.0.5.8-hotspot\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\dotnet\;C:\Program Files (x86)\Microsoft SQL Server\160\Tools\Binn\;C:\Program Files\Microsoft SQL Server\160\Tools\Binn\;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files\Microsoft SQL Server\160\DTS\Binn\;C:\Program Files\nodejs\;C:\Program Files\WSL\;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\dotnet\;C:\Program Files (x86)\Microsoft SQL Server\160\Tools\Binn\;C:\Program Files\Microsoft SQL Server\160\Tools\Binn\;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files\Microsoft SQL Server\160\DTS\Binn\;C:\Program Files\nodejs\;C:\Program Files\WSL\;C:\Users\phang\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\phang\AppData\Local\Programs\Python\Python312\;C:\Users\phang\AppData\Local\Programs\Python\Python314\Scripts\;C:\Users\phang\AppData\Local\Programs\Python\Python314\;C:\Users\phang\AppData\Local\Programs\Python\Launcher\;C:\Users\phang\.local\bin;C:\Users\phang\AppData\Local\Microsoft\WindowsApps;C:\Users\phang\AppData\Local\Programs\Git\cmd;C:\Users\phang\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\phang\.dotnet\tool;C:\Users\phang\Downloads\apache-maven-3.9.16-bin\apache-maven-3.9.16\bin;;C:\Users\phang\AppData\Local\Programs\Ollama;."/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="stderr.encoding" value="Cp1258"/>
+    <property name="java.vendor" value="Eclipse Adoptium"/>
+    <property name="java.vm.version" value="25.0.5+8-LTS"/>
+    <property name="stdin.encoding" value="Cp1258"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="java.class.version" value="69.0"/>
+  </properties>
+  <testcase name="registerScenarios[com.example.testing.api.models.auth.RegisterTestData@4201a617](1)" classname="com.example.testing.api.tests.auth.RegisterTest" time="13.745">
+    <system-out><![CDATA[═══════════════════════════════════════════════════════════════════════════════
+ TEST CASE ID : REGISTER-01
+ SCENARIO     : Valid user registration
+ METHOD       : POST
+ ENDPOINT     : /api/Auth/register
+ REQUEST BODY : { firstName: "Nguyen Van", lastName: "An", email: "khachhang.1797407819156@example.com", password: "****", confirmPassword: "****" }
+════════════════════════════════════════════════════════════════════════════════
+═══════════════════════════════════════════════════════════════════════════════
+ TEST CASE ID : REGISTER-01
+ SCENARIO     : Valid user registration
+ STATUS CODE  : 200 (expected: 200)
+ RESPONSE TIME: 11285 ms
+ RESPONSE BODY: {"success":true,"message":"Đăng ký thành công","data":{"message":"Đăng ký thành công","email":"khachhang.1797407819156@example.com"}}
+════════════════════════════════════════════════════════════════════════════════
+ RESULT      : PASS - Valid user registration
+════════════════════════════════════════════════════════════════════════════════
+]]></system-out>
+    <system-err><![CDATA[SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+]]></system-err>
+  </testcase>
+  <testcase name="registerScenarios[com.example.testing.api.models.auth.RegisterTestData@395f52ed](2)" classname="com.example.testing.api.tests.auth.RegisterTest" time="2.411">
+    <system-out><![CDATA[═══════════════════════════════════════════════════════════════════════════════
+ TEST CASE ID : REGISTER-02
+ SCENARIO     : Duplicate email
+ METHOD       : POST
+ ENDPOINT     : /api/Auth/register
+ REQUEST BODY : { firstName: "Nguyen Van", lastName: "An", email: "admin@example.com", password: "****", confirmPassword: "****" }
+════════════════════════════════════════════════════════════════════════════════
+═══════════════════════════════════════════════════════════════════════════════
+ TEST CASE ID : REGISTER-02
+ SCENARIO     : Duplicate email
+ STATUS CODE  : 409 (expected: 409)
+ RESPONSE TIME: 2334 ms
+ RESPONSE BODY: {"success":false,"message":"Email \u0111\u00E3 t\u1ED3n t\u1EA1i.","statusCode":409}
+════════════════════════════════════════════════════════════════════════════════
+ RESULT      : PASS - Duplicate email
+════════════════════════════════════════════════════════════════════════════════
+]]></system-out>
+  </testcase>
+  <testcase name="registerScenarios[com.example.testing.api.models.auth.RegisterTestData@4168f3d9](3)" classname="com.example.testing.api.tests.auth.RegisterTest" time="1.184">
+    <system-out><![CDATA[═══════════════════════════════════════════════════════════════════════════════
+ TEST CASE ID : REGISTER-03
+ SCENARIO     : Empty firstName and lastName
+ METHOD       : POST
+ ENDPOINT     : /api/Auth/register
+ REQUEST BODY : { firstName: "", lastName: "", email: "khachhang.1797407819156@example.com", password: "****", confirmPassword: "****" }
+════════════════════════════════════════════════════════════════════════════════
+═══════════════════════════════════════════════════════════════════════════════
+ TEST CASE ID : REGISTER-03
+ SCENARIO     : Empty firstName and lastName
+ STATUS CODE  : 400 (expected: 400)
+ RESPONSE TIME: 1125 ms
+ RESPONSE BODY: {"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"One or more validation errors occurred.","status":400,"errors":{"LastName":["The LastName field is required.","The field LastName must be a string with a minimum length of 2 and a maximum length of 100."],"FirstName":["The FirstName field is required.","The field FirstName must be a string with a minimum length of 2 and a maximum length of 100."]},"traceId":"00-4b5edb3730e464765296a1cc85a8f5ef-c12b7bf6efe2f576-00"}
+════════════════════════════════════════════════════════════════════════════════
+ RESULT      : PASS - Empty firstName and lastName
+════════════════════════════════════════════════════════════════════════════════
+]]></system-out>
+  </testcase>
+  <testcase name="registerScenarios[com.example.testing.api.models.auth.RegisterTestData@2a0b901c](4)" classname="com.example.testing.api.tests.auth.RegisterTest" time="0.473">
+    <system-out><![CDATA[═══════════════════════════════════════════════════════════════════════════════
+ TEST CASE ID : REGISTER-04
+ SCENARIO     : Weak password
+ METHOD       : POST
+ ENDPOINT     : /api/Auth/register
+ REQUEST BODY : { firstName: "Nguyen Van", lastName: "An", email: "khachhang.1797407819156@example.com", password: "****", confirmPassword: "****" }
+════════════════════════════════════════════════════════════════════════════════
+═══════════════════════════════════════════════════════════════════════════════
+ TEST CASE ID : REGISTER-04
+ SCENARIO     : Weak password
+ STATUS CODE  : 400 (expected: 400)
+ RESPONSE TIME: 448 ms
+ RESPONSE BODY: {"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"One or more validation errors occurred.","status":400,"errors":{"Password":["The field Password must be a string with a minimum length of 6 and a maximum length of 100."]},"traceId":"00-d89b709af3fa9f44746c38f73c2d6dd6-9ae88e2f4833b05f-00"}
+════════════════════════════════════════════════════════════════════════════════
+ RESULT      : PASS - Weak password
+════════════════════════════════════════════════════════════════════════════════
+]]></system-out>
+  </testcase>
+  <testcase name="registerScenarios[com.example.testing.api.models.auth.RegisterTestData@723e3c17](5)" classname="com.example.testing.api.tests.auth.RegisterTest" time="0.434">
+    <system-out><![CDATA[═══════════════════════════════════════════════════════════════════════════════
+ TEST CASE ID : REGISTER-05
+ SCENARIO     : Invalid email format
+ METHOD       : POST
+ ENDPOINT     : /api/Auth/register
+ REQUEST BODY : { firstName: "Nguyen Van", lastName: "An", email: "invalid-email", password: "****", confirmPassword: "****" }
+════════════════════════════════════════════════════════════════════════════════
+═══════════════════════════════════════════════════════════════════════════════
+ TEST CASE ID : REGISTER-05
+ SCENARIO     : Invalid email format
+ STATUS CODE  : 400 (expected: 400)
+ RESPONSE TIME: 432 ms
+ RESPONSE BODY: {"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"One or more validation errors occurred.","status":400,"errors":{"Email":["The Email field is not a valid e-mail address."]},"traceId":"00-fb695c44341f801f05993d5585d0dbed-5b4d3ceb6e27d953-00"}
+════════════════════════════════════════════════════════════════════════════════
+ RESULT      : PASS - Invalid email format
+════════════════════════════════════════════════════════════════════════════════
+]]></system-out>
+  </testcase>
+  <testcase name="registerScenarios[com.example.testing.api.models.auth.RegisterTestData@31ab1e67](6)" classname="com.example.testing.api.tests.auth.RegisterTest" time="0.496">
+    <system-out><![CDATA[═══════════════════════════════════════════════════════════════════════════════
+ TEST CASE ID : REGISTER-06
+ SCENARIO     : Password mismatch
+ METHOD       : POST
+ ENDPOINT     : /api/Auth/register
+ REQUEST BODY : { firstName: "Nguyen Van", lastName: "An", email: "khachhang.1797407819156@example.com", password: "****", confirmPassword: "****" }
+════════════════════════════════════════════════════════════════════════════════
+═══════════════════════════════════════════════════════════════════════════════
+ TEST CASE ID : REGISTER-06
+ SCENARIO     : Password mismatch
+ STATUS CODE  : 400 (expected: 400)
+ RESPONSE TIME: 491 ms
+ RESPONSE BODY: {"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"One or more validation errors occurred.","status":400,"errors":{"ConfirmPassword":["'ConfirmPassword' and 'Password' do not match."]},"traceId":"00-36e4ea7ca737028fa2d3d681b67746d4-9c036a9042190e68-00"}
+════════════════════════════════════════════════════════════════════════════════
+ RESULT      : PASS - Password mismatch
+════════════════════════════════════════════════════════════════════════════════
+]]></system-out>
+  </testcase>
+</testsuite>

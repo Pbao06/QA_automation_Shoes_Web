@@ -1,24 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-<suite name="Big Shoes Automation Suite" preserve-order="true">
-    <!-- Run all tests belonging to 'smoke' group and exclude 'wip' -->
+<suite name="Big Shoes Automation Suite" preserve-order="true" parallel="false" thread-count="1">
+
+    <listeners>
+        <listener class-name="com.example.testing.TestListener"/>
+        <listener class-name="io.qameta.allure.testng.AllureTestNg"/>
+    </listeners>
+
+    <!-- ==================== SMOKE TESTS ==================== -->
     <test name="Smoke Tests">
+        <groups>
+            <run>
+                <include name="smoke"/>
+                <exclude name="wip"/>
+            </run>
+        </groups>
         <classes>
-             <class name="com.example.testing.BaseSuite"/>
-            <class name="com.example.testing.LoginTest">
-               <methods>
-                   <include name="validLogin"/>
-               </methods>
-            </class>
+            <class name="com.example.testing.LoginTest"/>
+            <class name="com.example.testing.SearchTest"/>
+            <class name="com.example.testing.ProductDetailTest"/>
+            <class name="com.example.testing.admin.OrderAdminTest"/>
+            <class name="com.example.testing.admin.BrandTest"/>
+            <class name="com.example.testing.admin.CategoryTest"/>
+            <class name="com.example.testing.admin.DashBoardTest"/>
         </classes>
     </test>
 
-    <!-- Uncomment these blocks when you are ready to run regression suites -->
-    <!--
+    <!-- ==================== USER REGRESSION TESTS ==================== -->
     <test name="User Regression">
         <groups>
             <run>
                 <include name="regression"/>
+                <exclude name="wip"/>
             </run>
         </groups>
         <classes>
@@ -29,21 +42,21 @@
             <class name="com.example.testing.CustomerFlowTesting"/>
         </classes>
     </test>
-    -->
 
-    <!--
+    <!-- ==================== ADMIN REGRESSION TESTS ==================== -->
     <test name="Admin Regression">
         <groups>
             <run>
                 <include name="admin"/>
+                <exclude name="wip"/>
             </run>
         </groups>
         <classes>
-            <class name="com.example.testing.admin.OrderTest"/>
+            <class name="com.example.testing.admin.OrderAdminTest"/>
             <class name="com.example.testing.admin.ProductsTest"/>
-            <class name="com.example.testing.admin.ProductEdit"/>
+            <class name="com.example.testing.admin.ProductEditTesting"/>
             <class name="com.example.testing.admin.ProductNewTest"/>
         </classes>
     </test>
-    -->
+
 </suite>

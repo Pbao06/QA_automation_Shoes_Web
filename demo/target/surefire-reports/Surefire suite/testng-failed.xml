@@ -3,14 +3,12 @@
 <suite name="Failed suite [Surefire suite]" verbose="0">
   <test thread-count="5" name="Surefire test(failed)" verbose="0">
     <classes>
-      <class name="com.example.testing.admin.OrderAdminTest">
+      <class name="com.example.testing.api.tests.auth.RegisterTest">
         <methods>
           <include name="setUp"/>
-          <include name="smokeTestChangeStatus"/>
-          <include name="check_Url"/>
-          <include name="tearDown"/>
+          <include name="registerScenarios" invocation-numbers="2 3 4 5"/>
         </methods>
-      </class> <!-- com.example.testing.admin.OrderAdminTest -->
+      </class> <!-- com.example.testing.api.tests.auth.RegisterTest -->
     </classes>
   </test> <!-- Surefire test(failed) -->
 </suite> <!-- Failed suite [Surefire suite] -->

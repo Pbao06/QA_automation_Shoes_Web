@@ -43,7 +43,7 @@ demo/
 │           ├── ProductsAdminPage.java  # Products list: search, edit, delete
 │           ├── ProductNew.java     # Create product form page
 │           ├── ProductEdit.java    # Edit product form page
-│           └── OrderPage.java      # Admin orders page (under development)
+│           └── OrderAdminPage.java # Admin orders page
 └── src/test/java/com/example/testing/
     ├── BaseTest.java               # @BeforeMethod: fresh browser per test
     ├── BaseFlowTest.java           # @BeforeClass: shared browser for stateful flows
@@ -57,13 +57,13 @@ demo/
     ├── CustomerFlowTesting.java    # End-to-end customer flow (@BeforeClass, shared state)
     └── admin/
         ├── DashBoardTest.java      # Admin navigation (smoke)
-        ├── OrderTest.java          # Admin order page test
+        ├── OrderAdminTest.java       # Admin order page test
         ├── ProductsTest.java       # Admin product deletion test
         ├── ProductNewTest.java     # Create new product (data-driven)
-        └── ProductEdit.java        # Edit existing product (data-driven)
+        └── ProductEditTesting.java   # Edit existing product (data-driven)
 ```
 
-> The full Maven project lives under the `demo/` directory. Test classes are organized into `smoke`, `regression`, and `admin` groups (see TestNG Orchestration below). The `admin/` package is **under development** and not yet complete.
+> The full Maven project lives under the `demo/` directory. Test classes are organized into `smoke`, `regression`, and `admin` groups (see TestNG Orchestration below). Admin test classes are implemented and included in the suite.
 
 ## Implemented User Testing Scenarios
 
@@ -202,7 +202,7 @@ mvn test -Dgroups=-regression
 
 The **User-facing automation scenarios** documented above represent the current focus of this project. All User-facing Page Objects (`LoginPage`, `HomePage`, `SearchPage`, `ProductDetail`, `CartPage`, `CheckoutPage`, `OrderCustomerPage`) and their corresponding test classes are implemented and documented here.
 
-The **Admin automation testing section** (`com.example.page.admin.*` and `com.example.testing.admin.*`) is still under development and is **not yet complete**. It has been excluded from this README.
+The **Admin automation testing section** (`com.example.page.admin.*` and `com.example.testing.admin.*`) is implemented and included in the TestNG suite. Admin Page Objects include `DashBoardPage`, `ProductsAdminPage`, `ProductNew`, `ProductEdit`, `OrderAdminPage`, `CategoryAdminPage`, and `BrandPage`. Admin test classes include `DashBoardTest`, `OrderAdminTest`, `ProductsTest`, `ProductNewTest`, `ProductEditTesting`, `BrandTest`, and `CategoryTest`.
 
 ## Future Improvements
 
@@ -210,6 +210,6 @@ The **Admin automation testing section** (`com.example.page.admin.*` and `com.ex
 - [x] Organize `testng.xml` into structured `<test>` sections with group filtering
 - [ ] Expand negative and edge-case tests across all user flows (e.g., login error scenarios currently commented out in `LoginTest`)
 - [ ] Improve test-data management by externalizing `@DataProvider` data into JSON or Excel files instead of inline arrays
-- [ ] Add test reporting (e.g., Allure or TestNG HTML reports) for richer failure analysis
+- [x] Add test reporting (Allure + ExtentReports, ITestListener with screenshot capture) for richer failure analysis
 - [ ] Integrate the test suite into a CI/CD pipeline (GitHub Actions) for automated regression on each commit
 - [ ] Implement the commented-out `Order_Smoke_test` to validate order detail matching (size, quantity, price) against checkout data

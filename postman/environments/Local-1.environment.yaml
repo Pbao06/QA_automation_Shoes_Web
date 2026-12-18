@@ -2,3 +2,5 @@ name: Local
 values:
   - key: host
     value: ''
+  - key: learn
+    value: ''

@@ -1,0 +1,1 @@
+{"uuid":"108604f1-0b59-4479-9b8d-21b440c14fdb","name":"com.example.testing.api.tests.auth.RegisterTest","children":["47fb78bb-4d2b-4c83-ac67-033cda460020"],"befores":[{"name":"setUp","status":"passed","stage":"finished","description":"","steps":[],"attachments":[],"parameters":[],"start":1797403577969,"stop":1797403579493}],"afters":[],"start":1797403577879,"stop":1797403593954}

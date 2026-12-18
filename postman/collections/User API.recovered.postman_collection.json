@@ -1,0 +1,39 @@
+{
+  "info": {
+    "name": "User API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Login",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "GET",
+            "url": ""
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "GET",
+            "url": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "List Products",
+          "request": {
+            "method": "GET",
+            "url": ""
+          }
+        }
+      ]
+    }
+  ]
+}
