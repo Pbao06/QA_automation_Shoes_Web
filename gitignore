@@ -1,97 +1,160 @@
 # ==========================================
-# 1. Selenium & Automation Specific Outputs
+# 1. Selenium & Automation Outputs
 # ==========================================
-# Test execution reports & logs
+
+# Test execution reports
 /reports/
 /test-output/
 /ExtentReports/
 /allure-results/
 /allure-report/
-*.log
-*.html
-*.png
-*.jpeg
+/surefire-reports/
+/failsafe-reports/
 
-# Screenshots & Videos captured during failure
+# Logs
+*.log
+logs/
+
+# Screenshots and recordings
 /screenshots/
 /videos/
 /downloads/
+*.webm
 
-# Browser drivers (if downloaded locally, e.g., chromedriver.exe)
+# Browser drivers and caches
 /drivers/
-*.exe
-*.dll
-
-# WebDriverManager / Browser Caches
-.wdm/
 drivers/
+.wdm/
+.selenium/
 
 # ==========================================
-# 2. Environment & Sensitive Data (CRITICAL)
+# 2. Environment & Sensitive Data
 # ==========================================
+
 .env
+.env.*
+!.env.example
 .env.local
-.env.*.local
-*.pem
-*.key
 config.local.json
 secrets.properties
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
 
 # ==========================================
-# 3. Build & Dependency Directories
+# 3. Java / Maven / Gradle
 # ==========================================
-# Java (Maven / Gradle)
-/target/
-/.mvn/
-/build/
-/.gradle/
-/out/
+
+target/
+build/
+.gradle/
+out/
+
 *.class
 *.jar
 *.war
+*.ear
 
-# Node.js (JavaScript / TypeScript)
-/node_modules/
+# Maven wrapper:
+# Keep mvnw, mvnw.cmd and .mvn/wrapper files
+# Do not ignore .mvn/
+
+# JVM crash dumps
+hs_err_pid*
+replay_pid*
+
+# ==========================================
+# 4. Node.js
+# ==========================================
+
+node_modules/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+.pnpm-debug.log*
 
-# Python
-/__pycache__/
+dist/
+.next/
+.nuxt/
+coverage/
+
+# ==========================================
+# 5. Python
+# ==========================================
+
+__pycache__/
 *.py[cod]
 *$py.class
-/venv/
-/.venv/
-/env/
-/.pytest_cache/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 .coverage
-/htmlcov/
+htmlcov/
 
-# C# / .NET
-/bin/
-/obj/
+# ==========================================
+# 6. C# / .NET
+# ==========================================
+
+bin/
+obj/
 *.user
+*.suo
+*.cache
+.vs/
 
 # ==========================================
-# 4. IDE & Editor Specific Files
+# 7. IDE & Editor
 # ==========================================
+
 # IntelliJ IDEA
-/.idea/
+.idea/
 *.iml
 *.iws
 
 # Eclipse
-/.settings/
-/.classpath
-/.project
+.settings/
+.classpath
+.project
 
 # VS Code
-/.vscode/
+.vscode/*
 !.vscode/settings.json
 !.vscode/tasks.json
 !.vscode/launch.json
+
 *.code-workspace
 
-# macOS / OS generated
+# ==========================================
+# 8. OS & Temporary Files
+# ==========================================
+
 .DS_Store
 Thumbs.db
+desktop.ini
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+
+# ==========================================
+# 9. Git / Local Workspaces
+# ==========================================
+
+# Local AI/editor workspaces
+.kilo/
+.worktrees/
+
+# ==========================================
+# 10. Miscellaneous generated files
+# ==========================================
+
+*.pid
+*.seed

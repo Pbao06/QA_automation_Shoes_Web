@@ -59,4 +59,20 @@
         </classes>
     </test>
 
+    <!-- ==================== API TESTS Customer Flow ==================== --> 
+    <test name="API Tests">
+        <groups>
+            <run>
+                <exclude name="wip"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.example.testing.api.tests.auth.LoginTest"/>
+            <class name="com.example.testing.api.tests.auth.RegisterTest"/>
+            <class name="com.example.testing.api.tests.cart.CartTest"/>
+            <class name="com.example.testing.api.tests.order.OrderTest"/>
+            <class name="com.example.testing.api.tests.product.ProductTest"/>
+        </classes>
+    </test>
+
 </suite>
