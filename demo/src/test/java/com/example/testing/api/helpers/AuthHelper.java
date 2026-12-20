@@ -11,6 +11,7 @@ import static io.restassured.RestAssured.given;
 public final class AuthHelper {
 
     private static final String ENDPOINT = "/api/Auth/login";
+    private static final String REGISTER_ENDPOINT = "/api/Auth/register";
     private static final String EMAIL = "admin@example.com";
     private static final String PASSWORD = "Admin@123";
 
@@ -22,10 +23,14 @@ public final class AuthHelper {
     }
 
     public static AuthData login(RequestSpecification spec) {
+        return login(spec, EMAIL, PASSWORD);
+    }
+
+    public static AuthData login(RequestSpecification spec, String email, String password) {
         Response response = given()
                 .spec(spec)
                 .contentType(ContentType.JSON)
-                .body(Map.of("email", EMAIL, "password", PASSWORD))
+                .body(Map.of("email", email, "password", password))
             .when()
                 .post(ENDPOINT)
             .then()
@@ -39,6 +44,27 @@ public final class AuthHelper {
         }
 
         return new AuthData(token, userId);
+    }
+
+    public static AuthData registerAndLogin(RequestSpecification spec) {
+        String email = "order.test." + System.nanoTime() + "@example.com";
+        String password = "User@123";
+
+        given()
+                .spec(spec)
+                .contentType(ContentType.JSON)
+                .body(Map.of(
+                        "firstName", "Order",
+                        "lastName", "Tester",
+                        "email", email,
+                        "password", password,
+                        "confirmPassword", password))
+            .when()
+                .post(REGISTER_ENDPOINT)
+            .then()
+                .statusCode(200);
+
+        return login(spec, email, password);
     }
 
     public record AuthData(String token, int userId) {

@@ -27,9 +27,13 @@ public final class CartHelper {
     }
 
     public static int addTestItem(RequestSpecification spec, AuthData auth, int productVariantId) {
+        return addTestItem(spec, auth, productVariantId, 1);
+    }
+
+    public static int addTestItem(RequestSpecification spec, AuthData auth, int productVariantId, int quantity) {
         Response response = AuthHelper.authenticatedRequest(spec, auth)
                 .contentType("application/json")
-                .body(java.util.Map.of("productVariantId", productVariantId, "quantity", 1))
+                .body(java.util.Map.of("productVariantId", productVariantId, "quantity", quantity))
                 .post(CART_ENDPOINT + "/" + auth.userId() + "/add")
                 .then()
                 .statusCode(201)

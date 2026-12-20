@@ -156,7 +156,7 @@ public class CartTest extends BaseApiTest {
             int cartItemId = CartHelper.addTestItem(spec, auth, variant.id());
             int targetItemId = testData.getInput() == Input.NONEXISTENT_ITEM
                     ? CartHelper.findUnusedCartItemId(spec, auth)
-                    : cartItemId;
+                    : cartItemId;   
             int quantity;
             if (testData.getInput() == Input.EXCEEDS_STOCK) {
                 quantity = variant.stockQuantity() + 1;

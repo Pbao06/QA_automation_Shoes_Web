@@ -81,6 +81,35 @@ public final class ProductHelper {
         return (int) candidate;
     }
 
+    public static int getVariantStock(RequestSpecification spec, AuthData auth, int variantId) {
+        Response productsResponse = given()
+                .spec(spec)
+                .get(PRODUCTS_ENDPOINT)
+                .then()
+                .statusCode(200)
+                .extract().response();
+
+        List<Integer> productIds = CartResponseReader.intList(productsResponse, "data.id");
+        for (Integer productId : productIds) {
+            Response detail = given()
+                    .spec(spec)
+                    .get(PRODUCTS_ENDPOINT + "/" + productId)
+                    .then()
+                    .statusCode(200)
+                    .extract().response();
+            List<Integer> variantIds = CartResponseReader.intList(detail, "data.variants.id");
+            List<Integer> stockQuantities = CartResponseReader.intList(detail, "data.variants.stockQuantity");
+
+            for (int index = 0; index < Math.min(variantIds.size(), stockQuantities.size()); index++) {
+                if (variantIds.get(index) == variantId) {
+                    return stockQuantities.get(index);
+                }
+            }
+        }
+
+        throw new IllegalStateException("Product variant not found: " + variantId);
+    }
+
     public record ProductVariant(int id, int stockQuantity) {
     }
 }
