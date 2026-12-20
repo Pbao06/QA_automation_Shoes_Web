@@ -1,4 +1,0 @@
--------------------------------------------------------------------------------
-Test set: com.example.testing.api.tests.auth.RegisterTest
--------------------------------------------------------------------------------
-Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 22.61 s -- in com.example.testing.api.tests.auth.RegisterTest
