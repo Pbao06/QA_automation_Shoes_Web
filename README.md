@@ -1,215 +1,137 @@
-# Selenium WebDriver Automation Testing Demo
+# Big Shoes — UI & API Automation Testing
 
-A Selenium WebDriver automation testing project for a shoes e-commerce web application ([Big Shoes](https://shoes-shop-bice.vercel.app/)). This project demonstrates end-to-end UI test automation covering user authentication, product browsing, cart management, checkout validation, and order information verification for a QA Automation portfolio.
+End-to-end UI and REST API test automation framework for the **Big Shoes** e-commerce web application (`https://shoes-shop-bice.vercel.app`). Built with Java, Selenium WebDriver, TestNG, and Rest Assured to validate core customer and admin workflows—including authentication, product browsing, cart management, checkout, and order lifecycle.
 
 ## Tech Stack
 
 | Technology | Version / Details |
 |---|---|
-| **Java** | 17+ |
+| **Java** | 17 |
 | **Selenium WebDriver** | 4.35.0 |
 | **WebDriverManager** | 5.7.0 (auto-manages ChromeDriver) |
+| **Rest Assured** | 5.4.0 |
 | **TestNG** | 7.11.0 |
-| **Maven** | Build and dependency management |
-| **Maven Surefire Plugin** | 3.5.3 (test execution via `testng.xml`) |
-| **Chrome / ChromeDriver** | Test execution browser |
-| **Git** | Version control |
+| **Allure TestNG** | 2.23.0 |
+| **ExtentReports** | 5.1.2 (dependency configured in `pom.xml`) |
+| **Maven & Surefire Plugin** | 3.5.3 |
+| **Google Chrome** | Browser for UI test execution |
+
+## Key Test Scenarios Covered
+
+### UI Tests (Selenium WebDriver + TestNG)
+- **Authentication (`LoginTest`, `RegisterTest`)**:
+  - Valid admin login redirecting to `/home` and 8 negative login validation cases (empty/invalid email, empty password, unregistered email, wrong password).
+  - Valid user registration and 16 negative registration validation cases (first/last name length, email format, duplicate email, password length/mismatch).
+- **Home & Product Search (`HomeTest`, `SearchTest`)**:
+  - Navigate to Search page from Home, open product detail page, and search for a specific product (`Signature Leather Bag`).
+- **Product Detail & Cart (`ProductDetailTest`)**:
+  - Select product size, add item to cart, and verify the cart badge count increments by 1.
+- **Checkout Validation (`CheckoutTest`)**:
+  - 16 data-driven form validation scenarios covering required fields, character length limits, and email/city/postal code formats.
+- **Order & Customer Flow (`OrderTesting`, `CustomerFlowTesting`)**:
+  - End-to-end purchase flow (login, add to cart, checkout, place order, verify order total in My Orders) and stateful multi-step customer flow using `BaseFlowTest`.
+- **Admin Panel (`admin/*`)**:
+  - Dashboard navigation (`DashBoardTest`), Brand creation/editing (`BrandTest`), Category search/create/edit/delete (`CategoryTest`), Product create/edit/delete (`ProductNewTest`, `ProductEditTesting`, `ProductsTest`), and Order admin URL & status update (`OrderAdminTest`).
+
+### API Tests (Rest Assured + TestNG)
+- **Auth (`POST /api/Auth/login`, `POST /api/Auth/register`)**:
+  - Login: valid admin login (`200`, verifies JWT `data.token` and role), empty/invalid email or password (`400`), incorrect password or unregistered email (`401`).
+  - Register: valid registration (`200`), duplicate email (`409`), empty names, weak password, invalid email format, and password mismatch (`400`).
+- **Products (`GET /api/products`, `GET /api/products/{id}`)**:
+  - Default listing, filtering by `category`, `categoryId`, and `brandId`, keyword search (`q`), price sorting (`sortBy`), pagination (`page`, `pageSize`), valid product detail (`200`), and nonexistent product ID (`404`).
+- **Cart (`GET/POST/PUT/DELETE /api/cart/{userId}...`)**:
+  - Get own cart (`200`), add valid product variant (`201`), update item quantity (`200`), zero-quantity item removal (`200`), remove item (`200`), clear cart (`200`).
+  - Negative & auth cases: nonexistent variant/item (`404`), zero/negative quantity or exceeding stock (`400`), missing/invalid token (`401`), mismatched `userId` (`403`).
+- **Orders (`POST /api/orders/{userId}`, `GET /api/orders/...`, `PUT /api/orders/{orderId}/cancel/user/{userId}`)**:
+  - Checkout with valid shipping info (`201`, verifies `Pending`/`Unpaid`, `shippingFee`, `totalAmount`, stock decrement, and empty cart).
+  - Auth & validation: missing/invalid token (`401`), mismatched `userId` (`403`), empty cart, invalid `addressId` (`404`), missing shipping fields (`400`), insufficient stock (`400`) with transaction rollback verification.
+  - Get order details, list user orders with cross-user data isolation, cancel `Pending` order with stock restoration (`200`), and negative cancel cases (already cancelled `400`, nonexistent/other user's order `404`).
+- **Response Validation**: Status codes, response body fields, business state transitions, and stock/cart side effects verified using Hamcrest matchers and TestNG assertions.
 
 ## Project Structure
 
-```
+```text
 demo/
-├── pom.xml                         # Maven configuration (deps + build plugins)
-├── testng.xml                      # TestNG suite definition (3 sections + group filtering)
-├── src/main/java/com/example/
-│   ├── models/
-│   │   ├── Checkout.java           # Checkout form input data (firstName, lastName, email, etc.)
-│   │   ├── CheckoutData.java       # Order summary data (product name, qty, size, totalPrice)
-│   │   ├── Order.java              # Order domain model (for order comparison)
-│   │   └── admin/
-│   │       ├── NewProduct.java     # Create-product form data model
-│   │       └── ProductEditClass.java  # Edit-product form data model
-│   └── page/
-│       ├── BasePage.java           # Shared WebDriverWait, explicit waits, input helpers
-│       ├── LoginPage.java          # Login form: enter credentials, submit, read errors
-│       ├── HomePage.java           # Home page: navigate to product detail, search, admin
-│       ├── SearchPage.java         # Search: enter search term, click product result
-│       ├── ProductDetail.java      # Product detail: select size, add to cart, view badge
-│       ├── CartPage.java           # Cart: click Checkout button
-│       ├── CheckoutPage.java       # Checkout: fill form, place order, read order summary
-│       ├── OrderCustomerPage.java  # My Orders: verify status tabs, order details
-│       └── admin/
-│           ├── DashBoardPage.java  # Admin dashboard: navigate to products, orders
-│           ├── ProductsAdminPage.java  # Products list: search, edit, delete
-│           ├── ProductNew.java     # Create product form page
-│           ├── ProductEdit.java    # Edit product form page
-│           └── OrderAdminPage.java # Admin orders page
-└── src/test/java/com/example/testing/
-    ├── BaseTest.java               # @BeforeMethod: fresh browser per test
-    ├── BaseFlowTest.java           # @BeforeClass: shared browser for stateful flows
-    ├── LoginTest.java              # Login test (smoke)
-    ├── RegisterTest.java           # Registration validation tests (data-driven)
-    ├── HomeTest.java               # Home/search navigation tests
-    ├── SearchTest.java             # Product search tests (smoke)
-    ├── ProductDetailTest.java      # Product detail & cart badge tests (smoke)
-    ├── CheckoutTest.java           # Checkout form validation (data-driven, 16 scenarios)
-    ├── OrderTesting.java           # Order verification after placement (data-driven)
-    ├── CustomerFlowTesting.java    # End-to-end customer flow (@BeforeClass, shared state)
-    └── admin/
-        ├── DashBoardTest.java      # Admin navigation (smoke)
-        ├── OrderAdminTest.java       # Admin order page test
-        ├── ProductsTest.java       # Admin product deletion test
-        ├── ProductNewTest.java     # Create new product (data-driven)
-        └── ProductEditTesting.java   # Edit existing product (data-driven)
+├── pom.xml                                      # Maven dependencies and Surefire/Allure configuration
+├── testng.xml                                   # TestNG suite (Smoke, User Regression, Admin Regression)
+└── src/
+    ├── main/java/com/example/
+    │   ├── models/                              # UI domain & form data models (Checkout, Order, admin/*)
+    │   ├── page/                                # Page Object Model classes (BasePage, user pages, admin/*)
+    │   └── utils/                               # Shared UI utilities (PriceUtils)
+    └── test/
+        ├── resources/
+        │   ├── config.properties                # Environment configuration (base.url)
+        │   └── testdata/                        # Static test assets (e.g., upload images)
+        └── java/com/example/testing/
+            ├── api/                             # Rest Assured API testing layer
+            │   ├── base/                        # BaseApiTest with shared RequestSpecification
+            │   ├── config/                      # ApiConfig (API BASE_URL)
+            │   ├── helpers/                     # API request helpers & response readers/assertions
+            │   ├── models/                      # Data-driven API test models (auth, cart, order, product)
+            │   └── tests/                       # API test classes (auth, cart, order, product)
+            ├── admin/                           # Admin panel UI test classes
+            └── *.java                           # User UI test classes, BaseTest, BaseFlowTest, ConfigReader, TestListener
 ```
 
-> The full Maven project lives under the `demo/` directory. Test classes are organized into `smoke`, `regression`, and `admin` groups (see TestNG Orchestration below). Admin test classes are implemented and included in the suite.
-
-## Implemented User Testing Scenarios
-
-### Login
-- **Successful login** — navigates to `/login`, enters `admin@example.com` / `Admin@123`, and asserts the browser redirects to the `/home` page.
-
-### Registration (Form Validation)
-- **Registration validation errors** *(data-driven via `@DataProvider`)* — submits incomplete registration forms and asserts the displayed validation messages:
-  - Empty first name → "First Name must be at least 2 characters."
-  - Single-character first name → same message
-  - Empty email → "Please enter a valid email address."
-
-### Product Browsing
-- **Search page navigation** — opens the home page, clicks the search icon, and asserts the URL contains "Search".
-- **Product search** — searches for "shoes", clicks a product result, and asserts the URL navigates to `/product/3`.
-
-### Shopping Cart
-- **Add to cart & badge update** — logs in, navigates to a product, selects a size, adds the product to the bag, adds it again, and verifies that the cart badge count increments by exactly 1 using an explicit wait for the updated text.
-
-### Checkout (Form Validation)
-- **Checkout validation errors** *(data-driven, 16 scenarios via `@DataProvider`)* — fills the checkout form with invalid data and asserts the correct per-field validation error appears. Validated rules include:
-  - First name: required, min 2 chars, max 50 chars
-  - Email: required, valid format, max 254 chars
-  - Address: required, min 5 chars, max 200 chars
-  - City: required, min 2 chars, max 100 chars, letters/spaces/hyphens/apostrophes/dots only
-  - Postal code: required, min 3 chars, max 20 chars, alphanumeric with limited special characters
-
-### Order Information Validation
-- **Order status filter tabs** — completes a valid checkout with `admin@example.com`/`Admin@123`, navigates to the **My Orders** page, and verifies that every status filter tab that does **not** match the order's current status shows the "no orders in this category." placeholder. This confirms orders appear in the correct status tab.
-- The order detail matching method (`checkinformationProduct`) is implemented in `OrderCustomerPage` but the corresponding test method is currently commented out in `OrderTesting`.
-
-### Main User Purchase Workflow
-
-```
-Login → Product Detail → Select Size → Add to Cart →
-Cart → Checkout → Fill Shipping Info → Place Order →
-My Orders → Verify Order Placement & Status Filtering
-```
-
-The workflow is driven across `ProductDetailTest`, `CheckoutTest`, and `OrderTesting`. Page Objects return the next page in the flow (e.g., `LoginPage.typeLogin()` returns a `HomePage`, `ProductDetail.clickCart()` returns a `CartPage`), enabling a fluent chain of user actions. Meaningful assertions include cart badge count increments, URL changes after navigation, and validation error message matching against expected text.
-
-## Automation Framework Design
-
-### Page Object Model (POM)
-Each web page is encapsulated as a Java class in `com.example.page` with locators as `By` definitions and user-facing methods that return the next page object. This keeps test code free of locator details and supports a fluent, readable flow.
-
-### Base Classes
-- **BasePage** — holds the shared `WebDriver` and `WebDriverWait` (50-second timeout). Provides reusable helpers: `waitForVisible`, `waitForClickable` (explicit waits via `ExpectedConditions`), `TypeInput`, `visiableToSendData`, and file-upload utilities.
-- **BaseTest** — uses TestNG `@BeforeMethod` / `@AfterMethod`: creates a fresh ChromeDriver **before each test method** and quits it after. Holds the base URL (`https://shoes-shop-bice.vercel.app/`) and an `openUrl()` helper. Used by most independent test classes.
-- **BaseFlowTest** — uses TestNG `@BeforeClass` / `@AfterClass`: creates **one browser for the entire test class** and shares it across multiple `@Test` methods. Used by stateful end-to-end flows that chain methods with `dependsOnMethods` (e.g., `CustomerFlowTesting`).
-
-### Explicit Waits
-All element interactions use explicit waits (`WebDriverWait` + `ExpectedConditions`) rather than implicit sleeps, improving test reliability against dynamic page loads.
-
-### Data-Driven Testing
-TestNG `@DataProvider` is used in several test classes to run the same test logic with different input combinations. Test data is expressed as inline `Object[][]` arrays of model objects (e.g., `Checkout`, `CheckoutData`, `NewProduct`, `ProductEditClass`):
-
-| Test class | DataProvider name | Scenarios |
-|---|---|---|
-| `CheckoutTest` | `CheckoutErrorData` | 16 form validation scenarios |
-| `RegisterTest` | `registerErrorData` | 3 registration validation scenarios |
-| `OrderTesting` | `CheckoutValidData` | 1 valid checkout → order verification |
-| `admin/ProductNewTest` | `DataProductNew` | Create product with valid data |
-| `admin/ProductEdit` | `DataProductEdit` | Edit product with valid data
-
-### TestNG Orchestration
-Tests are executed via `testng.xml` (configured in the Maven Surefire plugin). The suite is organized into three `<test>` sections controlled by TestNG **groups**:
-
-| Test section | Group filter | Test classes |
-|---|---|---|
-| **Smoke Tests** | `smoke` | `LoginTest`, `SearchTest`, `ProductDetailTest`, `DashBoardTest` |
-| **User Regression** | `regression` | `RegisterTest`, `HomeTest`, `CheckoutTest`, `OrderTesting`, `CustomerFlowTesting` |
-| **Admin Regression** | `admin` | `OrderTest`, `ProductsTest`, `ProductEdit`, `ProductNewTest` |
-
-Each test class is annotated with `@Test(groups = {...})` at class level. TestNG reads this metadata and filters which methods execute based on the `<groups>` element in `testng.xml`.
-
-#### Test Groups
-
-| Group | Purpose | Assigned to |
-|-------|---------|-------------|
-| `smoke` | Quick verification of critical flows (login, search, add-to-cart) | `LoginTest`, `SearchTest`, `ProductDetailTest`, `DashBoardTest` |
-| `regression` | Full user-facing flow coverage | All user tests (smoke tests inherit `regression` too) + `CheckoutTest`, `OrderTesting`, `CustomerFlowTesting`, `HomeTest` |
-| `admin` | Admin panel tests | All `com.example.testing.admin.*` test classes |
-
-A test class can belong to multiple groups — for example, `DashBoardTest` is tagged `@Test(groups = {"smoke", "regression", "admin"})`.
-
-#### Test Lifecycle: BaseTest vs BaseFlowTest
-
-- **`BaseTest`** — uses `@BeforeMethod` / `@AfterMethod`: creates a fresh Chrome browser **before each test method** and quits it after. This provides **isolation** — suitable for independent tests that don't depend on shared state. Used by most test classes.
-- **`BaseFlowTest`** — uses `@BeforeClass` / `@AfterClass`: creates **one browser for the entire class** and shares it across all test methods. This is necessary for **stateful end-to-end flows** where later `@Test` methods depend on variables set by earlier ones (e.g., `CustomerFlowTesting` chains 4 steps with `dependsOnMethods`).
-
-`BaseFlowTest.setUpClass()` initializes the browser only — it does **not** navigate to a URL. Each test class is responsible for navigating to its starting page.
-
-## How to Run the Tests
+## How to Setup & Run
 
 ### Prerequisites
 - **JDK 17** or higher
 - **Maven 3.8+**
-- **Google Chrome** (ChromeDriver is auto-managed by WebDriverManager — no manual driver download required)
-- The application must be accessible at `https://shoes-shop-bice.vercel.app/`
+- **Google Chrome** (ChromeDriver is managed automatically by WebDriverManager)
 
-### Run via Maven
+### Setup
+1. Clone the repository and navigate to the Maven module:
+   ```bash
+   git clone <your-repo-url>
+   cd demo
+   ```
+2. Configure `src/test/resources/config.properties` (required key for UI tests):
+   ```properties
+   base.url=https://shoes-shop-bice.vercel.app
+   ```
+   - `base.url` can also be overridden at runtime via `-Dbase.url=<url>` or the `BASE_URL` environment variable.
+   - API tests read `ApiConfig.BASE_URL` (`https://shoes-shop-d713.onrender.com`).
 
+### Run Tests
+- **Run full `testng.xml` suite (UI Smoke, User Regression, Admin Regression):**
+  ```bash
+  mvn clean test
+  ```
+- **Run UI tests by TestNG group:**
+  ```bash
+  mvn test -Dgroups=smoke
+  mvn test -Dgroups=regression
+  mvn test -Dgroups=admin
+  ```
+- **Run API tests (Rest Assured):**
+  ```bash
+  # Run all API tests
+  mvn test -Dtest="com.example.testing.api.tests.**.*"
+
+  # Run a specific API test class (e.g., OrderTest)
+  mvn test -Dtest=com.example.testing.api.tests.order.OrderTest
+  ```
+
+### View Allure Report
+Allure results are written to `demo/target/allure-results`. Generate and open the report with:
 ```bash
-cd demo
-mvn test
+allure serve target/allure-results
 ```
 
-This runs the full TestNG suite defined in `testng.xml`. The suite includes three `<test>` sections (Smoke, User Regression, Admin Regression) covering all implemented test classes.
+## Test Reports & Execution Proof
 
-### Run Specific Groups Only
+> Failure screenshots are captured automatically by `TestListener` to `test-output/screenshots/` and attached to Allure reports.
 
-You can run a subset of tests by filtering on groups:
+![Allure Report](docs/images/allure-report.png)
 
-```bash
-# Run only critical smoke tests (~4 tests, fast feedback)
-mvn test -Dgroups=smoke
+![Failed Test Screenshot](docs/images/failed-test.png)
 
-# Run only admin panel tests
-mvn test -Dgroups=admin
+![API Test Result](docs/images/api-test-result.png)
 
-# Run smoke + admin tests together (comma-separated)
-mvn test -Dgroups=smoke,admin
-
-# Run everything EXCEPT regression (exclude)
-mvn test -Dgroups=-regression
-```
-
-> When `-Dgroups=...` is specified on the command line, it **overrides** the group filters in `testng.xml`. If omitted, the suite runs all three `<test>` sections as configured in the XML file.
-
-### Test Credentials
-- **Email:** `admin@example.com`
-- **Password:** `Admin@123`
-
-## Current Development Status
-
-The **User-facing automation scenarios** documented above represent the current focus of this project. All User-facing Page Objects (`LoginPage`, `HomePage`, `SearchPage`, `ProductDetail`, `CartPage`, `CheckoutPage`, `OrderCustomerPage`) and their corresponding test classes are implemented and documented here.
-
-The **Admin automation testing section** (`com.example.page.admin.*` and `com.example.testing.admin.*`) is implemented and included in the TestNG suite. Admin Page Objects include `DashBoardPage`, `ProductsAdminPage`, `ProductNew`, `ProductEdit`, `OrderAdminPage`, `CategoryAdminPage`, and `BrandPage`. Admin test classes include `DashBoardTest`, `OrderAdminTest`, `ProductsTest`, `ProductNewTest`, `ProductEditTesting`, `BrandTest`, and `CategoryTest`.
-
-## Future Improvements
-
-- [x] Add test groups (`smoke`, `regression`, `admin`) for selective test execution
-- [x] Organize `testng.xml` into structured `<test>` sections with group filtering
-- [ ] Expand negative and edge-case tests across all user flows (e.g., login error scenarios currently commented out in `LoginTest`)
-- [ ] Improve test-data management by externalizing `@DataProvider` data into JSON or Excel files instead of inline arrays
-- [x] Add test reporting (Allure + ExtentReports, ITestListener with screenshot capture) for richer failure analysis
-- [ ] Integrate the test suite into a CI/CD pipeline (GitHub Actions) for automated regression on each commit
-- [ ] Implement the commented-out `Order_Smoke_test` to validate order detail matching (size, quantity, price) against checkout data
+### Screenshots Still Needed
+Capture and save the following images in `docs/images/` at the repository root:
+1. `docs/images/allure-report.png` — Allure overview dashboard after a test run.
+2. `docs/images/failed-test.png` — Sample failure screenshot or Allure failure attachment.
+3. `docs/images/api-test-result.png` — Terminal/Allure output from running the Rest Assured API tests.
