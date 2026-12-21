@@ -1,6 +1,7 @@
 package com.example.testing;
 
 import com.example.page.LoginPage;
+import io.qameta.allure.Allure;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 import static org.testng.Assert.*;
@@ -50,17 +51,22 @@ public class LoginTest extends BaseTest {
     @Test(dataProvider = "validLoginData")
     public void validLogin(String email, String password, String expectedUrl, String message) {
         openUrl("/login");
-        new LoginPage(driver).typeLogin(email, password);
-        assertTrue(driver.getCurrentUrl().contains(expectedUrl), message);
+        Allure.step("Submit valid login credentials", () ->
+                new LoginPage(driver).typeLogin(email, password));
+        Allure.step("Verify successful login navigation", () ->
+                assertTrue(driver.getCurrentUrl().contains(expectedUrl), message));
     }
 
     @Test(dataProvider = "invalidLoginData")
     public void invalidLogin(String email, String password, String expectedError) {
         openUrl("/login");
-        String actualError = new LoginPage(driver)
-            .attemptLogin(email, password)
-            .getTextError();
-        assertEquals(actualError, expectedError,
-            "Error message mismatch for email='" + email + "', password='" + password + "'");
+        Allure.step("Submit login credentials and capture validation result", () -> {
+            String actualError = new LoginPage(driver)
+                .attemptLogin(email, password)
+                .getTextError();
+            Allure.step("Verify login validation message", () ->
+                    assertEquals(actualError, expectedError,
+                            "Error message mismatch for email='" + email + "', password='" + password + "'"));
+        });
     }
 }

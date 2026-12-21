@@ -9,6 +9,7 @@ public class BaseSuite {
     public void TestSuit()
     {
       System.out.println("===== BIG SHOES TEST SUITE STARTED =====");
+      /*
       // 1. Define where the HTML report will be saved
         ExtentSparkReporter spark =
             new ExtentSparkReporter("test-output/BigShoesReport.html");
@@ -24,14 +25,17 @@ public class BaseSuite {
         extent.setSystemInfo("Framework", "Selenium + TestNG");
 
         System.out.println("Big Shoes Report Initialized");
+      */
     }
     @AfterSuite
     public void After()
     {
+         /*
          // Save the report
         if (extent != null) {
             extent.flush();
         }
+        */
 
         System.out.println("Testing Done");
     }

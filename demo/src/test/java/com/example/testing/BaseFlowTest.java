@@ -7,6 +7,7 @@ import org.testng.annotations.BeforeClass;
 import org.testng.annotations.AfterClass;
 
 import io.github.bonigarcia.wdm.WebDriverManager;
+import io.qameta.allure.Step;
 import java.time.Duration;
 
 public class BaseFlowTest {
@@ -35,6 +36,7 @@ public class BaseFlowTest {
             driver.quit();
         }
     }
+    @Step("Open application page: {chunks}")
     public void openUrl(String chunks)
     {
         driver.get(urlbase+ chunks);

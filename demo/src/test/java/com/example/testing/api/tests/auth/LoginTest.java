@@ -2,6 +2,7 @@ package com.example.testing.api.tests.auth;
 
 import com.example.testing.api.base.BaseApiTest;
 import com.example.testing.api.models.auth.LoginTestData;
+import io.qameta.allure.Allure;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import org.testng.annotations.DataProvider;
@@ -54,14 +55,14 @@ public class LoginTest extends BaseApiTest {
         System.out.println("════════════════════════════════════════════════════════════════════════════════");
 
         long startTime = System.currentTimeMillis();
-        Response response = given()
+        Response response = Allure.step("Send login API request", () -> given()
                 .spec(spec)
                 .contentType(ContentType.JSON)
                 .body(Map.of("email", testData.getEmail(), "password", testData.getPassword()))
             .when()
                 .post(ENDPOINT)
             .then()
-                .extract().response();
+                .extract().response());
         long responseTime = System.currentTimeMillis() - startTime;
 
         String responseBody = response.getBody().asString();

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="maven-antrun-" default="main">
+  <target name="main">
+    <concat destfile="D:\Projects\CODE\Big Shoes Web\AutomationTest\Automation Testing\demo\target/surefire-test-status.xml">
+      <fileset includes="TEST-*.xml" dir="D:\Projects\CODE\Big Shoes Web\AutomationTest\Automation Testing\demo\target/surefire-reports" />
+    </concat>
+    <loadfile property="surefireTestStatus" srcFile="D:\Projects\CODE\Big Shoes Web\AutomationTest\Automation Testing\demo\target/surefire-test-status.xml" />
+    <condition property="testFailuresExist">
+      <matches string="${surefireTestStatus}" pattern="(failures|errors)=&quot;[1-9][0-9]*&quot;" />
+    </condition>
+    <fail message="One or more TestNG tests failed. The Allure HTML report was generated successfully." if="testFailuresExist" />
+  </target>
+</project>

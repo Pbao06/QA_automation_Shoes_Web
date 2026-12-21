@@ -8,6 +8,7 @@ import com.example.models.CheckoutData;
 import com.example.page.CheckoutPage;
 import com.example.page.LoginPage;
 import com.example.page.ProductDetail;
+import io.qameta.allure.Allure;
 
 @Test(groups = {"regression"})
 public class CustomerFlowTesting extends BaseFlowTest {
@@ -21,35 +22,31 @@ public class CustomerFlowTesting extends BaseFlowTest {
     public void testLoginAndAddToCart() {
         System.out.println("Bước 1: Đăng nhập và thêm sản phẩm vào giỏ hàng");
         openUrl("/login");
-        
-        // Thực hiện chuỗi login -> thêm vào giỏ và hứng kết quả vào biến toàn cục productDetail
-        productDetail = new LoginPage(driver)
-                .typeLogin("admin@example.com", "Admin@123")
-                .clickProductDetail("Structured Chelsea Boot")
-                .clickChooseSize()
-                .clickAddToCart();
+        Allure.step("Log in and add a product to the cart", () ->
+                productDetail = new LoginPage(driver)
+                        .typeLogin("admin@example.com", "Admin@123")
+                        .clickProductDetail("Structured Chelsea Boot")
+                        .clickChooseSize()
+                        .clickAddToCart());
     }
 
     @Test(dependsOnMethods = {"testLoginAndAddToCart"})
     public void testVerifyCartBadgeIncrement() {
         System.out.println("Bước 2: Kiểm tra số lượng item trong giỏ hàng tăng lên");
-
-        // 1. Lấy số lượng badge ban đầu
-        initialCount = productDetail.getCartBadgeCount();
-
-        // 2. Click thêm lần nữa và verify trực tiếp (tận dụng Fluent assertion nếu có)
-        productDetail.clickAddToCart()
-                     .verifyBadgeIncremented(initialCount);
+        Allure.step("Record the cart badge count", () ->
+                initialCount = productDetail.getCartBadgeCount());
+        Allure.step("Add another unit and verify the cart badge increases", () ->
+                productDetail.clickAddToCart()
+                        .verifyBadgeIncremented(initialCount));
     }
     @Test(dependsOnMethods = {"testVerifyCartBadgeIncrement"})
     public void testNavigateToCheckout() {
         System.out.println("Bước 3: Đi tới trang Checkout và lấy thông tin");
-
-        // Chuyển tiếp từ trang Product sang trang Checkout, lưu vào biến checkoutPage
-        checkoutPage = productDetail.clickCart()
-                                    .clickCheckout();
-        
-        CheckoutData checkout = checkoutPage.getInfoProduct();
+        Allure.step("Navigate from the cart to checkout", () ->
+                checkoutPage = productDetail.clickCart()
+                        .clickCheckout());
+        Allure.step("Retrieve checkout product information", () ->
+                checkoutPage.getInfoProduct());
         // Bạn có thể dùng object 'checkout' này để quyết định assert gì đó nếu cần
     }
 

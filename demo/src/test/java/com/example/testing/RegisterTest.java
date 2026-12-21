@@ -1,6 +1,7 @@
 package com.example.testing;
 
 import com.example.page.*;
+import io.qameta.allure.Allure;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 import static org.testng.Assert.*;
@@ -67,22 +68,27 @@ public class RegisterTest extends BaseTest {
     public void validRegistration(String firstName, String lastName, String email,
                                    String password, String confirmPassword) {
         openUrl("/register");
-        new RegisterPage(driver).Register(firstName, lastName, email, password, confirmPassword);
+        Allure.step("Submit valid registration details", () ->
+                new RegisterPage(driver).Register(firstName, lastName, email, password, confirmPassword));
         // Valid registration should redirect away from /register (to login or home)
-        assertFalse(driver.getCurrentUrl().contains("/register"),
-                "Registration should redirect away from the register page on success");
+        Allure.step("Verify successful registration navigation", () ->
+                assertFalse(driver.getCurrentUrl().contains("/register"),
+                        "Registration should redirect away from the register page on success"));
     }
 
     @Test(dataProvider = "invalidRegisterData")
     public void invalidRegistration(String firstName, String lastName, String email,
                                      String password, String confirmPassword, String expectedError) {
         openUrl("/register");
-        String actualError = new RegisterPage(driver)
-            .Register(firstName, lastName, email, password, confirmPassword)
-            .getTextError();
+        Allure.step("Submit registration details and capture validation result", () -> {
+            String actualError = new RegisterPage(driver)
+                .Register(firstName, lastName, email, password, confirmPassword)
+                .getTextError();
 
-        assertEquals(actualError, expectedError,
-            "Validation error mismatch for firstName='" + firstName + "', lastName='" + lastName
-            + "', email='" + email + "', password='" + password + "'");
+            Allure.step("Verify registration validation message", () ->
+                    assertEquals(actualError, expectedError,
+                            "Validation error mismatch for firstName='" + firstName + "', lastName='" + lastName
+                                    + "', email='" + email + "', password='" + password + "'"));
+        });
     }
 }

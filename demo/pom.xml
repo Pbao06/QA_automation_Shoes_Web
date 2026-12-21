@@ -24,6 +24,7 @@
 
         <!-- Allure results directory (explicit, not default) -->
         <allure.results.directory>${project.build.directory}/allure-results</allure.results.directory>
+        <allure.report.directory>${project.build.directory}/allure-report</allure.report.directory>
     </properties>
 
     <dependencies>
@@ -86,10 +87,80 @@
                     <suiteXmlFiles>
                         <suiteXmlFile>testng.xml</suiteXmlFile>
                     </suiteXmlFiles>
+                    <!-- Allow Surefire to finish so Allure can generate the report. -->
+                    <!-- Maven status is restored by the test-status-check below. -->
+                    <testFailureIgnore>true</testFailureIgnore>
                     <systemPropertyVariables>
                         <allure.results.directory>${project.build.directory}/allure-results</allure.results.directory>
                     </systemPropertyVariables>
                 </configuration>
+            </plugin>
+
+            <!-- Generate an Allure HTML report from the Surefire test results -->
+            <plugin>
+                <groupId>io.qameta.allure</groupId>
+                <artifactId>allure-maven</artifactId>
+                <version>2.12.0</version>
+                <configuration>
+                    <reportVersion>2.23.0</reportVersion>
+                    <resultsDirectory>${allure.results.directory}</resultsDirectory>
+                    <reportDirectory>${allure.report.directory}</reportDirectory>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>generate-allure-html-report</id>
+                        <phase>test</phase>
+                        <goals>
+                            <goal>report</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- Restore Maven failure status after the Allure report is generated. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-antrun-plugin</artifactId>
+                <version>3.1.0</version>
+                <executions>
+                    <execution>
+                        <id>clean-allure-and-surefire-output</id>
+                        <phase>initialize</phase>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                        <configuration>
+                            <target>
+                                <delete dir="${project.build.directory}/allure-results"/>
+                                <delete dir="${project.build.directory}/allure-report"/>
+                                <delete dir="${project.build.directory}/surefire-reports"/>
+                            </target>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>restore-test-failure-status</id>
+                        <phase>test</phase>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                        <configuration>
+                            <target>
+                                <concat destfile="${project.build.directory}/surefire-test-status.xml">
+                                    <fileset dir="${project.build.directory}/surefire-reports"
+                                             includes="TEST-*.xml"/>
+                                </concat>
+                                <loadfile property="surefireTestStatus"
+                                          srcFile="${project.build.directory}/surefire-test-status.xml"/>
+                                <condition property="testFailuresExist">
+                                    <matches string="${surefireTestStatus}"
+                                             pattern='(failures|errors)="[1-9][0-9]*"'/>
+                                </condition>
+                                <fail if="testFailuresExist"
+                                      message="One or more TestNG tests failed. The Allure HTML report was generated successfully."/>
+                            </target>
+                        </configuration>
+                    </execution>
+                </executions>
             </plugin>
 
         </plugins>

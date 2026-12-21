@@ -3,6 +3,7 @@ package com.example.testing.api.helpers;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
+import io.qameta.allure.Step;
 
 import java.util.Map;
 
@@ -18,14 +19,17 @@ public final class AuthHelper {
     private AuthHelper() {
     }
 
+    @Step("Prepare authenticated API request")
     public static RequestSpecification authenticatedRequest(RequestSpecification spec, AuthData auth) {
         return given().spec(spec).auth().oauth2(auth.token());
     }
 
+    @Step("Authenticate with the configured administrator account")
     public static AuthData login(RequestSpecification spec) {
         return login(spec, EMAIL, PASSWORD);
     }
 
+    @Step("Authenticate with the supplied account")
     public static AuthData login(RequestSpecification spec, String email, String password) {
         Response response = given()
                 .spec(spec)
@@ -46,6 +50,7 @@ public final class AuthHelper {
         return new AuthData(token, userId);
     }
 
+    @Step("Register a temporary user and authenticate")
     public static AuthData registerAndLogin(RequestSpecification spec) {
         String email = "order.test." + System.nanoTime() + "@example.com";
         String password = "User@123";

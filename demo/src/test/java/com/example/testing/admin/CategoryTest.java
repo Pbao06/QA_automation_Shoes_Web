@@ -2,6 +2,7 @@ package com.example.testing.admin;
 
 import com.example.testing.*;
 import com.example.page.*;
+import io.qameta.allure.Allure;
 import com.example.page.admin.CategoryAdminPage;
 import com.example.models.admin.NewCate;
 import org.testng.annotations.DataProvider;
@@ -31,12 +32,15 @@ public class CategoryTest extends BaseTest {
     @Test
     public void smokeSearch() {
         openUrl("/login");
-        var testSearch = new LoginPage(driver)
-            .typeLogin("admin@example.com", "Admin@123")
-            .clickAdmin()
-            .clickCategory()
-            .smokeCheckSearch("bags");
-        assertTrue(testSearch, "Result not success");
+        Allure.step("Navigate to category search", () -> {
+            var testSearch = new LoginPage(driver)
+                .typeLogin("admin@example.com", "Admin@123")
+                .clickAdmin()
+                .clickCategory()
+                .smokeCheckSearch("bags");
+            Allure.step("Verify category search results", () ->
+                    assertTrue(testSearch, "Result not success"));
+        });
     }
 
     @Test(dataProvider = "categoryData")

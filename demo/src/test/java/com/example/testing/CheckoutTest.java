@@ -1,6 +1,7 @@
 package com.example.testing;
 
 import com.example.page.*;
+import io.qameta.allure.Allure;
 import com.example.models.*;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
@@ -75,26 +76,34 @@ public class CheckoutTest extends BaseTest {
 
         openUrl("/login"); // Navigate to base URL + /login
 
-        ProductDetail productDetail = new LoginPage(driver)
-                .typeLogin("admin@example.com", "Admin@123")
-                .clickProductDetail("Structured Chelsea Boot")
-                .clickChooseSize()
-                .clickAddToCart();
+        final ProductDetail[] productDetailHolder = new ProductDetail[1];
+        Allure.step("Log in and add the selected product to the cart", () ->
+                productDetailHolder[0] = new LoginPage(driver)
+                        .typeLogin("admin@example.com", "Admin@123")
+                        .clickProductDetail("Structured Chelsea Boot")
+                        .clickChooseSize()
+                        .clickAddToCart());
+        ProductDetail productDetail = productDetailHolder[0];
 
         // 1. Capture initial badge count
         int initialCount = productDetail.getCartBadgeCount();
 
         // 2. Add to cart again and verify badge increments
-        productDetail.clickAddToCart()
-                .verifyBadgeIncremented(initialCount);
+        Allure.step("Add the product again and verify the cart badge increments", () ->
+                productDetail.clickAddToCart()
+                        .verifyBadgeIncremented(initialCount));
 
         // 3. Navigate to Cart -> Checkout -> Fill order info & Submit
-        String actualError = productDetail.clickCart()
-                .clickCheckout()
-                .TypeInfomation(data.getFirstName(), data.getLastName(), data.getEmail(), data.getAddress(),
-                        data.getCity(), data.getPostalCode(), data.getCountry(), data.getPaymentMethod(),
-                        data.getErrorMessage())
-                .getEmptyError(data.getErrorMessage());
-        assertEquals(actualError.toUpperCase(), data.getErrorMessage().toUpperCase(), " invalid actual result and expected do not match");
+        Allure.step("Submit checkout information and capture the validation result", () -> {
+            String actualError = productDetail.clickCart()
+                    .clickCheckout()
+                    .TypeInfomation(data.getFirstName(), data.getLastName(), data.getEmail(), data.getAddress(),
+                            data.getCity(), data.getPostalCode(), data.getCountry(), data.getPaymentMethod(),
+                            data.getErrorMessage())
+                    .getEmptyError(data.getErrorMessage());
+            Allure.step("Verify the checkout validation message", () ->
+                    assertEquals(actualError.toUpperCase(), data.getErrorMessage().toUpperCase(),
+                            " invalid actual result and expected do not match"));
+        });
     }
 }

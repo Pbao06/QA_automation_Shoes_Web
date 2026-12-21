@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite thread-count="1" name="Failed suite [Focused Login Suite]" guice-stage="DEVELOPMENT" verbose="0">
+  <listeners>
+    <listener class-name="com.example.testing.TestListener"/>
+    <listener class-name="io.qameta.allure.testng.AllureTestNg"/>
+  </listeners>
+  <test thread-count="1" name="Login valid credentials only(failed)" verbose="0">
+    <classes>
+      <class name="com.example.testing.LoginTest">
+        <methods>
+          <include name="validLogin" invocation-numbers="0"/>
+          <include name="setUp"/>
+          <include name="tearDown"/>
+        </methods>
+      </class> <!-- com.example.testing.LoginTest -->
+    </classes>
+  </test> <!-- Login valid credentials only(failed) -->
+</suite> <!-- Failed suite [Focused Login Suite] -->

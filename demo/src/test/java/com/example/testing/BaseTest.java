@@ -13,6 +13,7 @@ import java.time.Duration;
 import com.example.page.HomePage;
 import com.example.page.LoginPage;
 import com.example.testing.ConfigReader;
+import io.qameta.allure.Step;
 
 public class BaseTest {
     protected WebDriver driver;
@@ -52,6 +53,7 @@ public class BaseTest {
         }
     }
 
+    @Step("Open application page: {chunks}")
     public void openUrl(String chunks) {
         if (chunks == null || chunks.isBlank()) {
             driver.get(urlbase);
@@ -63,6 +65,7 @@ public class BaseTest {
     }
 
     // Standard admin login shared by all admin tests; returns the landing page.
+    @Step("Log in with the configured administrator account")
     protected HomePage loginAsAdmin() {
         openUrl("/login");
         return new LoginPage(driver).typeLogin(ADMIN_EMAIL, ADMIN_PASSWORD);

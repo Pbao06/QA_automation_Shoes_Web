@@ -48,10 +48,10 @@ public class TestListener implements ITestListener {
 
     @Override
     public void onTestFailure(ITestResult result) {
-        String testName = getTestName(result);
+        String testName = getTestName(result); //get method object test 
         System.out.println("[TestListener] FAILED: " + testName);
 
-        WebDriver driver = getDriver(result);
+        WebDriver driver = getDriver(result); // get the driver from instance 
         if (driver != null) {
             String screenshotPath = captureScreenshot(driver, testName);
             if (screenshotPath != null) {
@@ -107,11 +107,11 @@ public class TestListener implements ITestListener {
         if (instance instanceof BaseTest) {
             driver = ((BaseTest) instance).driver;
         } else if (instance instanceof BaseFlowTest) {
-            driver = ((BaseFlowTest) instance).driver;
+            driver = ((BaseFlowTest) instance).driver; // get the driver field inside object
         }
 
         if (driver == null) {
-            return null;
+            return null;// 
         }
 
         // Verify the driver is still usable (not closed/quit)
@@ -123,34 +123,33 @@ public class TestListener implements ITestListener {
             return null;
         }
     }
-
     /**
      * Captures a screenshot using TakesScreenshot.
      * Returns the absolute file path, or null on any failure.
      * Screenshot failures must never interrupt TestNG execution.
      */
     private String captureScreenshot(WebDriver driver, String testName) {
-        if (!(driver instanceof TakesScreenshot)) {
+        if (!(driver instanceof TakesScreenshot)) { // check driver does it support ? 
             System.err.println("[TestListener] WebDriver does not support TakesScreenshot");
             return null;
         }
-
+        // setting name cho img  -> fileName = tenMethod + time(at the moment) + .png
         String timestamp = LocalDateTime.now().format(TIMESTAMP);
-        String safeTestName = sanitizeFileName(testName);
+        String safeTestName = sanitizeFileName(testName); // standardlize name -> clean 
         String fileName = safeTestName + "_" + timestamp + ".png";
-        Path screenshotFile = SCREENSHOT_DIR.resolve(fileName);
-
-        try {
-            byte[] screenshotBytes = ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES);
-            Files.write(screenshotFile, screenshotBytes);
-            return screenshotFile.toAbsolutePath().toString();
-        } catch (WebDriverException e) {
-            System.err.println("[TestListener] Screenshot capture failed (WebDriver): " + e.getMessage());
-            return null;
-        } catch (IOException e) {
-            System.err.println("[TestListener] Screenshot capture failed (IO): " + e.getMessage());
-            return null;
-        }
+        Path screenshotFile = SCREENSHOT_DIR.resolve(fileName);// duong dan luu file 
+        //private static final Path SCREENSHOT_DIR = Paths.get("test-output", "screenshots");
+            try {
+                byte[] screenshotBytes = ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES); // chup anh luu o dang bytes
+                Files.write(screenshotFile, screenshotBytes); // chinh thuc luu vao  dia chi + bytes 
+                return screenshotFile.toAbsolutePath().toString(); // return path absolutePath
+            } catch (WebDriverException e) { // bug when screenshot 
+                System.err.println("[TestListener] Screenshot capture failed (WebDriver): " + e.getMessage());
+                return null;
+            } catch (IOException e) {// bug when fail at saving to disk 
+                System.err.println("[TestListener] Screenshot capture failed (IO): " + e.getMessage());
+                return null;
+            }
     }
 
     /**
