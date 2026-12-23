@@ -16,7 +16,7 @@ public final class ConfigReader {
         Properties props = new Properties();
         try (InputStream input = ConfigReader.class.getClassLoader().getResourceAsStream(CONFIG_FILE)) {
             if (input != null) {
-                props.load(input);
+                props.load(input);//Reads the file and stores its key-value information inside props.
             }
         } catch (IOException e) {
             throw new IllegalStateException("Failed to load " + CONFIG_FILE, e);

@@ -1,0 +1,826 @@
+ID,Feature,Preconditions,Test Scenario,Test Steps,Test Data,Expected result,Actual result,Status
+TC_REG_01,Register,User is logged out and on http://localhost:3000/register,Register with all valid information,"1. Open /register
+2. Fill the form using Test Data (all unspecified fields use valid values)
+3. Click 'Create Account'","First Name: Phanbao
+Last Name: John
+Email: Bao@gmail.com
+Password: John@123
+Confirm Password: John@123",Registration succeeds; user is redirected to the Login page,Registration succeeds; user is redirected to the Login page,Pass
+TC_REG_02,Register,User is logged out and on http://localhost:3000/register,First Name is empty,"1. Open /register
+2. Fill the form using Test Data (all unspecified fields use valid values)
+3. Click 'Create Account'","First Name: (empty)
+Other fields: valid (First Name: Phanbao, Last Name: John, unique valid Email, Password: John@123, Confirm Password: John@123)",First Name must be at least 2 characters,First Name must be at least 2 characters,Pass
+TC_REG_03,Register,User is logged out and on http://localhost:3000/register,First Name contains only whitespace (>= 2 spaces),"1. Open /register
+2. Fill the form using Test Data (all unspecified fields use valid values)
+3. Click 'Create Account'","First Name: ""   "" (3 spaces)
+Other fields: valid (First Name: Phanbao, Last Name: John, unique valid Email, Password: John@123, Confirm Password: John@123)",First Name must be at least 2 characters,First Name must be at least 2 characters,Pass
+TC_REG_04,Register,User is logged out and on http://localhost:3000/register,First Name below minimum length (1 character),"1. Open /register
+2. Fill the form using Test Data (all unspecified fields use valid values)
+3. Click 'Create Account'","First Name: ""p""
+Other fields: valid (First Name: Phanbao, Last Name: John, unique valid Email, Password: John@123, Confirm Password: John@123)",First Name must be at least 2 characters,First Name must be at least 2 characters,Pass
+TC_REG_05,Register,User is logged out and on http://localhost:3000/register,First Name at minimum length (2 characters),"1. Open /register
+2. Fill the form using Test Data (all unspecified fields use valid values)
+3. Click 'Create Account'","First Name: ""pb""
+Other fields: valid (First Name: Phanbao, Last Name: John, unique valid Email, Password: John@123, Confirm Password: John@123)",Registration succeeds; user is redirected to the Login page,Registration succeeds; user is redirected to the Login page,Pass
+TC_REG_06,Register,User is logged out and on http://localhost:3000/register,First Name within valid range (2-100 characters),"1. Open /register
+2. Fill the form using Test Data (all unspecified fields use valid values)
+3. Click 'Create Account'","First Name: ""pb3""
+Other fields: valid (First Name: Phanbao, Last Name: John, unique valid Email, Password: John@123, Confirm Password: John@123)",Registration succeeds; user is redirected to the Login page,Registration succeeds; user is redirected to the Login page,Pass
+TC_REG_07,Register,User is logged out and on http://localhost:3000/register,First Name contains SQL injection string,"1. Open /register
+2. Fill the form using Test Data (all unspecified fields use valid values)
+3. Click 'Create Account'","First Name: ' OR '1'='1
+Other fields: valid (First Name: Phanbao, Last Name: John, unique valid Email, Password: John@123, Confirm Password: John@123)",Registration succeeds; user is redirected to the Login page,Registration succeeds; user is redirected to the Login page,Pass
+TC_REG_08,Register,User is logged out and on http://localhost:3000/register,Email has empty local part (valid @domain),"1. Open /register
+2. Fill the form using Test Data (all unspecified fields use valid values)
+3. Click 'Create Account'","Email: ""@gmail.com""
+Other fields: valid (First Name: Phanbao, Last Name: John, unique valid Email, Password: John@123, Confirm Password: John@123)",plese enter valid email,plese enter valid email,Pass
+TC_REG_09,Register,User is logged out and on http://localhost:3000/register,Email local part is whitespace only,"1. Open /register
+2. Fill the form using Test Data (all unspecified fields use valid values)
+3. Click 'Create Account'","Email: ""   @gmail.com""
+Other fields: valid (First Name: Phanbao, Last Name: John, unique valid Email, Password: John@123, Confirm Password: John@123)",plese enter valid email,plese enter valid email,Pass
+TC_REG_10,Register,User is logged out and on http://localhost:3000/register,Email longer than max length (> 100 characters),"1. Open /register
+2. Fill the form using Test Data (all unspecified fields use valid values)
+3. Click 'Create Account'","Email: thisisaverylongemailaddressthatiswelloveronehundredcharacterstotesttheinputfieldboundarylimitsforyourapplication@test.com
+Other fields: valid (First Name: Phanbao, Last Name: John, unique valid Email, Password: John@123, Confirm Password: John@123)",Registration is rejected with a validation message about email max length,Registration succeeds; user is redirected to the Login page,Fail
+TC_REG_11,Register,User is logged out and on http://localhost:3000/register,Email local part contains a space,"1. Open /register
+2. Fill the form using Test Data (all unspecified fields use valid values)
+3. Click 'Create Account'","Email: ""phan bao@test.com""
+Other fields: valid (First Name: Phanbao, Last Name: John, unique valid Email, Password: John@123, Confirm Password: John@123)",plese enter valid email,plese enter valid email,Pass
+TC_REG_12,Register,User is logged out and on http://localhost:3000/register,Email local part contains special characters,"1. Open /register
+2. Fill the form using Test Data (all unspecified fields use valid values)
+3. Click 'Create Account'","Email: ""phan_$#@test.com""
+Other fields: valid (First Name: Phanbao, Last Name: John, unique valid Email, Password: John@123, Confirm Password: John@123)","UserName invalid, just contains letters or digits","UserName invalid, just contains letters or digits",Pass
+TC_REG_13,Register,User is logged out and on http://localhost:3000/register,Email is missing '@',"1. Open /register
+2. Fill the form using Test Data (all unspecified fields use valid values)
+3. Click 'Create Account'","Email: ""Test_03gmail.com""
+Other fields: valid (First Name: Phanbao, Last Name: John, unique valid Email, Password: John@123, Confirm Password: John@123)",plese enter valid email,plese enter valid email,Pass
+TC_REG_14,Register,User is logged out and on http://localhost:3000/register,Email is missing the domain,"1. Open /register
+2. Fill the form using Test Data (all unspecified fields use valid values)
+3. Click 'Create Account'","Email: ""Test_03@""
+Other fields: valid (First Name: Phanbao, Last Name: John, unique valid Email, Password: John@123, Confirm Password: John@123)",plese enter valid email,plese enter valid email,Pass
+TC_REG_15,Register,User is logged out and on http://localhost:3000/register,Email with uppercase domain is accepted,"1. Open /register
+2. Fill the form using Test Data (all unspecified fields use valid values)
+3. Click 'Create Account'","Email: ""Test_03@EXAMPLE.COM""
+Other fields: valid (First Name: Phanbao, Last Name: John, unique valid Email, Password: John@123, Confirm Password: John@123)",Registration succeeds; user is redirected to the Login page,Registration succeeds; user is redirected to the Login page,Pass
+TC_REG_16,Register,User is logged out and on http://localhost:3000/register,Email domain contains a space,"1. Open /register
+2. Fill the form using Test Data (all unspecified fields use valid values)
+3. Click 'Create Account'","Email: ""Test_03@exampl e.com""
+Other fields: valid (First Name: Phanbao, Last Name: John, unique valid Email, Password: John@123, Confirm Password: John@123)",plese enter valid email,plese enter valid email,Pass
+TC_REG_17,Register,User is logged out and on http://localhost:3000/register,Email already registered,"1. Open /register
+2. Fill the form using Test Data (all unspecified fields use valid values)
+3. Click 'Create Account'","Email: an existing registered email
+Other fields: valid (First Name: Phanbao, Last Name: John, unique valid Email, Password: John@123, Confirm Password: John@123)",Email da ton tai,Email da ton tai,Pass
+TC_REG_18,Register,User is logged out and on http://localhost:3000/register,Password is empty,"1. Open /register
+2. Fill the form using Test Data (all unspecified fields use valid values)
+3. Click 'Create Account'","Password: (empty)
+Other fields: valid (First Name: Phanbao, Last Name: John, unique valid Email, Password: John@123, Confirm Password: John@123)",Password must to 6 character,Password must to 6 character,Pass
+TC_REG_19,Register,User is logged out and on http://localhost:3000/register,Password is whitespace only (>= 6 spaces),"1. Open /register
+2. Fill the form using Test Data (all unspecified fields use valid values)
+3. Click 'Create Account'","Password: ""       "" (7 spaces)
+Other fields: valid (First Name: Phanbao, Last Name: John, unique valid Email, Password: John@123, Confirm Password: John@123)",Status code 400 Bad Request,Status code 400 Bad Request,Pass
+TC_REG_20,Register,User is logged out and on http://localhost:3000/register,Password below minimum length (< 6 characters),"1. Open /register
+2. Fill the form using Test Data (all unspecified fields use valid values)
+3. Click 'Create Account'","Password: ""P@1""
+Other fields: valid (First Name: Phanbao, Last Name: John, unique valid Email, Password: John@123, Confirm Password: John@123)",Password must to 6 character,Password must to 6 character,Pass
+TC_REG_21,Register,User is logged out and on http://localhost:3000/register,Password at minimum length (6 characters) meeting all rules,"1. Open /register
+2. Fill the form using Test Data (all unspecified fields use valid values)
+3. Click 'Create Account'","Password: ""Pb@123""
+Confirm Password: ""Pb@123""",Registration succeeds; user is redirected to the Login page,Registration succeeds; user is redirected to the Login page,Pass
+TC_REG_22,Register,User is logged out and on http://localhost:3000/register,Password longer than max length (> 100 characters),"1. Open /register
+2. Fill the form using Test Data (all unspecified fields use valid values)
+3. Click 'Create Account'","Password: thisisaverylongemailaddressthatiswelloveronehundredcharacterstotesttheinputfieldboundarylimitsforyourapplication@test.com (161 chars)
+Other fields: valid (First Name: Phanbao, Last Name: John, unique valid Email, Password: John@123, Confirm Password: John@123)",Status code 400 Bad Request,Status code 400 Bad Request,Pass
+TC_REG_23,Register,User is logged out and on http://localhost:3000/register,"Password has letters only (no digit, uppercase or special character)","1. Open /register
+2. Fill the form using Test Data (all unspecified fields use valid values)
+3. Click 'Create Account'","Password: phangiabao
+Other fields: valid (First Name: Phanbao, Last Name: John, unique valid Email, Password: John@123, Confirm Password: John@123)",Passwords must have at least one non alphanumeric character. | Passwords must have at least one digit ('0'-'9'). | Passwords must have at least one uppercase ('A'-'Z'),Passwords must have at least one non alphanumeric character. | Passwords must have at least one digit ('0'-'9'). | Passwords must have at least one uppercase ('A'-'Z'),Pass
+TC_REG_24,Register,User is logged out and on http://localhost:3000/register,Password has no uppercase letter,"1. Open /register
+2. Fill the form using Test Data (all unspecified fields use valid values)
+3. Click 'Create Account'","Password: phangiabao@123
+Other fields: valid (First Name: Phanbao, Last Name: John, unique valid Email, Password: John@123, Confirm Password: John@123)",Passwords must have at least one uppercase ('A'-'Z').,Passwords must have at least one uppercase ('A'-'Z').,Pass
+TC_REG_25,Register,User is logged out and on http://localhost:3000/register,Password has no special (non-alphanumeric) character,"1. Open /register
+2. Fill the form using Test Data (all unspecified fields use valid values)
+3. Click 'Create Account'","Password: Phangiabao123
+Other fields: valid (First Name: Phanbao, Last Name: John, unique valid Email, Password: John@123, Confirm Password: John@123)",Passwords must have at least one non alphanumeric character.,Passwords must have at least one non alphanumeric character.,Pass
+TC_REG_26,Register,User is logged out and on http://localhost:3000/register,Password has no digit,"1. Open /register
+2. Fill the form using Test Data (all unspecified fields use valid values)
+3. Click 'Create Account'","Password: Phangiabao#@$
+Other fields: valid (First Name: Phanbao, Last Name: John, unique valid Email, Password: John@123, Confirm Password: John@123)",Passwords must have at least one digit ('0'-'9').,Passwords must have at least one digit ('0'-'9').,Pass
+TC_REG_27,Register,User is logged out and on http://localhost:3000/register,Confirm Password does not match Password,"1. Open /register
+2. Fill the form using Test Data (all unspecified fields use valid values)
+3. Click 'Create Account'","Password: John@123
+Confirm Password: John@124
+Other fields: valid",Password and Confirm Password do not match.,Password and Confirm Password do not match.,Pass
+TC_REG_28,Register,User is logged out and on http://localhost:3000/register,Confirm Password matches but has leading/trailing spaces,"1. Open /register
+2. Fill the form using Test Data (all unspecified fields use valid values)
+3. Click 'Create Account'","Password: John@123
+Confirm Password: "" John@123 """,Password and Confirm Password do not match.,Password and Confirm Password do not match.,Pass
+TC_REG_29,Register,User is logged out and on http://localhost:3000/register,Test API happypath : the fields valid correctly,"1. Open /register
+2. Fill the form using Test Data (all unspecified fields use valid values)
+3. Click 'Create Account'","first name : Nguyen Van
+last name : A 
+email: John@example.com
+password: Test@123
+confirm passoword : Test@123","Expect : Status 200
+Message : Dang ki thanh cong
+Data: has return message and email ","Expect : Status 200
+Message : Dang ki thanh cong
+Data: has return message and email ",Pass
+TC_REG_30,Register,User is on http://localhost:3000/register,Click the 'Sign in' link to go to the Login page,"1. Open /register
+2. Click the 'Sign in' link",Link: Sign in,User is redirected to the Login page,Redirect to login page,Pass
+TC_REG_31,Register,User is on http://localhost:3000/register,"Test API unhappy path : 
+case -> is duplicated account ","1. Open /register
+2. Fill the form using Test Data (all unspecified fields use valid values)
+3. Click 'Create Account'","1. Open /register
+2. Fill the form using Test Data (all unspecified fields use valid values)
+3. Click 'Create Account'","Exepct : Status code return 409
+Message: Email da ton tai  ","Exepct : Status code return 409
+Message: Email da ton tai  ",Pass
+TC_REG_32,Register,User is on http://localhost:3000/register,"Test API unhappy path : 
+case -> validate fields , like empty , length ,... recipe email,..,match password... formal email ,..password... ","1. Open /register
+2. Fill the form using Test Data (all unspecified fields use valid values)
+3. Click 'Create Account'","1. Open /register
+2. Fill the form using Test Data (all unspecified fields use valid values)
+3. Click 'Create Account'","Exepct : Status code return 400
+Message:  -> return as requeriment demands","Exepct : Status code return 400
+Message:  -> return as requeriment demands",Pass
+TC_LOGIN_01,Login,User is logged out and on http://localhost:3000/login,Login with valid account,"1. Open /login
+2. Enter email and password
+3. Click 'Login'","Email: Test_01@gmail.com
+Password: Test@123",User is redirected to the Home page,Redirect to home page,Pass
+TC_LOGIN_02,Login,User is logged out and on http://localhost:3000/login,"Login validation: empty, wrong-format, wrong, too long and too short email/password","1. Open /login
+2. Enter each invalid combination from Test Data
+3. Click 'Login'",Cases: empty email; empty password; wrong email format; wrong password; email/password too long; email/password too short,"A clear, field-specific validation message is shown for each case",Status code 400 Bad Request is shown,Fail
+TC_LOGIN_03,Login,User is logged out and on http://localhost:3000/login,Test API : Happy path fields valid ( mean account exits),"1. Open /login
+2. Enter each invalid combination from Test Data
+3. Click 'Login'","Email : nguyenvana@example.com
+Passwork : Test@123","Status code : 200 
+Message : dang ki thanh cong 
+structure correct as requirement demands ","Status code : 200 
+Message : dang ki thanh cong 
+structure correct as requirement demands ",Pass
+TC_LOGIN_04,Login,User is logged out and on http://localhost:3000/login,"Test API : UnHappy path fields : empty, ... wrong-format email , password ,...  ","1. Open /login
+2. Enter each invalid combination from Test Data
+3. Click 'Login'","Email : nguyenvana@example.com
+Passwork : Test@123","Status code : 200 
+Message : dang ki thanh cong 
+structure correct as requirement demands ","Status code : 200 
+Message : dang ki thanh cong 
+structure correct as requirement demands ",Pass
+TC_LOGIN_05,Login,User is logged out and on http://localhost:3000/login,Test API : UnHappy path fields : space white check whether have the backend solved trim ??,"1. Open /login
+2. Enter each invalid combination from Test Data
+3. Click 'Login'","Email : nguyenvana@example.com
+Passwork : Test@123","Status code : 200 
+Message : dang ki thanh cong 
+structure correct as requirement demands ","Status code : 401
+Message : Email or Password not correct 
+",Fail
+TC_LOGIN_06,Login,User is logged out and on http://localhost:3000/login,Test API : UnHappy path fields : space white check whether have the backend solved trim ??,"1. Open /login
+2. Enter each invalid combination from Test Data
+3. Click 'Login'","Email : nguyenvana@example.com
+Passwork : Test@123","Status code : 200 
+Message : dang ki thanh cong 
+structure correct as requirement demands ","Status code : 401
+Message : Email or Password not correct 
+",Fail
+TC_LOGIN_06,Login,User is logged out and on http://localhost:3000/login,Test API : UnHappy path fields : Uppercase check whether does backend acept Uppercase  ??,"1. Open /login
+2. Enter each invalid combination from Test Data
+3. Click 'Login'","Email : nguyenvana@example.com
+Passwork : Test@123","Status code : 401
+Message : Email or Password not correct 
+","Status code : 401
+Message : Email or Password not correct 
+",Pass
+TC_NAV_01,Navbar,User is on https://shoes-shop-bice.vercel.app/home,Click the MAISON logo,1. Click the MAISON logo in the navbar,Link: Logo,User is redirected to /home,Redirect to /home,Pass
+TC_NAV_02,Navbar,User is on https://shoes-shop-bice.vercel.app/home,Click 'Collections' link,1. Click 'Collections' in the navbar,Link: Collections,User is redirected to /shop,Redirect to /shop,Pass
+TC_NAV_03,Navbar,User is on https://shoes-shop-bice.vercel.app/home,Click 'About' link,1. Click 'About' in the navbar,Link: About,User is redirected to /about and the page loads successfully,User is redirected to /about but the page shows 404,Fail
+TC_NAV_04,Navbar,User is on https://shoes-shop-bice.vercel.app/home,Click 'Home' link,1. Click 'Home' in the navbar,Link: Home,User is redirected to /home,Redirect to /home,Pass
+TC_NAV_05,Navbar,User is on https://shoes-shop-bice.vercel.app/home,Click the Search icon,1. Click the search icon in the navbar,Icon: Search,User is redirected to /search,Redirect to /search,Pass
+TC_NAV_06,Navbar,User is on https://shoes-shop-bice.vercel.app/home,Click the Bag icon,1. Click the bag icon in the navbar,Icon: Bag,User is redirected to /cart,Redirect to /Cart,Pass
+TC_NAV_07,Navbar,User is on https://shoes-shop-bice.vercel.app/home,Click the User icon,1. Click the user icon in the navbar,Icon: User,The user dropdown is displayed,Show dropdown,Pass
+TC_NAV_08,Navbar - User Menu,"User is on https://shoes-shop-bice.vercel.app/home
+User dropdown is open
+User is not logged in (guest)",Guest clicks 'Sign in' and 'My Orders' in the dropdown,"1. Click the user icon
+2. Click 'Sign in'
+3. Repeat and click 'My Orders'","Links: Sign in, My Orders","User is redirected to the correct pages: Login, My Orders","Redirect right page : login , my-orders",Pass
+TC_NAV_09,Navbar - User Menu,"User is on https://shoes-shop-bice.vercel.app/home
+User dropdown is open
+User is logged in as Customer",Customer clicks 'My Orders' in the dropdown,"1. Click the user icon
+2. Click 'My Orders'",Link: My Orders,User is redirected to My Orders,Redirect right page : my-orders,Pass
+TC_NAV_10,Navbar - User Menu,"User is on https://shoes-shop-bice.vercel.app/home
+User dropdown is open
+User is logged in (Customer or Admin)",Click 'Log out' in the dropdown,"1. Click the user icon
+2. Click 'Log out'",Link: Log out,User is redirected to the Login page,"Redirect to home page , reset state dropdown back to default no login",Fail
+TC_NAV_11,Navbar - User Menu,"User is on https://shoes-shop-bice.vercel.app/home
+User dropdown is open
+User is logged in as Admin",Admin clicks 'My Orders' and 'Admin' in the dropdown,"1. Click the user icon
+2. Click 'My Orders'
+3. Repeat and click 'Admin'","Links: My Orders, Admin",User is redirected to My Orders and the Admin page respectively,"Redirect to my order , admin page",Pass
+TC_FOOTER_01,Footer,User is on https://shoes-shop-bice.vercel.app/home,Click each footer link,"1. Scroll to the footer
+2. Click each link","Links: Collections, New Arrivals, Best Seller, About, Contact",Each link redirects to its correct page,Some links return status 404,Fail
+TC_HOME_01,Home,User is on https://shoes-shop-bice.vercel.app/home,Banner: click 'Explore Collections' for Women and Men,"1. Click 'Explore Collections' (Women)
+2. Go back and click 'Explore Collections' (Men)","Buttons: Women, Men",User is redirected to /shop filtered by the Women / Men category,"User is redirected to /home#women and /home#men, but nothing happens",Fail
+TC_HOME_02,Home,User is on https://shoes-shop-bice.vercel.app/home,Click 'Discover more' button,1. Click 'Discover more',Button: Discover more,User is redirected to the correct page,Nothing happens,Fail
+TC_HOME_03,Home,User is on https://shoes-shop-bice.vercel.app/home,Click a product card,1. Click a product card,Card: any product,User is redirected to /product/[id] of that product,Redirect to product[id],Pass
+TC_HOME_04,Home,User is on https://shoes-shop-bice.vercel.app/home,API: GET /api/products returns product list,"1. Open Postman
+2. Send GET /api/products",Endpoint: GET /api/products,Status code 200,Status code 200,Pass
+TC_HOME_05,Home,User is on https://shoes-shop-bice.vercel.app/home,API: product price < 0 is rejected,"1. Open Postman
+2. Send request to api/admin/products/1 with price < 0",Price: < 0,Status code 400 with message 'Gia san pham khong hop le',"Status code 400
+Gia san pham khong hop le",Pass
+TC_HOME_06,Home,User is on https://shoes-shop-bice.vercel.app/home,Inactive product (isActive = false) is hidden from the page,"1. Open Postman
+2. Set isActive = false for product 1 via api/admin/products/1
+3. Open /home",isActive: false,Product is not displayed on the page,Product not show up in page,Pass
+TC_HOME_07,Home,User is on https://shoes-shop-bice.vercel.app/home,Product with null image URL,"1. Open Postman
+2. Set urlImg = null for product 1 via api/admin/products/1
+3. Open /home",urlImg: null,Product image is not displayed (or a default placeholder is shown),Product image is not displayed,Pass
+TC_HOME_08,Home,User is on https://shoes-shop-bice.vercel.app/home,Filter by category=shoes,"1. Open Postman
+2. Set /api/products?category=shoes
+3. Open /home",category = shoes ,return products  category by shoes,return products  category by shoes,Pass
+TC_HOME_09,Home,User is on https://shoes-shop-bice.vercel.app/home,Filter by category not existing ,"1. Open Postman
+2. Set /api/products?category=abcxyz
+3. Open /home",category = abcxyz,"return array[] null , status code 200 not 500","return array[] null , status code 200 not 500",Pass
+TC_HOME_10,Home,User is on https://shoes-shop-bice.vercel.app/home,Filter by categoryId = 1 ,"1. Open Postman
+2. Set /api/products?categoryId=1
+3. Open /home",categoryId=1,"return 200 status code , products belong category = shoes ( becaue cateId=1 = shoes)","return 200 status code , products belong category = shoes ( becaue cateId=1 = shoes)",Pass
+TC_HOME_11,Home,User is on https://shoes-shop-bice.vercel.app/home,Filter by categoryId != number ,"1. Open Postman
+2. Set /api/products?categoryId=1
+3. Open /home",categoryId=abc,"return 400 bad request it's log : ""errors"": {
+        ""categoryId"": [
+            ""The value 'abc' is not valid.""
+        ]
+    },","return 400 bad request it's log : ""errors"": {
+        ""categoryId"": [
+            ""The value 'abc' is not valid.""
+        ]
+    },",Pass
+TC_HOME_12,Home,User is on https://shoes-shop-bice.vercel.app/home,Filter by brand id ,"1. Open Postman
+2. Set /api/products?brand=1
+3. Open /home",brand=1,"return products  brand id =1 , brand name is nova 
+ ",return products brand name = nova and Atelier as well ,Pass
+TC_HOME_13,Home,User is on https://shoes-shop-bice.vercel.app/home,Filter by sort : low to high ,"1. Open Postman
+2. Set /api/products?sortBy=Price: low to high
+3. Open /home",sort low to hight ,return products  the price is increasing ,return products  the price is increasing ,Pass
+TC_SHOP_01,Shop,User is on https://shoes-shop-bice.vercel.app/shop,Filter by category,"1. Click each category: All, Women, Men, Shoes, Bags, Accessories","Categories: All, Women, Men, Shoes, Bags, Accessories",Only products of the selected category are listed,Show product releated about that category,Pass
+TC_SHOP_02,Shop,User is on https://shoes-shop-bice.vercel.app/shop,Click a product card,1. Click a product card,Card: any product,User is redirected to /product/[id],Redirect to product[id],Pass
+TC_SHOP_03,Shop,User is on https://shoes-shop-bice.vercel.app/shop,Sort by price,"1. Select sort: Price high to low
+2. Select sort: Price low to high","Sort: High to Low, Low to High",Products are ordered according to the selected sort,Show product right with type sort,Pass
+TC_SHOP_04,Shop,User is on https://shoes-shop-bice.vercel.app/shop,Product images are displayed,1. Observe the product list,Product list,All product images are displayed without errors,Images are not displayed,Fail
+TC_SHOP_05,Shop,User is on https://shoes-shop-bice.vercel.app/shop,Pagination: go to the next page,"1. Scroll to the pagination bar
+2. Click the next arrow / a page number",Pagination arrows / page numbers,The list moves to the next page of products,Pagination cannot be interacted with,Fail
+TC_SHOP_06,Shop,User is on https://shoes-shop-bice.vercel.app/shop,Pagination hidden/disabled when products fit on one page,"1. Use a dataset where products fit on a single page
+2. Observe the pagination bar",Products <= 1 page,Pagination controls are disabled or not displayed,Pagination controls are disabled or not displayed when products fit on one page.,Pass
+TC_SHOP_07,Shop,User is on https://shoes-shop-bice.vercel.app/shop,API: GET /api/products returns product list,"1. Open Postman
+2. Send GET /api/products",Endpoint: GET /api/products,Status code 200,Status code 200,Pass
+TC_SHOP_08,Shop,User is on https://shoes-shop-bice.vercel.app/shop,API: response contains all required product fields,"1. Open Postman
+2. Send GET /api/products
+3. Check fields in the response",Endpoint: GET /api/products,Response contains all required product fields with valid values according to the API contract,Response contains all required product fields with valid values according to the API contract.,Pass
+TC_SHOP_09,Shop,User is on https://shoes-shop-bice.vercel.app/shop,API: image URL in response loads on the page,"1. Open Postman
+2. Send GET /api/products
+3. Open the image URLs / check the page",Endpoint: GET /api/products,Image URLs are valid and images are displayed on the page,Images are not displayed,Fail
+TC_SHOP_10,Shop,User is on https://shoes-shop-bice.vercel.app/shop,No active products: API returns empty array and UI shows empty state,"1. Set isActive = false for all products
+2. Send GET /api/products
+3. Open /shop",Endpoint: GET /api/products; all products isActive = false,API returns [] and the Shop page shows a 'No products found' message,"API returns [] and Shop page displays no products / ""No products found"" message.",Fail
+TC_PDP_01,Product Detail,User is on https://shoes-shop-bice.vercel.app/product/[id],Back' button returns to Shop,1. Click the 'Back' button,Button: Back,User is redirected to the previous page (Shop),"Redirect to prepage, shop page",Pass
+TC_PDP_02,Product Detail,User is on https://shoes-shop-bice.vercel.app/product/[id],Product detail shows full information,1. Check all product information on the page,Product detail page,"Name, image, price and all details are displayed correctly",Product image is not displayed,Fail
+TC_PDP_03,Product Detail,User is on https://shoes-shop-bice.vercel.app/product/[id],You may also like' shows products of the same category,"1. Open a product of category Bag
+2. Check the 'You may also like' section",Product category: Bag,Only products of the same category are shown,Shoes are shown for a Bag product,Fail
+TC_PDP_04,Product Detail,User is on https://shoes-shop-bice.vercel.app/product/[id],You may also like' cards display correctly,1. Check each card in 'You may also like',Cards: all,"Each card shows image, price and name correctly",Images not shown; price is wrong from the first to the last product,Fail
+TC_PDP_05,Product Detail,"User is on https://shoes-shop-bice.vercel.app/product/[id]
+User is a guest (not logged in)",Guest clicks 'Add to cart',"1. Select variant information
+2. Click 'Add to cart'",Action: Add to cart,An alert asks the user to login to use this feature,Show alert u need to login to use this feature,Pass
+TC_PDP_06,Product Detail,"User is on https://shoes-shop-bice.vercel.app/product/[id]
+User is logged in and has products in cart",Logout clears the user's cart/session,"1. Add products to cart
+2. Click 'Log out'
+3. Reload and open Cart",Action: Log out,"User is redirected to Login, all state is reset and the token is released; the cart is empty for guests","After logout, the guest cart still contains the products added by the user",Fail
+TC_PDP_07,Product Detail,User is on https://shoes-shop-bice.vercel.app/product/[id],API: GET product detail,"1. Open Postman
+2. Send GET /api/products/1",Endpoint: GET /api/products/1,Status code 200 and product 1 detail is returned,"Status code 200 , show info of product detail id =1",Pass
+TC_PDP_08,Product Detail,User is on https://shoes-shop-bice.vercel.app/product/[id],API: invalid field types are rejected,"1. Open Postman
+2. Send a request to /api/products/1 changing field types (e.g. price as string)","Endpoint: /api/products/1
+Payload: price as string; string field as number",Status code 400,Status code 400,Pass
+TC_PDP_09,Product Detail,User is on https://shoes-shop-bice.vercel.app/product/[id],API: product id <= 0,"1. Open Postman
+2. Send request to /api/products/0",Endpoint: /api/products/0,Status code 404 and the page shows 'product not found',"Status code 404 , show in page not found product",Pass
+TC_PDP_10,Product Detail,"User is on https://shoes-shop-bice.vercel.app/product/[id]
+Product 2 has isActive = false",API: inactive product returns 404,"1. Open Postman
+2. Send request to /api/products/2",Endpoint: /api/products/2,Status code 404 and the page shows 'product not found',"Status code 404 , show in page not found product",Pass
+TC_PDP_11,Product Detail,"User is on https://shoes-shop-bice.vercel.app/product/[id]
+User is logged in",Add to cart with all variants selected,"1. Select all variant information (e.g. size)
+2. Click 'Add to cart'",Action: Add to cart,Product is added to cart; an alert with the product name is shown; navbar shows the updated cart count,"Product add to cart , alert product name added to cart , navbar show numbers of product added",Pass
+TC_PDP_12,Product Detail,"User is on https://shoes-shop-bice.vercel.app/product/[id]
+User is logged in",Click 'Add to cart' multiple times,"1. Select all variant information
+2. Click 'Add to cart' several times (e.g. 3 times)",Clicks: 3,Cart quantity equals the number of clicks,how many click product add as that number of click,Pass
+TC_CART_01,Cart,User is logged in and has added a product to the cart; on https://shoes-shop-bice.vercel.app/cart,Cart item shows full information,"1. Add a product to the cart
+2. Open /cart",Product with variants,"Image, name, brand, size and price are all displayed",Image and name are missing; only brand and size are displayed,Fail
+TC_CART_02,Cart,User is logged in and has added a product to the cart; on https://shoes-shop-bice.vercel.app/cart,Remove all items from the cart,"1. Add a product to the cart
+2. Remove all products on /cart
+3. Check cart page, navbar and checkout",Action: remove all items,Cart shows 'empty'; navbar cart count resets to default; checkout shows no products,Navbar cart count is not reset; an error alert is shown ('khong tim thay san pham trong gio hang'); checkout still shows removed products,Fail
+TC_CART_03,Cart,User is logged in and has added a product to the cart; on https://shoes-shop-bice.vercel.app/cart,Adding the same product + variant groups into one line,"1. Add the same product and variant multiple times
+2. Open /cart","Same product + variant, added several times",Only 1 cart line is shown and its quantity equals the number of additions,Each addition is shown as a separate line,Fail
+TC_CART_04,Cart,User is logged in and has added a product to the cart; on https://shoes-shop-bice.vercel.app/cart,Total price is calculated correctly,"1. Add product(s) to the cart
+2. Check line prices and total",Cart with 1 or more items,Total = sum of (unit price x quantity),Total price calculate correct as according requirement,Pass
+TC_CART_05,Cart,User is logged in and has added a product to the cart; on https://shoes-shop-bice.vercel.app/cart,Increase quantity with '+',"1. Add a product to the cart
+2. Click '+' on the item",Action: +,Quantity increases by 1 and the line price is updated (quantity x unit price),Numbers of cart +1 and price also number * price of product,Pass
+TC_CART_06,Cart,User is logged in and has added a product to the cart; on https://shoes-shop-bice.vercel.app/cart,Decrease quantity with '-',"1. Add a product to the cart
+2. Click '-' on the item",Action: -,Quantity decreases by 1 and the line price is updated (quantity x unit price),Numbers of cart -1 and price also - number * price of product,Pass
+TC_CART_07,Cart,User is logged in and has added a product to the cart; on https://shoes-shop-bice.vercel.app/cart,Quantity greater than stock is rejected,"1. Add a product to the cart
+2. Increase quantity above stock",Quantity > stock,"Error 400 - ""Số lượng vượt quá tồn kho hiện có""","Show 400 - ""Số lượng vượt quá tồn kho hiện có""",Pass
+TC_CART_08,Cart,User is logged in and has added a product to the cart; on https://shoes-shop-bice.vercel.app/cart,Cart data is carried to the Checkout page,"1. Add a product to the cart
+2. Refresh (F5)
+3. Open /cart and click 'Checkout'",Cart with products,Checkout shows the same quantity and price as the cart,Intermittent: sometimes works; sometimes a MySQL transient failure exception is shown,Fail
+TC_CHK_01,Checkout,User is logged in; cart is empty; on https://shoes-shop-bice.vercel.app/checkout,Open Checkout with no products,1. Navigate directly to /checkout,Cart: empty,All form fields are shown; UI does not crash; total shows only the shipping fee,"Show all field need , UI not crash , and state when no show up product any (when use not choose any product ) -> total just show shiping price",Pass
+TC_CHK_02,Checkout,User is logged in and has at least one product in cart; on https://shoes-shop-bice.vercel.app/checkout,Open Checkout with products selected,"1. Add product(s) to cart
+2. Open /checkout",Cart: 1 or more products,All form fields are shown; UI does not crash; selected products are listed with image and the total is correct,Some product images are not shown; other fields and total price are correct,Fail
+TC_CHK_03,Checkout,User is logged in and has at least one product in cart; on https://shoes-shop-bice.vercel.app/checkout,All address fields are empty,"1. Open /checkout
+2. Leave all address fields empty
+3. Submit the form",All address fields: empty,Each required field shows a red underline and the message 'This field is required',Alert red underline each field THIS FIELD REQUIRED,Pass
+TC_CHK_04,Checkout,User is logged in and has at least one product in cart; on https://shoes-shop-bice.vercel.app/checkout,First Name below minimum length (1 character),"1. Open /checkout
+2. Fill the shipping form; set the field under test per Test Data and keep all other fields valid
+3. Observe the validation message on the field","First Name: ""a""",First Name must be at least 2 characters,First name must be at least 2 characters,Pass
+TC_CHK_05,Checkout,User is logged in and has at least one product in cart; on https://shoes-shop-bice.vercel.app/checkout,First Name at minimum length (2 characters),"1. Open /checkout
+2. Fill the shipping form; set the field under test per Test Data and keep all other fields valid
+3. Observe the validation message on the field","First Name: ""Ph""",No validation error is shown,Valid field,Pass
+TC_CHK_06,Checkout,User is logged in and has at least one product in cart; on https://shoes-shop-bice.vercel.app/checkout,First Name above maximum length (> 50 characters),"1. Open /checkout
+2. Fill the shipping form; set the field under test per Test Data and keep all other fields valid
+3. Observe the validation message on the field",First Name: Nguyễn Thị Hoài Thanh Hoàng Trúc Trân Princess Nguyễn Thị Ngọc Anh (66 chars),First Name must be at most 50 characters,First name must be at most 50 characters,Pass
+TC_CHK_07,Checkout,User is logged in and has at least one product in cart; on https://shoes-shop-bice.vercel.app/checkout,First Name within valid range (2-50 characters),"1. Open /checkout
+2. Fill the shipping form; set the field under test per Test Data and keep all other fields valid
+3. Observe the validation message on the field",First Name: Phan Gia Bảo Nguyễn Thị Ngọc Anh O'Conn (39 chars),No validation error is shown,No alert red underline,Pass
+TC_CHK_08,Checkout,User is logged in and has at least one product in cart; on https://shoes-shop-bice.vercel.app/checkout,First Name at upper boundary (49-50 characters),"1. Open /checkout
+2. Fill the shipping form; set the field under test per Test Data and keep all other fields valid
+3. Observe the validation message on the field",First Name: Phan Gia Bảo Nguyễn Thị Ngọc Anh Alexander O'Conn (49 chars),No validation error is shown,No alert red underline,Pass
+TC_CHK_09,Checkout,User is logged in and has at least one product in cart; on https://shoes-shop-bice.vercel.app/checkout,First Name contains invalid characters,"1. Open /checkout
+2. Fill the shipping form; set the field under test per Test Data and keep all other fields valid
+3. Observe the validation message on the field","First Name: ""Pham gia Bao@1""","First Name may only contain letters, spaces, hyphens, apostrophes, and dots","First name may only contain letters, spaces, hyphens, apostrophes, and dots",Pass
+TC_CHK_10,Checkout,User is logged in and has at least one product in cart; on https://shoes-shop-bice.vercel.app/checkout,Last Name below minimum length (< 2 characters),"1. Open /checkout
+2. Fill the shipping form; set the field under test per Test Data and keep all other fields valid
+3. Observe the validation message on the field","Last Name: ""g""",Last Name must be at least 2 characters,First name must be at least 2 characters,Not Run
+TC_CHK_11,Checkout,User is logged in and has at least one product in cart; on https://shoes-shop-bice.vercel.app/checkout,Last Name above maximum length (> 50 characters),"1. Open /checkout
+2. Fill the shipping form; set the field under test per Test Data and keep all other fields valid
+3. Observe the validation message on the field",Last Name: Phan Gia Bảo Nguyễn Thị Ngọc Anh Alexander O'Conn (49 chars),Last Name must be at most 50 characters,First name must be at most 50 characters,Not Run
+TC_CHK_12,Checkout,User is logged in and has at least one product in cart; on https://shoes-shop-bice.vercel.app/checkout,Email longer than max length (> 254 characters),"1. Open /checkout
+2. Fill the shipping form; set the field under test per Test Data and keep all other fields valid
+3. Observe the validation message on the field",Email: 257-character email ending with @domain.com,Email address must be at most 254 characters,Email address must be at most 254 characters,Pass
+TC_CHK_13,Checkout,User is logged in and has at least one product in cart; on https://shoes-shop-bice.vercel.app/checkout,Email is missing the local part,"1. Open /checkout
+2. Fill the shipping form; set the field under test per Test Data and keep all other fields valid
+3. Observe the validation message on the field","Email: ""@domain.com""",Please enter a valid email address,Please enter a valid email address,Pass
+TC_CHK_14,Checkout,User is logged in and has at least one product in cart; on https://shoes-shop-bice.vercel.app/checkout,Email is missing '@',"1. Open /checkout
+2. Fill the shipping form; set the field under test per Test Data and keep all other fields valid
+3. Observe the validation message on the field","Email: ""Phamgamil.com""",Please enter a valid email address,Please enter a valid email address,Pass
+TC_CHK_15,Checkout,User is logged in and has at least one product in cart; on https://shoes-shop-bice.vercel.app/checkout,Email is missing the domain extension,"1. Open /checkout
+2. Fill the shipping form; set the field under test per Test Data and keep all other fields valid
+3. Observe the validation message on the field","Email: ""Pham@mai""",Please enter a valid email address,Please enter a valid email address,Pass
+TC_CHK_16,Checkout,User is logged in and has at least one product in cart; on https://shoes-shop-bice.vercel.app/checkout,Email contains a space before '@',"1. Open /checkout
+2. Fill the shipping form; set the field under test per Test Data and keep all other fields valid
+3. Observe the validation message on the field","Email: ""Pham @mai""",Please enter a valid email address,Please enter a valid email address,Pass
+TC_CHK_17,Checkout,User is logged in and has at least one product in cart; on https://shoes-shop-bice.vercel.app/checkout,valid for order user checkout information ,"1. Open Postman  
+2. Set : Post : /api/orders/1 
+3. Observe the validation message on the field","{
+  ""addressId"": null,
+  ""firstName"": ""Nguyen"",
+  ""lastName"": ""Van A"",
+  ""phoneNumber"": ""0909123456"",
+  ""address"": ""123 Nguyen Trai"",
+  ""city"": ""Ho Chi Minh"",
+  ""state"": ""District 1"",
+  ""country"": ""Vietnam"",
+  ""postalCode"": ""700000"",
+  ""paymentMethod"": ""COD"",
+  ""payment"": null
+","Requirement type token , or authentication ","Return 200 , and order success ",Fail 
+TC_ORD_01,My Orders,User is logged in and has placed at least one order; on https://shoes-shop-bice.vercel.app/orders,Order information is displayed correctly (smoke test),1. Open My Orders after placing an order,Order with status Pending,"Order ID, status Pending, product name, image, size, quantity and total price are displayed",Image is not displayed (only alt text); the other fields are displayed,Fail
+TC_ORD_02,My Orders,"User is logged in and has placed at least one order; on https://shoes-shop-bice.vercel.app/orders
+Order status is Pending",Other tabs show empty state for a Pending order,"1. Open My Orders
+2. Switch between the status tabs (All, Pending, Processing, Shipped, Delivered, Cancelled)","Tabs: Processing, Shipped, Delivered, Cancelled",Each of these tabs shows 'No orders in this category.',No orders in this category.,Pass
+TC_ORD_03,My Orders,"User is logged in and has placed at least one order; on https://shoes-shop-bice.vercel.app/orders
+Admin sets the order status to Processing",Processing order appears only in All and Processing tabs,"1. Open My Orders
+2. Switch between the status tabs (All, Pending, Processing, Shipped, Delivered, Cancelled)",Order status: Processing,Order is shown only in the 'All' and 'Processing' tabs,only display in processing and all tab not else .,Pass
+TC_ORD_04,My Orders,"User is logged in and has placed at least one order; on https://shoes-shop-bice.vercel.app/orders
+Admin sets the order status to Shipped",Shipped order appears only in All and Shipped tabs,"1. Open My Orders
+2. Switch between the status tabs (All, Pending, Processing, Shipped, Delivered, Cancelled)",Order status: Shipped,Order is shown only in the 'All' and 'Shipped' tabs,only display in shipped and all tab not else .,Pass
+TC_ORD_05,My Orders,"User is logged in and has placed at least one order; on https://shoes-shop-bice.vercel.app/orders
+Admin sets the order status to Delivered",Delivered order appears only in All and Delivered tabs,"1. Open My Orders
+2. Switch between the status tabs (All, Pending, Processing, Shipped, Delivered, Cancelled)",Order status: Delivered,Order is shown only in the 'All' and 'Delivered' tabs,only display in Delivered and all tab not else .,Pass
+TC_ORD_06,My Orders,"User is logged in and has placed at least one order; on https://shoes-shop-bice.vercel.app/orders
+Admin sets the order status to Cancelled",Cancelled order appears only in All and Cancelled tabs,"1. Open My Orders
+2. Switch between the status tabs (All, Pending, Processing, Shipped, Delivered, Cancelled)",Order status: Cancelled,Order is shown only in the 'All' and 'Cancelled' tabs,only display in Cancelled and all tab not else .,Pass
+TC_ORD_07,My Orders,User is logged in and has not placed any order; on https://shoes-shop-bice.vercel.app/orders,User with no orders,"1. Open My Orders
+2. Check the All tab",Orders: none,The All tab shows 'No orders in this category.',all tab in order page show : No orders in this category. .,Pass
+TC_ORD_08,My Orders,User is a guest (not logged in); on https://shoes-shop-bice.vercel.app/orders,Guest opens My Orders,1. Open /orders as a guest,User: guest,The All tab shows 'No orders in this category.',all tab in order page show : No orders in this category. .,Pass
+TC_ADM_PROD_01,Admin - Product Edit,Logged in as Admin; on https://shoes-shop-bice.vercel.app/admin/products/2/edit,Product Name below minimum length (< 3 characters),"1. Login with an Admin account
+2. Go to Admin > Products
+3. Open a product to edit (e.g. product 2)
+4. Enter the value from Test Data in the field under test, keep other fields valid
+5. Save / leave the field",Name: jo,Name must be at least 3 characters,Name must be at least 3 characters..,Pass
+TC_ADM_PROD_02,Admin - Product Edit,Logged in as Admin; on https://shoes-shop-bice.vercel.app/admin/products/2/edit,Product Name at minimum length (3 characters),"1. Login with an Admin account
+2. Go to Admin > Products
+3. Open a product to edit (e.g. product 2)
+4. Enter the value from Test Data in the field under test, keep other fields valid
+5. Save / leave the field",Name: joh,No validation error is shown,not show error .,Pass
+TC_ADM_PROD_03,Admin - Product Edit,Logged in as Admin; on https://shoes-shop-bice.vercel.app/admin/products/2/edit,Product Name within valid range (3-100 characters),"1. Login with an Admin account
+2. Go to Admin > Products
+3. Open a product to edit (e.g. product 2)
+4. Enter the value from Test Data in the field under test, keep other fields valid
+5. Save / leave the field",Name: Johnny Phan David 22 '------',No validation error is shown,not show error .,Pass
+TC_ADM_PROD_04,Admin - Product Edit,Logged in as Admin; on https://shoes-shop-bice.vercel.app/admin/products/2/edit,Product Name at maximum length (100 characters),"1. Login with an Admin account
+2. Go to Admin > Products
+3. Open a product to edit (e.g. product 2)
+4. Enter the value from Test Data in the field under test, keep other fields valid
+5. Save / leave the field",Name: Ultra Premium Running Shoe for Men Women Daily Training Edition 2026 - Black White Red Limited Editi (100 chars),No validation error is shown,Not executed with exact 100 chars,Not Run
+TC_ADM_PROD_05,Admin - Product Edit,Logged in as Admin; on https://shoes-shop-bice.vercel.app/admin/products/2/edit,Product Name above maximum length (> 100 characters),"1. Login with an Admin account
+2. Go to Admin > Products
+3. Open a product to edit (e.g. product 2)
+4. Enter the value from Test Data in the field under test, keep other fields valid
+5. Save / leave the field",Name: Ultra Premium Running Shoe for Men Women Daily Training Edition 2026 - Black White Red Limited Edition Ribakicho (112 chars),Name must be at most 100 characters,Name must be at most 100 characters,Pass
+TC_ADM_PROD_06,Admin - Product Edit,Logged in as Admin; on https://shoes-shop-bice.vercel.app/admin/products/2/edit,Product Name is empty / whitespace only,"1. Login with an Admin account
+2. Go to Admin > Products
+3. Open a product to edit (e.g. product 2)
+4. Enter the value from Test Data in the field under test, keep other fields valid
+5. Save / leave the field",Name: ' ' (whitespace only),This field is required.,This field is required.,Pass
+TC_ADM_PROD_07,Admin - Product Edit,Logged in as Admin; on https://shoes-shop-bice.vercel.app/admin/products/2/edit,Product Name contains invalid characters,"1. Login with an Admin account
+2. Go to Admin > Products
+3. Open a product to edit (e.g. product 2)
+4. Enter the value from Test Data in the field under test, keep other fields valid
+5. Save / leave the field",Name: PgF#$$$%@,"Name may only contain letters, numbers, spaces, hyphens, apostrophes, and dots","Name may only contain letters, numbers, spaces, hyphens, apostrophes, and dots",Pass
+TC_ADM_PROD_08,Admin - Product Edit,Logged in as Admin; on https://shoes-shop-bice.vercel.app/admin/products/2/edit,Slug left blank is auto-generated from Name,"1. Login with an Admin account
+2. Go to Admin > Products and open a product
+3. Clear the Slug field
+4. Save","Slug: (blank)
+Name: e.g. 'Blue Suede Shoes'",Slug is auto-generated from the product name in lowercase with spaces replaced by hyphens (e.g. blue-suede-shoes),"slug will get Name of product to replace slug but it's convert to type like this :
+' name-name-name ' the '-' when u have space between them",Pass
+TC_ADM_CAT_01,Admin - Categories,Logged in as Admin; on https://shoes-shop-bice.vercel.app/admin/categories,Smoke: search category shows results without pressing Enter,"1. Login with an Admin account
+2. Go to Admin > Categories
+3. Type the category name in the search bar (do not press Enter)",Search: Bags,Matching result 'Bags' is displayed in the table automatically,Show up result Bags below,Pass
+TC_ADM_CAT_02,Admin - Categories,Logged in as Admin; on https://shoes-shop-bice.vercel.app/admin/categories,Smoke: add a new category,"1. Login with an Admin account
+2. Go to Admin > Categories
+3. Add a new category",Category name: phangiabao,The page refreshes automatically and the new category appears in the table,Page does not refresh and the new category is not shown until manual reload (F5),Fail
+TC_ADM_CAT_03,Admin - Categories,Logged in as Admin; on https://shoes-shop-bice.vercel.app/admin/categories,Smoke: edit a category,"1. Login with an Admin account
+2. Go to Admin > Categories
+3. Add edit a category",Category name: phangiabao,The page refreshes automatically and the edit category appears in the table,Page does not refresh and the edited category is not shown until manual reload (F5),Fail
+TC_ADM_CAT_04,Admin - Categories,Logged in as Admin; on https://shoes-shop-bice.vercel.app/admin/categories,Smoke: delete a category,"1. Login with an Admin account
+2. Go to Admin > Categories
+3. delete a category",Category name: phangiabao,The page refreshes automatically and the category is deleted not appears in the table,The page refreshes automatically and the category is deleted not appears in the table,Pass
+TC_ADM_BRAND_01,Admin-Brand,Logged in as admin : https://shoes-shop-bice.vercel.app/admin/brands,Smoke: create a brand,"1. Login with an Admin account
+2. Go to Admin > Brands
+3. Create new brand","BrandName: Test Brand 01
+Description: Brand ",The page refreshes automatically and appear new brand in table,The page refreshes automatically and appear new brand in table,Pass
+TC_ADM_BRAND_02,Admin-Brand,Logged in as admin : https://shoes-shop-bice.vercel.app/admin/brands,Smoke: edit a brand,"1. Login with an Admin account
+2. Go to Admin > Brands
+3. Create new brand
+4. Edit brand is created","BrandName: Edit Brand 01
+Description: Brand ",The page refreshes automatically and appear edited brand in table,The page refreshes automatically and appear edited brand in table,Pass
+TC_ADM_BRAND_03,Admin-Brand,Logged in as admin : https://shoes-shop-bice.vercel.app/admin/brands,Smoke: delete a brand,"1. Login with an Admin account
+2. Go to Admin > Brands
+3. Create new brand
+4. Edit brand is created
+5. Delete brand is edited","click ->BrandName: Edit Brand 01
+ ",The page refreshes automatically and brand is deleted not appear in table,The page refreshes automatically and brand is deleted not appear in table,Pass
+TC_ADM_ORDER_01,Admin-Order,Logged in as admin : https://shoes-shop-bice.vercel.app/admin/order,Smoke: check orders page when haven't any order,"1. Login with an Admin account
+2. Go to Admin > Order
+","
+ ","The page show No orders yet , not show any order in table orders ","The page show No orders yet , not show any order in table orders ",Pass
+TC_ADM_ORDER_02,Admin-Order,Logged in as admin : https://shoes-shop-bice.vercel.app/admin/order,Smoke: check orders page when have  any order,"1. Login with an Admin account
+2. Go to Admin > Order
+3. order any 
+","
+ ","The page show fully: id ,total price , status , and detail view  ","The page show fully: id ,total price , status , and detail view  ",Pass
+TC_ADM_ORDER_03,Admin-Order,Logged in as admin : https://shoes-shop-bice.vercel.app/admin/order,Smoke: Check filter order followed by status,"1. Login with an Admin account
+2. Go to Admin > Order
+3. order any 
+","
+ ","The page just show correct information order status , else not appear in table data ","The page just show correct information order status , else not appear in table data ",Pass
+TC_ADM_ORDER_04,Admin-Order,Logged in as admin : https://shoes-shop-bice.vercel.app/admin/order,Smoke: Check filter order followed by status,"1. Login with an Admin account
+2. Go to Admin > Order
+3. order any 
+","
+ ","The page just show correct information order status , else not appear in table data ","The page just show correct information order status , else not appear in table data ",Pass
+TC_ADM_ORDER_05,Admin-Order,Logged in as admin : https://shoes-shop-bice.vercel.app/admin/order,Smoke: Check detail order -> change update status -> pending -> shipped,"1. Login with an Admin account
+2. Go to Admin > Order
+3. order any 
+4. back to order page -> click view specific order","
+ ",Update order success -> status convert to shipped,Update order success -> status convert to shipped,Pass
+TC_ADM_ORDER_06,Admin-Order,Logged in as admin : https://shoes-shop-bice.vercel.app/admin/order,Smoke: Check infomation of order => matchs with detail order,"1. Login with an Admin account
+2. Go to Admin > Order
+3. order any 
+4. back to order page -> click view specific order","
+ click order/3",The infomation have to match together,auto the basically match but about total price just 680$ but summary is 3068$ this not make sense,Fail
+TC_ADM_ORDER_07,Admin-Order,Logged in as admin : https://shoes-shop-bice.vercel.app/admin/order,Smoke: Check change   shipped - > complete,"1. Login with an Admin account
+2. Go to Admin > Order
+3. order any 
+4. back to order page -> click view specific order
+5. change shipped status to comple status ","
+ click order/3",Success at change ->shipped -> completed,we don't have any btn status -> complete,Fail
+TC_ADM_ORDER_08,Admin-Order,Logged in as admin : https://shoes-shop-bice.vercel.app/admin/order,Smoke: Check change   shipped - > pending,"1. Login with an Admin account
+2. Go to Admin > Order
+3. order any 
+4. back to order page -> click view specific order
+5. change shipped status to pending status ","
+ click order/3",throw error can't change from shipped - > pending,throw error can't change from shipped - > pending,Fail
+TC_ADM_ORDER_09,Admin-Order,Logged in as admin : https://shoes-shop-bice.vercel.app/admin/order,"Smoke: Check change   shipped - > else delivered,processing ,cancelled  ","1. Login with an Admin account
+2. Go to Admin > Order
+3. order any 
+4. back to order page -> click view specific order
+5. change shipped status to those status ","
+ click order/3",almost can't not change throw error,almost can't not change throw error,Pass
+TC_ADM_ORDER_10,Admin-Order,Logged in as admin : https://shoes-shop-bice.vercel.app/admin/order,Smoke: Pending -> processing,"1. Login with an Admin account
+2. Go to Admin > Order
+3. order any 
+4. back to order page -> click view specific order
+5. change shipped status to those status ","
+ click order/3",Success at change pending -> processing,Success at change pending -> processing,Pass
+TC_ADM_ORDER_11,Admin-Order,Logged in as admin : https://shoes-shop-bice.vercel.app/admin/order,Smoke: processing -> shipped,"1. Login with an Admin account
+2. Go to Admin > Order
+3. order any 
+4. back to order page -> click view specific order
+5. change shipped status to those status ","
+ click order/3",Success at change pending -> processing,Success at change pending -> processing,Pass
+TC_REG_33,Register,User is logged out and on http://localhost:3000/register,Last Name is empty,"1. Open /register
+2. Fill the form using Test Data (all unspecified fields use valid values)
+3. Click 'Create Account'","Last Name: (empty)
+Other fields: valid (First Name: Phanbao, Last Name: John, unique valid Email, Password: John@123, Confirm Password: John@123)",Last Name must be at least 2 characters,,Not Run
+TC_REG_34,Register,User is logged out and on http://localhost:3000/register,Last Name contains only whitespace (>= 2 spaces),"1. Open /register
+2. Fill the form using Test Data (all unspecified fields use valid values)
+3. Click 'Create Account'","Last Name: ""   "" (3 spaces)
+Other fields: valid (First Name: Phanbao, Last Name: John, unique valid Email, Password: John@123, Confirm Password: John@123)",Last Name must be at least 2 characters,,Not Run
+TC_REG_35,Register,User is logged out and on http://localhost:3000/register,Last Name below minimum length (1 character),"1. Open /register
+2. Fill the form using Test Data (all unspecified fields use valid values)
+3. Click 'Create Account'","Last Name: ""j""
+Other fields: valid (First Name: Phanbao, Last Name: John, unique valid Email, Password: John@123, Confirm Password: John@123)",Last Name must be at least 2 characters,,Not Run
+TC_REG_36,Register,User is logged out and on http://localhost:3000/register,Last Name at minimum length (2 characters),"1. Open /register
+2. Fill the form using Test Data (all unspecified fields use valid values)
+3. Click 'Create Account'","Last Name: ""Jo""
+Other fields: valid (First Name: Phanbao, Last Name: John, unique valid Email, Password: John@123, Confirm Password: John@123)",Registration succeeds; user is redirected to the Login page,,Not Run
+TC_REG_37,Register,User is logged out and on http://localhost:3000/register,Last Name above maximum length (> 100 characters),"1. Open /register
+2. Fill the form using Test Data (all unspecified fields use valid values)
+3. Click 'Create Account'","Last Name: 101 characters (""a"" x 101)
+Other fields: valid (First Name: Phanbao, Last Name: John, unique valid Email, Password: John@123, Confirm Password: John@123)",Last Name must be at most 100 characters,,Not Run
+TC_REG_38,Register,User is logged out and on http://localhost:3000/register,First Name above maximum length (> 100 characters),"1. Open /register
+2. Fill the form using Test Data (all unspecified fields use valid values)
+3. Click 'Create Account'","First Name: 101 characters (""a"" x 101)
+Other fields: valid (First Name: Phanbao, Last Name: John, unique valid Email, Password: John@123, Confirm Password: John@123)",First Name must be at most 100 characters,,Not Run
+TC_REG_39,Register,User is logged out and on http://localhost:3000/register,First Name at maximum length (100 characters),"1. Open /register
+2. Fill the form using Test Data (all unspecified fields use valid values)
+3. Click 'Create Account'","First Name: 100 characters (""a"" x 100)
+Other fields: valid (First Name: Phanbao, Last Name: John, unique valid Email, Password: John@123, Confirm Password: John@123)",Registration succeeds; user is redirected to the Login page,,Not Run
+TC_REG_40,Register,User is logged out and on http://localhost:3000/register,First Name contains an XSS script,"1. Open /register
+2. Fill the form using Test Data (all unspecified fields use valid values)
+3. Click 'Create Account'","First Name: <script>alert(1)</script>
+Other fields: valid (First Name: Phanbao, Last Name: John, unique valid Email, Password: John@123, Confirm Password: John@123)",No script is executed on any page; the value is rejected or safely escaped,,Not Run
+TC_REG_41,Register,User is logged out and on http://localhost:3000/register,All fields are empty,"1. Open /register
+2. Leave all fields empty
+3. Click 'Create Account'",All fields: (empty),Each required field shows its own validation message; no account is created,,Not Run
+TC_REG_42,Register,User is logged out and on http://localhost:3000/register,Email is empty,"1. Open /register
+2. Fill the form using Test Data (all unspecified fields use valid values)
+3. Click 'Create Account'","Email: (empty)
+Other fields: valid (First Name: Phanbao, Last Name: John, unique valid Email, Password: John@123, Confirm Password: John@123)",A validation message is shown on the Email field; registration is blocked,,Not Run
+TC_REG_43,Register,User is logged out and on http://localhost:3000/register,Confirm Password is empty,"1. Open /register
+2. Fill the form using Test Data (all unspecified fields use valid values)
+3. Click 'Create Account'","Confirm Password: (empty)
+Other fields: valid (First Name: Phanbao, Last Name: John, unique valid Email, Password: John@123, Confirm Password: John@123)",A validation message is shown on Confirm Password; registration is blocked,,Not Run
+TC_REG_44,Register,User is logged out and on http://localhost:3000/register,Email at maximum length (100 characters),"1. Open /register
+2. Fill the form using Test Data (all unspecified fields use valid values)
+3. Click 'Create Account'","Email: 100-character valid email (e.g. ""a"" x 88 + ""@gmail.com"")
+Other fields: valid (First Name: Phanbao, Last Name: John, unique valid Email, Password: John@123, Confirm Password: John@123)",Registration succeeds; user is redirected to the Login page,,Not Run
+TC_REG_45,Register,User is logged out and on http://localhost:3000/register,Email already registered but typed with different letter case,"1. Open /register
+2. Fill the form using Test Data (all unspecified fields use valid values)
+3. Click 'Create Account'","Email: BAO@GMAIL.COM (Bao@gmail.com is already registered)
+Other fields: valid (First Name: Phanbao, Last Name: John, unique valid Email, Password: John@123, Confirm Password: John@123)",Registration is rejected: email already registered (emails are case-insensitive),,Not Run
+TC_REG_46,Register,User is logged out and on http://localhost:3000/register,Email with leading/trailing spaces,"1. Open /register
+2. Fill the form using Test Data (all unspecified fields use valid values)
+3. Click 'Create Account'","Email: ""  newuser01@gmail.com  ""
+Other fields: valid (First Name: Phanbao, Last Name: John, unique valid Email, Password: John@123, Confirm Password: John@123)","Email is trimmed and registration succeeds, or a clear invalid-email message is shown (no crash)",,Not Run
+TC_REG_47,Register,User is logged out and on http://localhost:3000/register,Password at maximum length (100 characters) meeting all rules,"1. Open /register
+2. Fill the form using Test Data (all unspecified fields use valid values)
+3. Click 'Create Account'","Password: 100 chars with upper, lower, digit and special (e.g. ""Aa1@"" + ""a"" x 96); Confirm Password: same
+Other fields: valid (First Name: Phanbao, Last Name: John, unique valid Email, Password: John@123, Confirm Password: John@123)",Registration succeeds; user is redirected to the Login page,,Not Run
+TC_REG_48,Register,User is logged out and on http://localhost:3000/register,Submit the form with the Enter key,"1. Open /register
+2. Fill the form with valid data
+3. Press Enter in the last field","Action: Enter key
+Other fields: valid (First Name: Phanbao, Last Name: John, unique valid Email, Password: John@123, Confirm Password: John@123)",Registration succeeds; user is redirected to the Login page,,Not Run
+TC_REG_49,Register,User is logged out and on http://localhost:3000/register,Double-click 'Create Account',"1. Open /register
+2. Fill the form with valid data
+3. Double-click 'Create Account' quickly","Action: double-click
+Other fields: valid (First Name: Phanbao, Last Name: John, unique valid Email, Password: John@123, Confirm Password: John@123)",Only one account is created; no duplicate request or 'email already registered' error is shown,,Not Run
+TC_REG_50,Register,User is logged in (Customer); on http://localhost:3000/home,Logged-in user opens /register,1. Navigate directly to /register,User: logged in,User is redirected away (Home) and cannot register again while logged in,,Not Run
+TC_LOGIN_07,Login,User is logged out and on http://localhost:3000/login,Login with an unregistered email,"1. Open /login
+2. Enter email and password
+3. Click 'Login'","Email: notexist_999@gmail.com
+Password: Test@123",Login fails with a generic message (Email or Password not correct); user stays on /login,,Not Run
+TC_LOGIN_08,Login,User is logged out and on http://localhost:3000/login,Login with a registered email but wrong password,"1. Open /login
+2. Enter email and password
+3. Click 'Login'","Email: Test_01@gmail.com
+Password: Wrong@123",Login fails with the same generic message as TC_LOGIN_07 (does not reveal which field is wrong),,Not Run
+TC_LOGIN_09,Login,User is logged out and on http://localhost:3000/login,Password field is masked and not sent in the URL,"1. Open /login
+2. Type a password
+3. Click 'Login'",Password: Test@123,Password is shown as dots/asterisks; the password never appears in the URL,,Not Run
+TC_LOGIN_10,Login,User is logged out and on http://localhost:3000/login,Submit the form with the Enter key,"1. Open /login
+2. Enter valid email and password
+3. Press Enter","Email: Test_01@gmail.com
+Password: Test@123",User is logged in and redirected to the Home page,,Not Run
+TC_LOGIN_11,Login,User is logged out and on http://localhost:3000/login,SQL injection in the email field,"1. Open /login
+2. Enter the injection string as email and any password
+3. Click 'Login'","Email: ' OR '1'='1
+Password: anything",Login is rejected with a validation or generic error; no session is created,,Not Run
+TC_LOGIN_12,Login,User is logged in (Customer); on http://localhost:3000/home,Logged-in user opens /login,1. Navigate directly to /login,User: logged in,User is redirected to Home (or the Login page is not shown again),,Not Run
+TC_LOGIN_13,Login,User is logged out and on http://localhost:3000/login,Login with an Admin account,"1. Open /login
+2. Enter Admin email and password
+3. Click 'Login'
+4. Open the user dropdown",Admin account (existing),Login succeeds and the 'Admin' item is visible in the user dropdown,,Not Run
+TC_LOGIN_14,Login,User is logged in; on http://localhost:3000/home,Session persists after page reload,"1. Login with a valid account
+2. Reload the page (F5)
+3. Open the user dropdown",Action: reload,User is still logged in after reload,,Not Run
+TC_LOGIN_15,Login,User is logged out (guest),Guest opens a protected page (/checkout),1. Navigate directly to /checkout as a guest,Page: /checkout,User is redirected to Login (or asked to log in); checkout is not accessible,,Not Run
+TC_LOGIN_16,Login,User is logged out and on http://localhost:3000/login,Double-click 'Login',"1. Open /login
+2. Enter valid email and password
+3. Double-click 'Login' quickly","Email: Test_01@gmail.com
+Password: Test@123",User is logged in once; no error or duplicate redirect,,Not Run
+TC_NAV_12,Navbar,User is on https://shoes-shop-bice.vercel.app/home,Search by an existing product keyword,"1. Click the Search icon
+2. Type a keyword
+3. Press Enter / wait for results",Keyword: a known product name (e.g. 'Nike'),Only products matching the keyword are listed,,Not Run
+TC_NAV_13,Navbar,User is on https://shoes-shop-bice.vercel.app/home,Search with a keyword that has no result,"1. Click the Search icon
+2. Type a keyword
+3. Press Enter",Keyword: zzzzzz123,An empty-state message is shown; UI does not crash,,Not Run
+TC_NAV_14,Navbar,User is on https://shoes-shop-bice.vercel.app/home,Search with empty / whitespace-only keyword,"1. Click the Search icon
+2. Leave the field empty or type spaces
+3. Press Enter",Keyword: (empty) and '   ',No error; all products are shown or nothing happens,,Not Run
+TC_NAV_15,Navbar,User is on https://shoes-shop-bice.vercel.app/home,Search with special characters / XSS string,"1. Click the Search icon
+2. Type the string
+3. Press Enter",Keyword: <script>alert(1)</script> and ' OR '1'='1,No script is executed; the string is treated as plain text and UI does not crash,,Not Run
+TC_NAV_16,Navbar,User is logged in; on a Product Detail page,Cart badge updates after adding a product,"1. Note the cart count in the navbar
+2. Select a variant and click 'Add to cart'
+3. Check the cart count",Action: add 1 product,Cart count increases by the added quantity,,Not Run
+TC_NAV_17,Navbar,User is on https://shoes-shop-bice.vercel.app/home; browser width < 768px,Navbar on a mobile viewport,"1. Resize the browser to 375px width
+2. Check the navbar
+3. Open the menu",Viewport: 375px,Navbar collapses to a menu; all links remain reachable and nothing overlaps,,Not Run
+TC_HOME_08,Home,User is on https://shoes-shop-bice.vercel.app/home,API fails (500 / offline) when loading products,"1. Block or fail GET /api/products (DevTools > Network > Offline)
+2. Reload Home",API: network error / 500,A friendly error or empty state is shown; the page does not stay blank or crash,,Not Run
+TC_HOME_09,Home,User is on https://shoes-shop-bice.vercel.app/home,Product with a very long name does not break the layout,"1. Create/edit a product with a very long name (100 chars)
+2. Open Home and check its card",Name: 100 characters without spaces,Card layout is intact; the name wraps or is truncated,,Not Run
+TC_HOME_10,Home,User is on https://shoes-shop-bice.vercel.app/home,Home page is responsive,"1. Resize to 375px, 768px and 1366px
+2. Check banner, product cards and footer",Viewports: 375 / 768 / 1366,Layout adapts at every size; no horizontal scrollbar or overlapped content,,Not Run
+TC_SHOP_11,Shop,User is on https://shoes-shop-bice.vercel.app/shop,Category filter combined with sort,"1. Select category 'Men'
+2. Select sort: Price low to high",Category: Men; Sort: Low to High,"Only 'Men' products are shown, ordered by price ascending",,Not Run
+TC_SHOP_12,Shop,User is on https://shoes-shop-bice.vercel.app/shop,Sort stays applied when changing page,"1. Select sort: Price high to low
+2. Go to the next page",Sort: High to Low; Page: 2,Page 2 continues the same descending order,,Not Run
+TC_SHOP_13,Shop,User is on https://shoes-shop-bice.vercel.app/shop,Pagination boundaries: Previous on page 1 and Next on last page,"1. Check the Previous control on page 1
+2. Go to the last page and check the Next control",Pages: first and last,Previous is disabled on page 1; Next is disabled on the last page,,Not Run
+TC_SHOP_14,Shop,User is on https://shoes-shop-bice.vercel.app/shop,Page number beyond the last page via URL,1. Open /shop?page=9999,URL: /shop?page=9999,UI does not crash; shows an empty state or the last page,,Not Run
+TC_SHOP_15,Shop,User is on https://shoes-shop-bice.vercel.app/shop,Selected category is kept after Back from Product Detail,"1. Select category 'Women'
+2. Open a product
+3. Click 'Back'",Category: Women,Shop is shown with 'Women' still selected,,Not Run
+TC_SHOP_16,Shop,User is on https://shoes-shop-bice.vercel.app/shop,Category with no products shows an empty state,1. Select a category that has no active products,Category: empty category,No products' message is shown; no broken layout,,Not Run
+TC_PDP_13,Product Detail,"User is on https://shoes-shop-bice.vercel.app/product/[id]
+User is logged in",Add to cart without selecting a variant (size),"1. Do NOT select a size
+2. Click 'Add to cart'",Variant: none,User is asked to select a variant; nothing is added to the cart,,Not Run
+TC_PDP_14,Product Detail,"User is on https://shoes-shop-bice.vercel.app/product/[id]
+Product has an out-of-stock variant",Out-of-stock variant cannot be added,"1. Select the out-of-stock size
+2. Click 'Add to cart'",Variant: stock = 0,Variant is disabled or an out-of-stock message is shown; nothing is added,,Not Run
+TC_PDP_15,Product Detail,"User is on https://shoes-shop-bice.vercel.app/product/[id]
+User is logged in",Repeated 'Add to cart' beyond available stock,"1. Select a variant with a small stock (e.g. 2)
+2. Click 'Add to cart' 3 times",Variant stock: 2,The cart quantity never exceeds stock; a message is shown on the extra attempt,,Not Run
+TC_PDP_16,Product Detail,User is logged out or logged in,Product id does not exist,1. Open /product/99999,URL: /product/99999,A 'Product not found' page/message is shown; UI does not crash,,Not Run
+TC_PDP_17,Product Detail,User is logged out or logged in,Product id is not a number,1. Open /product/abc,URL: /product/abc,A 'not found' / error page is shown; UI does not crash,,Not Run
+TC_PDP_18,Product Detail,User is logged out or logged in,Inactive product opened by direct URL (UI),"1. Set a product to inactive (Admin)
+2. Open its /product/[id] URL",Product: isActive = false,Not found' page is shown (matches the API 404),,Not Run
+TC_PDP_19,Product Detail,"User is on https://shoes-shop-bice.vercel.app/product/[id]
+User is logged in",Success feedback after 'Add to cart',"1. Select a variant
+2. Click 'Add to cart'",Action: Add to cart,A success message/notification is shown and the navbar cart count updates,,Not Run
+TC_CART_09,Cart,User is logged in and has added a product to the cart; on https://shoes-shop-bice.vercel.app/cart,Cart persists after page reload,"1. Add a product to the cart
+2. Reload /cart (F5)",Action: reload,"Cart items, quantity and total are unchanged",,Not Run
+TC_CART_10,Cart,User is logged in and has added a product to the cart; on https://shoes-shop-bice.vercel.app/cart,Same product with different sizes is shown as separate lines,"1. Add product A size 40
+2. Add product A size 41
+3. Open /cart",Product A: size 40 and size 41,"2 separate cart lines are shown, one per size",,Not Run
+TC_CART_11,Cart,User is logged in and has added a product to the cart; on https://shoes-shop-bice.vercel.app/cart,Quantity cannot go below 1,"1. Set an item to quantity 1
+2. Click '-'",Action: '-' at quantity 1,Quantity stays at 1 (or the item is removed per requirement); never 0 or negative,,Not Run
+TC_CART_12,Cart,"User is logged in and has added a product to the cart; on https://shoes-shop-bice.vercel.app/cart
+Cart has 2 or more items",Remove one item from several,1. Click remove on one item,Cart: 2+ items,Only that line is removed; the other items and the total are updated correctly,,Not Run
+TC_CART_13,Cart,User is logged in and has added a product to the cart; on https://shoes-shop-bice.vercel.app/cart,Click '+' quickly several times,1. Click '+' 3 times quickly,Action: rapid '+',Quantity increases by exactly 3 (or is capped at stock); line price and total are correct,,Not Run
+TC_CART_14,Cart,User is a guest (not logged in),Guest opens /cart,1. Open /cart as a guest,User: guest,User is redirected to Login or sees an empty cart; no error,,Not Run
+TC_CART_15,Cart,User is logged in and has added a product to the cart; on https://shoes-shop-bice.vercel.app/cart,Product price changed by Admin after being added to the cart,"1. Add a product to the cart
+2. Admin changes the product price
+3. Reload /cart",Price: old -> new,Cart shows the current price and the total is recalculated correctly,,Not Run
+TC_CHK_17,Checkout,User is logged in and has at least one product in cart; on https://shoes-shop-bice.vercel.app/checkout,Last Name at minimum length (2 characters),"1. Open /checkout
+2. Fill the shipping form; set the field under test per Test Data and keep all other fields valid
+3. Observe the validation message on the field","Last Name: ""Jo""",No validation error is shown,,Not Run
+TC_CHK_18,Checkout,User is logged in and has at least one product in cart; on https://shoes-shop-bice.vercel.app/checkout,Last Name contains invalid characters,"1. Open /checkout
+2. Fill the shipping form; set the field under test per Test Data and keep all other fields valid
+3. Observe the validation message on the field","Last Name: ""John123@#""",Validation message that the Last Name contains invalid characters,,Not Run
+TC_CHK_19,Checkout,User is logged in and has at least one product in cart; on https://shoes-shop-bice.vercel.app/checkout,Phone number contains letters,"1. Open /checkout
+2. Fill the shipping form; set the field under test per Test Data and keep all other fields valid
+3. Observe the validation message on the field","Phone: ""09abc12345""",Validation message: phone number is invalid,,Not Run
+TC_CHK_20,Checkout,User is logged in and has at least one product in cart; on https://shoes-shop-bice.vercel.app/checkout,Phone number too short / too long,"1. Open /checkout
+2. Fill the shipping form; set the field under test per Test Data and keep all other fields valid
+3. Observe the validation message on the field","Phone: ""0912"" and a 20-digit number",Validation message: phone number length is invalid,,Not Run
+TC_CHK_21,Checkout,User is logged in and has at least one product in cart; on https://shoes-shop-bice.vercel.app/checkout,Address is whitespace only,"1. Open /checkout
+2. Fill the shipping form; set the field under test per Test Data and keep all other fields valid
+3. Observe the validation message on the field","Address: ""     "" (5 spaces)",This field is required' is shown,,Not Run
+TC_CHK_22,Checkout,User is logged in and has at least one product in cart; on https://shoes-shop-bice.vercel.app/checkout,Place an order with all valid information (happy path),"1. Open /checkout
+2. Fill all fields with valid data
+3. Submit the form",All fields: valid,Order is created; a success message/page is shown,,Not Run
+TC_CHK_23,Checkout,User is logged in and has at least one product in cart; on https://shoes-shop-bice.vercel.app/checkout,Cart is cleared after a successful order,"1. Place an order successfully
+2. Check the cart page and navbar count",Action: after order,Cart is empty and the navbar cart count is reset,,Not Run
+TC_CHK_24,Checkout,User is logged in and has at least one product in cart; on https://shoes-shop-bice.vercel.app/checkout,New order appears in My Orders as Pending with the correct total,"1. Place an order
+2. Open /orders > All and Pending",Order: just placed,The order is listed with status Pending and the same total as on checkout,,Not Run
+TC_CHK_25,Checkout,User is logged in and has at least one product in cart; on https://shoes-shop-bice.vercel.app/checkout,Total = items subtotal + shipping fee,"1. Add products with known prices
+2. Open /checkout and check the total","Items: 2 products, qty 2 and 1",Total equals sum of (price x qty) plus the shipping fee,,Not Run
+TC_CHK_26,Checkout,User is logged in and has at least one product in cart; on https://shoes-shop-bice.vercel.app/checkout,Double-click the submit button,"1. Fill valid data
+2. Double-click the submit button quickly",Action: double-click,Only one order is created,,Not Run
+TC_CHK_27,Checkout,User is a guest (not logged in),Guest opens /checkout,1. Open /checkout as a guest,User: guest,User is redirected to Login or asked to log in,,Not Run
+TC_CHK_28,Checkout,User is logged in and has at least one product in cart; on https://shoes-shop-bice.vercel.app/checkout,Stock is reduced after an order is placed,"1. Note the stock of the variant (Admin)
+2. Place an order for qty 1
+3. Check the stock again","Variant: stock N, order qty 1",Stock becomes N - 1,,Not Run
+TC_ORD_09,My Orders,"User is logged in and has placed at least one order; on https://shoes-shop-bice.vercel.app/orders
+User has 2 or more orders",Newest order is shown first,"1. Place 2 orders at different times
+2. Open My Orders > All",Orders: 2+,Orders are sorted from newest to oldest,,Not Run
+TC_ORD_10,My Orders,User is logged in and has placed at least one order; on https://shoes-shop-bice.vercel.app/orders,Orders persist after logout and login,"1. Log out
+2. Log in again with the same account
+3. Open My Orders",Action: logout/login,All previous orders are still listed,,Not Run
+TC_ORD_11,My Orders,User A and User B both have orders; User A is logged in,User cannot see another user's orders,"1. Log in as User A
+2. Open My Orders and compare with User B's orders",Users: A and B,Only User A's orders are listed,,Not Run
+TC_ORD_12,My Orders,User is logged in and has placed at least one order; on https://shoes-shop-bice.vercel.app/orders,Order total matches the total shown at checkout,"1. Place an order and note the checkout total
+2. Open My Orders",Order: just placed,The total on the order equals the checkout total,,Not Run
+TC_ORD_13,My Orders,User have to put product in to cart then order to go checkout page ,"Checking order non authentication token login , ","1. Open the postman tools 
+2. type Post method : /api/orders/1
+3. Type correct format in requirement 
+4. click and see the result ",data : valid (becasue it's too long so i'm not putting here ) ,It have to block by authentication becasue lack of token login ,it  is approved   ,Fail
+TC_ADM_PROD_09,Admin - Product Edit,Logged in as Admin; on https://shoes-shop-bice.vercel.app/admin/products/2/edit,Price is negative,"1. Login with an Admin account
+2. Go to Admin > Products
+3. Open a product to edit (e.g. product 2)
+4. Enter the value from Test Data in the field under test, keep other fields valid
+5. Save / leave the field",Price: -10,Validation message: price must be greater than or equal to 0; not saved,,Not Run
+TC_ADM_PROD_10,Admin - Product Edit,Logged in as Admin; on https://shoes-shop-bice.vercel.app/admin/products/2/edit,Price contains letters,"1. Login with an Admin account
+2. Go to Admin > Products
+3. Open a product to edit (e.g. product 2)
+4. Enter the value from Test Data in the field under test, keep other fields valid
+5. Save / leave the field","Price: ""abc""",Validation message: price must be a number; not saved,,Not Run
+TC_ADM_PROD_11,Admin - Product Edit,Logged in as Admin; on https://shoes-shop-bice.vercel.app/admin/products/2/edit,Stock is negative,"1. Login with an Admin account
+2. Go to Admin > Products
+3. Open a product to edit (e.g. product 2)
+4. Enter the value from Test Data in the field under test, keep other fields valid
+5. Save / leave the field",Stock: -5,Validation message: stock must be 0 or more; not saved,,Not Run
+TC_ADM_PROD_12,Admin - Product Edit,Logged in as Admin; on https://shoes-shop-bice.vercel.app/admin/products/2/edit,Stock is a decimal number,"1. Login with an Admin account
+2. Go to Admin > Products
+3. Open a product to edit (e.g. product 2)
+4. Enter the value from Test Data in the field under test, keep other fields valid
+5. Save / leave the field",Stock: 2.5,Validation message: stock must be a whole number; not saved,,Not Run
+TC_ADM_PROD_13,Admin - Product Edit,Logged in as Admin; on https://shoes-shop-bice.vercel.app/admin/products/2/edit,Slug already used by another product,"1. Login with an Admin account
+2. Go to Admin > Products
+3. Open a product to edit (e.g. product 2)
+4. Enter the value from Test Data in the field under test, keep other fields valid
+5. Save / leave the field",Slug: slug of another existing product,Validation message: slug already exists; not saved,,Not Run
+TC_ADM_PROD_14,Admin - Product Edit,Logged in as Admin; on https://shoes-shop-bice.vercel.app/admin/products/2/edit,Saved changes are shown on Shop and Product Detail,"1. Login with an Admin account
+2. Edit a product name and price, Save
+3. Open /shop and the product page",Name: 'Blue Suede Shoes 2'; Price: 99,The new name and price are displayed on Shop and Product Detail,,Not Run
+TC_ADM_PROD_15,Admin - Product Edit,Logged in as Admin; on https://shoes-shop-bice.vercel.app/admin/products/2/edit,Product Name with leading/trailing spaces,"1. Login with an Admin account
+2. Go to Admin > Products
+3. Open a product to edit (e.g. product 2)
+4. Enter the value from Test Data in the field under test, keep other fields valid
+5. Save / leave the field","Name: ""  Blue Shoes  ""","Name is saved without leading/trailing spaces, or a clear validation message is shown",,Not Run
+TC_ADM_CAT_05,Admin - Categories,Logged in as Admin; on https://shoes-shop-bice.vercel.app/admin/categories,Add a category with an empty name,"1. Login with an Admin account
+2. Go to Admin > Categories
+3. Add a category and leave the name empty",Category name: (empty),This field is required' is shown; no category is created,,Not Run
+TC_ADM_CAT_06,Admin - Categories,Logged in as Admin; on https://shoes-shop-bice.vercel.app/admin/categories,Add a category with a duplicate name,"1. Login with an Admin account
+2. Go to Admin > Categories
+3. Add a category with an existing name",Category name: Bags,Creation is rejected with a duplicate message; the table has no duplicate row,,Not Run
+TC_ADM_CAT_07,Admin - Categories,Logged in as Admin; on https://shoes-shop-bice.vercel.app/admin/categories,Delete a category that still has products,"1. Login with an Admin account
+2. Go to Admin > Categories
+3. Delete a category that has products",Category: Bags,Deletion is blocked with a clear message or products are handled safely; no crash on Shop,,Not Run
+TC_ADM_CAT_08,Admin - Categories,Logged in as Admin; on https://shoes-shop-bice.vercel.app/admin/categories,Search category with no result,"1. Login with an Admin account
+2. Go to Admin > Categories
+3. Type a name that does not exist",Search: zzzzzz123,An empty-state message is shown in the table,,Not Run
+TC_ADM_BRAND_04,Admin-Brand,Logged in as Admin; on https://shoes-shop-bice.vercel.app/admin/brands,Create a brand with an empty or whitespace-only name,"1. Login with an Admin account
+2. Go to Admin > Brands
+3. Create a brand",Brand name: (empty) and '   ',This field is required' is shown; no brand is created,,Not Run
+TC_ADM_BRAND_05,Admin-Brand,Logged in as Admin; on https://shoes-shop-bice.vercel.app/admin/brands,Create a brand with a duplicate name,"1. Login with an Admin account
+2. Go to Admin > Brands
+3. Create a brand with an existing name",Brand name: an existing brand,Creation is rejected with a duplicate message,,Not Run
+TC_ADM_BRAND_06,Admin-Brand,Logged in as Admin; on https://shoes-shop-bice.vercel.app/admin/brands,Delete a brand that is used by products,"1. Login with an Admin account
+2. Go to Admin > Brands
+3. Delete a brand that has products",Brand: one with products,Deletion is blocked with a clear message or handled safely; products still display,,Not Run
+TC_ADM_ORDER_12,Admin-Order,Logged in as admin : https://shoes-shop-bice.vercel.app/admin/order,Delivered order cannot be changed back,"1. Login with an Admin account
+2. Go to Admin > Order
+3. Open an order in the given status
+4. Try to change the status",Delivered -> pending / processing / shipped,Error: status change is not allowed; status stays Delivered,,Not Run
+TC_ADM_ORDER_13,Admin-Order,Logged in as admin : https://shoes-shop-bice.vercel.app/admin/order,Cancelled order cannot be reactivated,"1. Login with an Admin account
+2. Go to Admin > Order
+3. Open an order in the given status
+4. Try to change the status",Cancelled -> pending / processing,Error: status change is not allowed; status stays Cancelled,,Not Run
+TC_ADM_ORDER_14,Admin-Order,Logged in as admin : https://shoes-shop-bice.vercel.app/admin/order,Pending -> cancelled,"1. Login with an Admin account
+2. Go to Admin > Order
+3. Open an order in the given status
+4. Try to change the status",Pending -> cancelled,Update succeeds; order shows Cancelled in Admin and in the customer's My Orders > Cancelled tab,,Not Run
+TC_ADM_ORDER_15,Admin-Order,Logged in as admin : https://shoes-shop-bice.vercel.app/admin/order,Cancelling an order restores product stock,"1. Note the variant stock
+2. Cancel a Pending order containing that variant
+3. Check the stock",Order qty 1,Stock is increased back by the ordered quantity,,Not Run
+TC_ADM_AUTH_01,Admin - Authorization,User is a guest (not logged in),Guest opens an Admin page,1. Navigate directly to /admin/products,URL: /admin/products,User is redirected to Login; no admin data is shown,,Not Run
+TC_ADM_AUTH_02,Admin - Authorization,User is logged in as Customer,Customer opens an Admin page,1. Navigate directly to /admin/order,URL: /admin/order,Access is denied or user is redirected to Home; no admin data is shown,,Not Run
+TC_ADM_AUTH_03,Admin - Authorization,User is logged in as Customer,API: Customer calls an Admin API,1. Send an admin request (e.g. update order status) with the Customer token,Token: Customer,Status code: 403 Forbidden; data is not changed,,Not Run
+TC_ADM_AUTH_04,Admin - Authorization,No token,API: Admin API without a token,1. Send an admin request without an Authorization header,Token: none,Status code: 401 Unauthorized; data is not changed,,Not Run
+TC_FOOTER_02,Footer,User is on https://shoes-shop-bice.vercel.app/home,Footer is shown on every main page without overlapping content,"1. Open Home, Shop, Product Detail and Cart
+2. Scroll to the bottom
+3. Repeat at 375px width","Pages: Home, Shop, Product, Cart",Footer is displayed on each page and never overlaps content,,Not Run
+TC_GEN_01,General,User is on https://shoes-shop-bice.vercel.app,Unknown route shows a 404 page,1. Open /this-page-does-not-exist,URL: /this-page-does-not-exist,A 404 / 'page not found' page with a way back Home is shown,,Not Run
+TC_GEN_02,General,User is logged in,Expired or invalid token,"1. Log in
+2. Edit or delete the token in browser storage
+3. Reload and open My Orders",Token: invalid / expired,User is logged out and redirected to Login; no crash,,Not Run
+TC_GEN_03,General,"Chrome, Firefox and Edge are available",Cross-browser smoke test,"1. In each browser: login, add to cart, checkout","Browsers: Chrome, Firefox, Edge",Main flow works the same in every browser,,Not Run
+TC_GEN_04,General,User is on https://shoes-shop-bice.vercel.app,"Responsive check on Shop, Cart and Checkout","1. Resize to 375px, 768px and 1366px
+2. Open Shop, Cart and Checkout",Viewports: 375 / 768 / 1366,All content is usable at every size; no horizontal scrollbar,,Not Run

@@ -1,0 +1,79 @@
+Bug ID,Title / Summary,Module,Severity,Priority,Status,Environment,Preconditions,Steps to Reproduce,Expected Result,Actual Result,Reproducibility,Linked Test Case(s),Attachments,Reported By,Assigned To,Reported Date,Fixed Version,Notes / Hint
+BUG-001,[Shop/Product Detail/Cart/Checkout/My Orders] Product images are not displayed on 5 pages,"Shop, Product Detail, Cart, Checkout, My Orders",Major,High,New,"Web - https://shoes-shop-bice.vercel.app
+Browser/OS: (fill in)",User has products in cart and at least one placed order,"1. Open /shop and look at the product cards
+2. Open any product (/product/[id]) and look at the main image and 'You may also like'
+3. Add a product to cart, then open /cart and /checkout
+4. Open /orders
+5. (Optional) Send GET /api/products and open the image URLs",Product images load and are shown on every page above,"Images do not load on Shop, Product Detail, Cart, Checkout and My Orders (My Orders shows only the alt text)",Always,"TC_SHOP_04, TC_SHOP_09, TC_PDP_02, TC_PDP_04, TC_CART_01, TC_CHK_02, TC_ORD_01",Screenshot of each page showing missing images; screenshot of GET /api/products response,,,2026-11-01,,One root cause is likely (invalid image URLs from the API). Logged once instead of 7 times.
+BUG-002,[Product Detail] 'You may also like' shows products from a different category,Product Detail,Minor,Medium,New,"Web - https://shoes-shop-bice.vercel.app
+Browser/OS: (fill in)",,"1. Open /shop and choose a product in category 'Bags'
+2. Scroll to 'You may also like'",Only products of the same category (Bags) are listed,Shoes are listed for a Bags product,Always,TC_PDP_03,Screenshot of the Bags product page with the recommendation section,,,2026-11-01,,Confirm with the spec how 'related' products are chosen.
+BUG-003,[Product Detail] 'You may also like' cards show wrong prices,Product Detail,Major,High,New,"Web - https://shoes-shop-bice.vercel.app
+Browser/OS: (fill in)",,"1. Open any product detail page
+2. Scroll to 'You may also like'
+3. Compare each card's price with the price on its own product page",Each card shows the correct price of its product,"Prices on the cards are wrong, from the first card to the last",Always,TC_PDP_04,Screenshot of the cards + the real prices,,,2026-11-01,,"Wrong price = customer-facing data error, so Priority is High."
+BUG-004,[Cart] Cart item does not show the product name,Cart,Major,High,New,"Web - https://shoes-shop-bice.vercel.app
+Browser/OS: (fill in)",User is logged in and has added a product to cart,"1. Add a product with variants to cart
+2. Open /cart","Cart item shows image, name, brand, size and price",Name is missing; only brand and size are shown,Always,TC_CART_01,Screenshot of /cart,,,2026-11-01,,Missing image is tracked in BUG-001.
+BUG-005,[Cart] Same product + variant added several times is not merged into one cart line,Cart,Major,Medium,New,"Web - https://shoes-shop-bice.vercel.app
+Browser/OS: (fill in)",User is logged in,"1. Open a product and select a variant
+2. Click 'Add to cart' 3 times
+3. Open /cart",1 cart line with quantity 3,3 separate cart lines are shown,Always,TC_CART_03,Screenshot of /cart,,,2026-11-01,,Related to TC_PDP_12 (quantity = number of clicks) - check both together after the fix.
+BUG-006,[Cart] Removing all items does not reset the navbar count and Checkout still lists removed items,"Cart, Checkout, Navbar",Major,High,New,"Web - https://shoes-shop-bice.vercel.app
+Browser/OS: (fill in)",User is logged in and has products in cart,"1. Open /cart
+2. Remove every product
+3. Look at the navbar bag icon
+4. Open /checkout",Cart shows 'empty'; navbar count resets; Checkout shows no products,Navbar count is not reset; error alert 'khong tim thay san pham trong gio hang' is shown; Checkout still lists the removed products,Always,TC_CART_02,Screen recording of the steps,,,2026-11-01,,Looks like the UI state is not synced with the cart after delete.
+BUG-007,[Cart -> Checkout] Intermittent MySQL transient failure error when going to Checkout,"Cart, Checkout",Critical,High,New,"Web - https://shoes-shop-bice.vercel.app
+Browser/OS: (fill in)",User is logged in and has a product in cart,"1. Add a product to cart
+2. Refresh the page (F5)
+3. Open /cart and click 'Checkout'
+4. Repeat several times",Checkout opens with the same quantity and price as the cart,Sometimes works; sometimes a MySQL transient failure exception is shown and the user cannot continue,Intermittent (note how many times out of 10),TC_CART_08,Screenshot of the exception + browser console / network response,,,2026-11-01,,Blocks the purchase flow and exposes an internal DB error to the user.
+BUG-008,[Product Detail/Auth] User's cart items remain visible after logout,"Auth, Cart",Major,High,New,"Web - https://shoes-shop-bice.vercel.app
+Browser/OS: (fill in)",User is logged in and has added products to cart,"1. Log in and add products to cart
+2. Click 'Log out'
+3. Reload and open /cart as a guest","User is redirected to Login, state is reset, token is released and the guest cart is empty",Guest cart still contains the products added by the previous user,Always,TC_PDP_06,Screen recording of the steps,,,2026-11-01,,Privacy risk on shared devices - check that the token is also cleared.
+BUG-009,[Navbar] Log out redirects to Home instead of Login page,Navbar - User Menu,Minor,Low,New,"Web - https://shoes-shop-bice.vercel.app
+Browser/OS: (fill in)",User is logged in,"1. Click the user icon in the navbar
+2. Click 'Log out'",User is redirected to the Login page,User is redirected to Home and the dropdown resets to the guest state,Always,TC_NAV_10,Screenshot of the landing page after logout,,,2026-11-01,,Confirm the intended behaviour with the spec; may be Rejected if Home is expected.
+BUG-010,[Navbar] 'About' link leads to a 404 page,Navbar,Minor,Medium,New,"Web - https://shoes-shop-bice.vercel.app
+Browser/OS: (fill in)",User is on /home,1. Click 'About' in the navbar,/about loads successfully,URL changes to /about but the page shows 404,Always,TC_NAV_03,Screenshot of the 404 page,,,2026-11-01,,
+BUG-011,[Footer] Some footer links return 404,Footer,Minor,Medium,New,"Web - https://shoes-shop-bice.vercel.app
+Browser/OS: (fill in)",User is on /home,"1. Scroll to the footer
+2. Click each link: Collections, New Arrivals, Best Seller, About, Contact",Each link opens its page,Some links open a 404 page,Always,TC_FOOTER_01,Screenshot per broken link,,,2026-11-01,,Add the exact list of broken links before sending to the developer.
+BUG-012,[Home] 'Explore Collections' (Women / Men) buttons do not open the Shop,Home,Major,Medium,New,"Web - https://shoes-shop-bice.vercel.app
+Browser/OS: (fill in)",User is on /home,"1. Click 'Explore Collections' for Women
+2. Go back and click it for Men",User goes to /shop filtered by Women / Men,URL changes to /home#women and /home#men but nothing happens,Always,TC_HOME_01,Screen recording,,,2026-11-01,,"Main call-to-action is broken (Major), but a workaround exists via navbar (Medium)."
+BUG-013,[Home] 'Discover more' button does nothing,Home,Minor,Low,New,"Web - https://shoes-shop-bice.vercel.app
+Browser/OS: (fill in)",User is on /home,1. Click 'Discover more',User is redirected to the target page,Nothing happens,Always,TC_HOME_02,Screen recording,,,2026-11-01,,Target page is not defined in the spec - clarify first.
+BUG-014,[Shop] Pagination cannot be used to go to the next page,Shop,Major,High,New,"Web - https://shoes-shop-bice.vercel.app
+Browser/OS: (fill in)",More products than fit on one page,"1. Open /shop
+2. Scroll to the pagination bar
+3. Click the next arrow or a page number",List moves to the next page of products,Pagination controls do not respond,Always,TC_SHOP_05,Screen recording + console log,,,2026-11-01,,Users cannot see products beyond page 1.
+BUG-015,[Register] Email longer than the maximum length is accepted,Register,Minor,Medium,New,"Web - http://localhost:3000
+Browser/OS: (fill in)",User is logged out,"1. Open /register
+2. Enter valid values in the other fields
+3. Enter an email of more than 100 characters, e.g. thisisaverylongemailaddress...@test.com
+4. Click 'Create Account'",Registration is rejected with a message about the email max length,Registration succeeds and user is redirected to Login,Always,TC_REG_10,Screenshot of the form and the result,,,2026-11-01,,Max length (50 or 100) must be confirmed with the spec.
+BUG-016,[Login] Invalid input shows a raw '400 Bad Request' instead of a validation message,Login,Major,Medium,New,"Web - http://localhost:3000
+Browser/OS: (fill in)",User is logged out,"1. Open /login
+2. Try: empty email, empty password, wrong email format, wrong password, too long and too short values
+3. Click 'Login'","A clear, field-specific message is shown for each case",Status code 400 Bad Request' is shown,Always,TC_LOGIN_02,Screenshot per case,,,2026-11-01,,TC_LOGIN_02 bundles 6 cases - confirm which ones actually fail and list them.
+BUG-017,[Admin - Categories] New category does not appear in the table until manual reload,Admin - Categories,Minor,Medium,Fixed,"Web - https://shoes-shop-bice.vercel.app
+Browser/OS: (fill in)",Logged in as Admin,"1. Go to Admin > Categories
+2. Add a new category named 'phangiabao'
+3. Look at the table",Page refreshes and the new category appears in the table,Table is not updated; the category shows only after pressing F5,Always,TC_ADM_CAT_02,Screen recording,,,2026-11-01,,
+BUG-018,[Admin - Categories] edited category does not appear in the table until manual reload,Admin - Categories,Minor,Medium,Fixed,"Web - https://shoes-shop-bice.vercel.app
+Browser/OS: (fill in)",Logged in as Admin,"1. Go to Admin > Categories
+2. edit a new category named 'phangiabao'
+3. Look at the table",Page refreshes and the edited category appears in the table,Table is not updated; the category shows only after pressing F5,Always,TC_ADM_CAT_03,Screen recording,,,,,
+BUG-019 ,The information Order detail not make sense because total just 680$ but  summary 30680$,Admin - Brand ,Minor ,High,New,"Web - https://shoes-shop-bice.vercel.app
+Browser/OS: (fill in)",Logged in as Admin,"1. Login with an Admin account
+2. Go to Admin > Order
+3. order any 
+4. back to order page -> click view specific order",The infomation have to match together ,auto the basically match but about total price just 680$ but summary is 3068$ this not make sense  ,Always,TC_ADM_ORDER_06,Screen recording,,,,,
+BUG-020,API testing Check out Order not need auth or token still approved to order ,Order - checkout  ,High,minor,New,"Web - https://shoes-shop-bice.vercel.app
+Browser/OS: (fill in)","U aready put some products into the cart  and to go page checkout , ","1. Open the postman tools 
+2. type Post method : /api/orders/1
+3. Type correct format in requirement 
+4. click and see the result ",It have to block by authentication becasue lack of token login ,it  is approved   ,Always,TC_ORD_13,Screen recording,,,,,
