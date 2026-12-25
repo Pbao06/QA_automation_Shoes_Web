@@ -43,7 +43,7 @@ public final class ConfigReader {
         throw new IllegalStateException("Missing 'base.url' in " + CONFIG_FILE + ", system properties, or environment variables.");
     }
 
-    private static String stripTrailingSlash(String url) {
+    private static String stripTrailingSlash(String url) { // remove final / if exists
         return url.endsWith("/") ? url.substring(0, url.length() - 1) : url;
     }
 }

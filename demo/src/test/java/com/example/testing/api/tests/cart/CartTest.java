@@ -90,9 +90,9 @@ public class CartTest extends BaseApiTest {
 
     @Test(dataProvider = "getCartDataProvider")
     public void getCartScenarios(CartTestData testData) {
-        AuthHelper.AuthData auth = AuthHelper.login(spec);
+        AuthHelper.AuthData auth = AuthHelper.login(spec); // API get token  
 
-        Response response = AuthHelper.authenticatedRequest(spec, auth)
+        Response response = AuthHelper.authenticatedRequest(spec, auth) // put token into request  
                 .get(CART_ENDPOINT + "/" + auth.userId())
                 .then()
                 .statusCode(testData.getExpectedStatus())
@@ -106,25 +106,27 @@ public class CartTest extends BaseApiTest {
 
     @Test(dataProvider = "addToCartDataProvider")
     public void addToCartScenarios(CartTestData testData) {
-        AuthHelper.AuthData auth = AuthHelper.login(spec);
+        AuthHelper.AuthData auth = AuthHelper.login(spec); // get token 
         ProductHelper.ProductVariant variant = null;
         Integer productVariantId = null;
 
         try {
             if (testData.getInput() == Input.INVALID_VARIANT) {
                 productVariantId = ProductHelper.findUnusedProductVariantId(spec, auth);
-            } else {
-                int minimumStock = testData.getInput() == Input.EXCEEDS_STOCK ? 1 : 1;
-                variant = ProductHelper.findAvailableVariant(spec, auth, minimumStock);
-                productVariantId = variant.id();
-            }
+                } else {
+                    // find product id valid 
+                    variant = ProductHelper.findAvailableVariant(spec, auth, 1);
+                    productVariantId = variant.id();
+                    // int minimumStock = testData.getInput() == Input.EXCEEDS_STOCK ? 1 : 1;
+                    // variant = ProductHelper.findAvailableVariant(spec, auth, minimumStock);
+                    // productVariantId = variant.id(); -> this bullshit AI slop lol 
+                }
 
-            int quantity = testData.getInput() == Input.EXCEEDS_STOCK
-                    ? variant.stockQuantity() + 1
-                    : testData.getQuantity();
+                int quantity = testData.getInput() == Input.EXCEEDS_STOCK
+                        ? variant.stockQuantity() + 1
+                        : testData.getQuantity(); // quanitty here is 1 
 
             Response response = AuthHelper.authenticatedRequest(spec, auth)
-                    .contentType("application/json")
                     .body(java.util.Map.of("productVariantId", productVariantId, "quantity", quantity))
                     .post(CART_ENDPOINT + "/" + auth.userId() + "/add")
                     .then()
@@ -143,7 +145,7 @@ public class CartTest extends BaseApiTest {
             if (productVariantId != null) {
                 CartHelper.removeTestItemIfPresent(spec, auth, productVariantId);
             }
-        }
+        }   
     }
 
     @Test(dataProvider = "updateCartDataProvider")

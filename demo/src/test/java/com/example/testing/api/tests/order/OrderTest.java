@@ -37,7 +37,7 @@ public class OrderTest extends BaseApiTest {
 
     @Test(dataProvider = "checkoutSuccessDataProvider")
     public void checkoutSuccessScenario(OrderTestData testData) {
-        AuthHelper.AuthData auth = AuthHelper.registerAndLogin(spec);
+        AuthHelper.AuthData auth = AuthHelper.registerAndLogin(spec); // login as a quests 
         int quantity = 1;
         ProductHelper.ProductVariant variant = ProductHelper.findAvailableVariant(spec, auth, quantity);
         int variantId = variant.id();
@@ -51,7 +51,7 @@ public class OrderTest extends BaseApiTest {
             Assert.assertEquals(response.statusCode(), testData.getExpectedStatus());
             CartAssertions.assertSuccess(response, testData.getExpectedMessage());
 
-            orderId = OrderResponseReader.orderId(response);
+            orderId = OrderResponseReader.orderId(response);// get id of package 
             Assert.assertNotNull(orderId, "Checkout response should return data.id.");
             Assert.assertEquals(OrderResponseReader.status(response), "Pending");
             Assert.assertEquals(OrderResponseReader.paymentStatus(response), "Unpaid");
@@ -72,8 +72,8 @@ public class OrderTest extends BaseApiTest {
             Assert.assertTrue(CartResponseReader.intList(cartAfter, "data.items.id").isEmpty(),
                     "Cart should be empty after successful checkout.");
         } finally {
-            OrderHelper.cancelIfPending(spec, auth, orderId);
-            CartHelper.removeTestItemIfPresent(spec, auth, variantId);
+            OrderHelper.cancelIfPending(spec, auth, orderId);// cancel the order 
+            CartHelper.removeTestItemIfPresent(spec, auth, variantId); // remove the variant if exist 
         }
     }
 
@@ -90,7 +90,7 @@ public class OrderTest extends BaseApiTest {
         return body;
     }
 
-    @DataProvider(name = "checkoutAuthDataProvider")
+    @DataProvider(name = "checkoutAuthDataProvider") // tokennnn 
     public Object[][] checkoutAuthDataProvider() {
         return new Object[][] {
             { new OrderTestData("ORDER-CHECKOUT-02", "Checkout without token", Input.MISSING_TOKEN, 401, null) },
@@ -104,13 +104,12 @@ public class OrderTest extends BaseApiTest {
     public void checkoutAuthScenarios(OrderTestData testData) {
         AuthHelper.AuthData auth = AuthHelper.login(spec);
         int targetUserId = auth.userId();
-        RequestSpecification request = given().spec(spec).contentType("application/json").body(buildValidCheckoutBody());
+        RequestSpecification request = given().spec(spec).body(buildValidCheckoutBody());
 
         if (testData.getInput() == Input.INVALID_TOKEN) {
-            request.header("Authorization", "Bearer invalid-token-" + System.nanoTime());
+            request.header("Authorization", "Bearer invalid-token-" + System.nanoTime()); // fake wrong token 
         } else if (testData.getInput() == Input.USER_ID_MISMATCH) {
             request = AuthHelper.authenticatedRequest(spec, auth)
-                    .contentType("application/json")
                     .body(buildValidCheckoutBody());
             targetUserId = auth.userId() + 1;
         }

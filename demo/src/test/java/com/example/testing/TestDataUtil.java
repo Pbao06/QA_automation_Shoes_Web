@@ -14,7 +14,7 @@ public class TestDataUtil {
     public static String resolveResourcePath(String relativePath) {
         String normalized = relativePath.startsWith("/") ? relativePath.substring(1) : relativePath;
         URL resource = TestDataUtil.class.getClassLoader().getResource(normalized);
-
+        // line above is find path 
         if (resource == null) {
             throw new IllegalArgumentException("Test resource not found on classpath: " + normalized);
         }
@@ -27,7 +27,7 @@ public class TestDataUtil {
                 throw new IllegalStateException("Invalid URI for resource: " + normalized, e);
             }
         }
-
+        // if package is JAR ( the file or folder is wrapped by JAR)
         // Fallback when running from inside a packaged JAR
         try (InputStream in = resource.openStream()) {
             String fileName = Paths.get(normalized).getFileName().toString();

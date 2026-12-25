@@ -19,6 +19,6 @@ public class BaseApiTest {
                 .setBaseUri(ApiConfig.BASE_URL)
                 .setContentType("application/json")
                 .addHeader("Accept", "application/json")
-                .build();
+                .build(); //  config commond for everyclass tied to it 
     }
 }
